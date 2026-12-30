@@ -72,9 +72,9 @@ React renders data, loading, empty, or error state
 
 ## 1.5 Decision tree
 
-![Product type decision flow](../assets/01-product-choice.png)
+[Diagram — Product type decision flow (editable Mermaid source)](../assets/architecture-diagrams.md#1-product-and-framework-selection)
 
-![Approved decision aid: most logged-in interactive applications begin as a Vite SPA; public SEO and SSR needs may justify Next.js or a content-first frameworke](../assets/08-approved-vite-spa-selection.png)
+See the [approved framework selection standard](../../../00-approved-standards/frontend-technology-selection.md) and the [editable framework-selection diagram](../assets/architecture-diagrams.md#8-approved-framework-selection).
 
 Use the diagram as a filter, then ask:
 
