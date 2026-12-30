@@ -1,0 +1,23 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Local environments and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Build outputs / caches
+dist/
+build/
+coverage/
+.next/
+.turbo/
+node_modules/
+.pnpm-store/
+*.log
