@@ -1,19 +1,29 @@
 # Changelog
 
+## 0.3.0 — 2026-12-30
+
+- Reorganised the root README and repository map around the four portal journeys: Explore, Learn, Engineering and Reference.
+- Added an editable portal information-architecture graphic to `docs/assets/` and embedded it in the README.
+- Added an Astro + Starlight website source with dark theme, responsive four-lane navigation and canonical-content sync.
+- Added audience-focused website pages for Explore, Learn, Engineering and Reference.
+- Added a React + Vite starter source with a task vertical slice, in-memory demo adapter, runtime validation helper, unit/MSW tests and Playwright smoke test.
+- Added learning paths, professional reference pages, future-domain placeholders and reusable domain-pack template.
+- Added root scripts and ignore rules for the website and starter.
+- Expanded the Markdown checker to understand MDX and website route links.
+- Updated agent instructions, project context, roadmap and continuity documentation.
+
+**Verification note:** source files are committed. Website/starter lockfiles, clean installs, dependency-backed builds, browser runs and production deployment remain to be verified; no completion claim is made for those steps.
+
 ## 0.2.0 — 2026-12-30
 
 - Published the complete December 2026 React + Vite Masterbook: 28 chapters and five appendices.
-- Expanded the root README into the project overview, scope map, approved frontend baseline, deliverables status and repository map.
-- Consolidated project context, owner-approved decisions, scope boundaries, future domains and AI continuity instructions.
-- Rewrote the roadmap to distinguish completed cookbook source from unbuilt starter/site deliverables and unverified CI/build/deployment work.
-- Replaced missing raster-image references in the Masterbook with editable Mermaid diagram links.
-- Updated cookbook navigation and documentation links.
+- Expanded project scope, approved frontend decisions, continuity and roadmap.
+- Replaced missing raster-image references with editable Mermaid links.
+- Corrected cookbook navigation and documentation links.
 
 ## 0.1.0 — 2026-12-30
 
 - Established initial public Codexveer Engineering Standard repository structure.
 - Recorded approved frontend baseline and React + Vite / Next.js selection rules.
-- Added governance, AGENTS.md, contribution guidance, production quality gates and ADR-0001.
-- Added kickoff, project README, code-review and handover templates.
-- Added initial product blueprint outlines and learning-resource index.
-- Added security policy, code of conduct and dependency-free Markdown link checker.
+- Added governance, agent, contribution, security, quality and ADR foundations.
+- Added templates, initial product blueprint outlines and learning-resource index.
