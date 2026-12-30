@@ -27,7 +27,7 @@ jobs:
           node-version: 26
       - name: Install website dependencies
         working-directory: website
-        run: pnpm install --no-frozen-lockfile
+        run: if [ -f pnpm-lock.yaml ]; then pnpm install --frozen-lockfile; else pnpm install --no-frozen-lockfile; fi
       - name: Build documentation site
         working-directory: website
         run: pnpm build
@@ -84,3 +84,40 @@ jobs:
           path: starters/react-vite/pnpm-lock.yaml
           if-no-files-found: ignore
           retention-days: 7
+
+  commit-lockfiles:
+    name: Commit verified pnpm lockfiles
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [documentation-site, react-vite-starter]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download website lockfile
+        uses: actions/download-artifact@v4
+        with:
+          name: website-pnpm-lock
+          path: .artifacts/website
+      - name: Download starter lockfile
+        uses: actions/download-artifact@v4
+        with:
+          name: starter-pnpm-lock
+          path: .artifacts/starter
+      - name: Commit lockfiles when changed
+        run: |
+          set -euo pipefail
+          cp .artifacts/website/pnpm-lock.yaml website/pnpm-lock.yaml
+          cp .artifacts/starter/pnpm-lock.yaml starters/react-vite/pnpm-lock.yaml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add website/pnpm-lock.yaml starters/react-vite/pnpm-lock.yaml
+          if git diff --cached --quiet; then
+            echo "Lockfiles already match the validated dependency graph."
+          else
+            git commit -m "chore: commit verified pnpm lockfiles [skip ci]"
+            git push origin main
+          fi
