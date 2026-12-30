@@ -224,17 +224,16 @@ Never commit API keys, tokens, credentials, private keys, client personal data, 
 - Editable Mermaid architecture diagram catalogue.
 - Root README reorganised around Explore, Learn, Engineering and Reference.
 - Portal information architecture SVG included at `docs/assets/portal-information-architecture.svg`.
-- Astro + Starlight website source, sidebar and dark theme created. Four lanes have their first content pages. Source-library sync script mirrors canonical Markdown into the website.
+- Astro + Starlight website source, four-path sidebar, dark styling and audience content created. The committed site lockfile, canonical Markdown sync and static production build have passed CI.
 - React + Vite starter source created with app shell, router/provider setup, task feature, in-memory demo data adapter, Zod schemas, API boundary, tests and Playwright smoke test.
 - Initial learning paths, professional references and reusable future-domain templates created.
 - Reserved domain-pack directories exist for backend, database, API, DevOps/cloud, AI engineering, system design, security/observability and mobile/desktop. These do not select any technology.
 
 ### Still requires verification or completion
 
-- Generate and commit `pnpm-lock.yaml` for both `website/` and `starters/react-vite/`.
-- Perform clean installs, website static build and starter typecheck/lint/unit tests/build/Playwright run.
-- Fix any compatibility or code issues revealed by those builds.
-- Add website and starter build/test workflows to GitHub Actions after lockfiles and commands are stable.
+- Continue running frozen installs and website/starter quality workflows for subsequent changes.
+- Fix compatibility or content issues revealed by future builds.
+- Keep dependency versions and migration notes current against official sources.
 - Complete keyboard/screen-reader review, responsive review and content/source verification on the site.
 - Configure hosting/DNS/deployment only after infrastructure is separately approved.
 - Continue human technical review of all Masterbook examples and version-sensitive claims.
