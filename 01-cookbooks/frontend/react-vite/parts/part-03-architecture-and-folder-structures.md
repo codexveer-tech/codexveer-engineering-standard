@@ -146,7 +146,7 @@ Choose when multiple apps change together, share code with clear ownership, or n
 | Clean/hexagonal | Domain-heavy | Business logic independent of UI | Excessive abstraction | Use for complex, high-value domains |
 | Monorepo | Multiple apps/packages | Coordinated changes and shared tooling | Build graph complexity | Use when reuse/multi-app work is real |
 
-![Folder architecture patterns](../assets/03-folder-patterns.png)
+[Diagram — Folder architecture patterns (editable Mermaid source)](../assets/architecture-diagrams.md#3-folder-architecture)
 
 
 ### 7.6.1 Codexveer's approved hybrid pattern
