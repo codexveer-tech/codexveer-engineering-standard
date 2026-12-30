@@ -27,7 +27,7 @@ jobs:
           node-version: 26
       - name: Install website dependencies
         working-directory: website
-        run: if [ -f pnpm-lock.yaml ]; then pnpm install --frozen-lockfile; else pnpm install --no-frozen-lockfile; fi
+        run: pnpm install --frozen-lockfile
       - name: Build documentation site
         working-directory: website
         run: pnpm build
