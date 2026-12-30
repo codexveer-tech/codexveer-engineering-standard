@@ -34,8 +34,8 @@ The frontend starter deliberately does not choose a backend, database or hosting
 ```bash
 node scripts/check-links.mjs
 node scripts/sync-website-content.mjs
-cd website && pnpm install && pnpm build
-cd ../starters/react-vite && pnpm install && pnpm typecheck && pnpm lint && pnpm test:run && pnpm build
+cd website && pnpm install --frozen-lockfile && pnpm build
+cd ../starters/react-vite && pnpm install --frozen-lockfile && pnpm typecheck && pnpm lint && pnpm test:run && pnpm build
 ```
 
 For Playwright, install Chromium with `pnpm exec playwright install chromium` and run `pnpm test:e2e`.
