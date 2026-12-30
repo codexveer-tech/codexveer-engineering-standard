@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { TaskInputSchema, type TaskInput } from '../model/task-schema';
+import { Button } from '../../../shared/ui/button';
 
 type CreateTaskFormProps = {
   onCreate: (input: TaskInput) => Promise<void>;
@@ -37,9 +38,9 @@ export function CreateTaskForm({ onCreate }: CreateTaskFormProps) {
         />
         {errors.title && <p id="new-task-error" className="error-text">{errors.title.message}</p>}
       </div>
-      <button className="button" type="submit" disabled={isSubmitting}>
+      <Button className="button" type="submit" disabled={isSubmitting}>
         {isSubmitting ? 'Adding…' : 'Add task'}
-      </button>
+      </Button>
     </form>
   );
 }
