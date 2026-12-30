@@ -1,33 +1,39 @@
-# Complete source bundle and continuity guide
+# Source bundle and continuity
 
-This repository is the public home for Codexveer's approved engineering standards and learning material. The complete v0.2.0 source snapshot includes the 15 cookbook parts, full and original masterbook editions, nine approved diagrams, canonical React + Vite starter and Astro Starlight documentation site.
+The authoritative source is the current GitHub `main` branch, not an old ZIP archive.
 
-The working source is organised directly in the repository. If using the downloadable source archive, extract it into a clean working directory and read the continuity documents before editing.
+## Reconstruct the project
 
-## Start here
+```bash
+git clone https://github.com/codexveer-tech/codexveer-engineering-standard.git
+cd codexveer-engineering-standard
+```
 
-1. README.md
-2. PROJECT_CONTEXT.md
-3. AI-HANDOFF.md
-4. ROADMAP.md
-5. 00-approved-standards/frontend-standard.md
-6. 01-cookbooks/frontend/react-vite/README.md
-7. 01-cookbooks/frontend/react-vite/MASTERBOOK.md
-8. starters/react-vite/README.md
-9. website/README.md
+The repository is documentation-first at this stage. Frontend standards and the complete Masterbook are published source material. The canonical runnable starter and public docs portal are separate roadmap deliverables and must not be assumed to exist until their source directories, commands and CI checks are committed.
 
-## Workspace commands
+## Continuity order
 
-Use Node.js 26.13.0 and pnpm 12.31.0.
+1. `README.md`
+2. `PROJECT_CONTEXT.md`
+3. `AI-HANDOFF.md`
+4. `AGENTS.md`
+5. `00-approved-standards/frontend-standard.md`
+6. `03-architecture-decisions/0001-frontend-standard-baseline.md`
+7. `ROADMAP.md`
+8. `01-cookbooks/frontend/react-vite/README.md`
+9. `01-cookbooks/frontend/react-vite/MASTERBOOK.md`
+10. Relevant blueprints and templates.
 
-    pnpm install
-    pnpm check:links
-    pnpm docs:check-sync
-    pnpm starter:check
-    pnpm docs:build
+Before continuing, inspect the live main branch, open GitHub issues/PRs and latest Actions runs. Old source bundles may contain useful drafts or illustrations, but the current Git history is authoritative.
 
-For browser tests, install Playwright Chromium and run pnpm starter:e2e.
+## Reproducible documentation check
 
-## Continuity and authority
+```bash
+node scripts/check-links.mjs
+```
 
-Owner-approved choices are recorded in PROJECT_CONTEXT.md and 00-approved-standards. The approved standard wins when generic cookbook text or an old example differs. Material changes require an ADR. The roadmap tracks progress and acceptance evidence. No prior chat is required.
+The canonical starter and website will have separate documented commands/checks when implemented. Never claim a build or deployment passed unless it was run or the corresponding remote workflow result was inspected.
+
+## Scope and confidentiality
+
+This is a public non-confidential engineering knowledge base. Do not include credentials, customer data, private incidents, commercial secrets or restricted runbooks. Use synthetic examples. Internal reference projects may inform lessons but must not be copied or exposed without owner approval.
