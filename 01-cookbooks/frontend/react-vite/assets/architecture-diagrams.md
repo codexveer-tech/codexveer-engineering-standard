@@ -107,3 +107,39 @@ flowchart TD
   I -->|Yes| J[Evaluate Nx]
   I -->|No| K[Keep Turborepo]
 ```
+
+
+## 8. Approved framework selection
+
+Use this flow for the company default. Public SEO, server rendering or integrated server requirements are reasons to evaluate Next.js; an interactive application without those requirements defaults to React + Vite.
+
+```mermaid
+flowchart TD
+  A[New React web product] --> B{SSR, public SEO or server components essential?}
+  B -->|Yes| C[Evaluate Next.js]
+  B -->|No| D{Main experience is an interactive application?}
+  D -->|Yes| E[React + Vite default]
+  D -->|No| F[Evaluate content-first or static approach]
+  C --> G[Use Next.js conventions and router]
+  E --> H[Use React Router Data Mode]
+  F --> I[Choose from content and rendering needs]
+```
+
+## 9. Approved URL and query-cache flow
+
+Keep shareable state in the URL, make it part of the query key, and keep remote data in one canonical TanStack Query cache.
+
+```mermaid
+flowchart TD
+  U[User changes search, filters or page] --> URL[nuqs serialises URL state]
+  URL --> PARSE[Parse canonical URL-backed state]
+  PARSE --> KEY[Build TanStack Query key]
+  KEY --> API[Feature API function]
+  API --> FETCH[Typed fetch boundary]
+  FETCH --> SERVER[Backend API]
+  SERVER --> VALIDATE[Validate response at runtime]
+  VALIDATE --> CACHE[TanStack Query cache]
+  CACHE --> UI[React renders result and UI states]
+  CACHE --> INVALIDATE[Invalidate or update after mutation]
+  INVALIDATE --> KEY
+```
