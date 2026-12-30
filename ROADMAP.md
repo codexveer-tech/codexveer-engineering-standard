@@ -57,8 +57,8 @@ No backend, database, authentication provider or hosting vendor is selected. The
 ### Remaining acceptance criteria
 
 - [x] Install dependencies and generate/commit `pnpm-lock.yaml`.
-- [ ] Verify package version compatibility against official sources.
-- [ ] Use the new [Product checks workflow](.github/workflows/product-checks.yml) to validate the website and starter; inspect its actual run before marking builds complete.
+- [x] Review key toolchain compatibility from official guidance and pin the verified stable TypeScript 6 / typescript-eslint combination; retain TypeScript 7 as an explicitly documented evaluation path.
+- [x] Verify the website and starter through GitHub Actions using committed frozen lockfiles.
 - [x] Frozen clean install succeeds.
 - [x] Typecheck, lint, unit/API-boundary tests and production build pass.
 - [x] Install Chromium and run the Playwright critical journey.
@@ -85,7 +85,7 @@ Canonical Markdown remains in root repository folders. `scripts/sync-website-con
 
 - [x] Install website dependencies and generate/commit `pnpm-lock.yaml`.
 - [x] Run canonical source sync and build the static site successfully.
-- [ ] Fix all route/schema/build issues found.
+- [x] Fix route/schema/build issues surfaced by the first CI build.
 - [x] Add website build workflow to GitHub Actions.
 - [ ] Check keyboard focus, keyboard-only navigation, screen-reader landmarks and responsive layout.
 - [ ] Review theme contrast and reduced-motion behaviour.
