@@ -1,0 +1,17 @@
+# Repository Scripts
+
+Scripts support documentation validation and website content generation.
+
+| Script | Purpose |
+|---|---|
+| [`check-links.mjs`](check-links.mjs) | Validate relative Markdown/MDX links and known website routes |
+| [`sync-website-content.mjs`](sync-website-content.mjs) | Generate a read-only source library in the Starlight site from canonical root content |
+
+Run from the repository root:
+
+```bash
+node scripts/check-links.mjs
+node scripts/sync-website-content.mjs
+```
+
+Do not edit generated website source mirrors. Update canonical root content and rerun the sync script.
