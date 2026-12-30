@@ -1,0 +1,12 @@
+---
+title: Approved standards
+description: The concise, authoritative defaults used by Codexveer engineering.
+---
+
+Approved standards are the company policy layer. They define defaults and required gates, not exhaustive tutorials.
+
+- [Frontend standard](/source/00-approved-standards/frontend-standard/)
+- [Frontend technology selection](/source/00-approved-standards/frontend-technology-selection/)
+- [Production quality gates](/source/00-approved-standards/production-quality-gates/)
+
+A cookbook may describe optional tools or alternatives. Mention in a cookbook does not make a tool mandatory.
