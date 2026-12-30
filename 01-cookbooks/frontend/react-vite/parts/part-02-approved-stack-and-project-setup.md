@@ -40,7 +40,7 @@ This is the recommended baseline for a conventional logged-in React product. It 
 | Vite | 8.4.x | Follow Vite's supported-version policy before pinning |
 | React Router | 8.5.5 | Codexveer uses Data Mode for Vite SPAs |
 | Vitest | 5.1.2 | Use a compatible Vite config and environment |
-| TypeScript | 7.1 | Verify ecosystem plugin compatibility during upgrades |
+| TypeScript | 7.1.2 | Latest compiler line in this edition; type-aware linting needs a compatibility check. The starter uses TS 6.0.2 for the stable typescript-eslint path; evaluate TS 7.1 through the [experimental native-backend guide](https://typescript-eslint.io/blog/native-typescript-backends/) before adopting it. |
 | Node.js | 26.13 LTS | Active LTS; pin the same major locally and in CI |
 | pnpm | 10.34.9 | Pin the package-manager version and commit lockfile |
 | Tailwind CSS | 4.3.x | Use the official Vite plugin |
