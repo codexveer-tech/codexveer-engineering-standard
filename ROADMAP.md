@@ -1,174 +1,155 @@
 # Codexveer Engineering Standard — Master Roadmap
 
 **Baseline date:** 30 December 2026  
-**Rule:** a file existing is not proof that a build or deployment works. Keep completed, in-progress, planned and future work distinct.
+**Rule:** committed source, local build, remote CI, deployed service and production-proven product are different statuses. Never combine them.
 
-## Priority order
+## Priority overview
 
 | Priority | Workstream | Outcome | Current status |
 |---|---|---|---|
-| P0 | Repository foundation | Public repository, approved standards, governance, templates and CI link check | Complete |
-| P1 | React + Vite cookbook | Complete, navigable 28-chapter frontend reference | Complete source edition published; editorial review continues |
-| P2 | Canonical React + Vite starter | Runnable starter with one vertical slice and CI | Next |
-| P3 | Public documentation portal | Explore / Learn / Engineering site from canonical Markdown | Planned after P2 |
-| P4 | Learning packs | Practical learning for each approved default | Planned |
-| P5 | Reference applications | Admin, CRM and AI workspace validate the standard | Planned |
-| P6 | Governance and delivery operations | Intake-to-handover and release/maintenance workflow | Planned |
-| P7 | Developer/intern onboarding | Progressive paths with practical assessments | Planned |
-| P8 | Public engineering knowledge | Articles, diagrams, talks and case studies | Planned |
-| P9 | Additional engineering domains | Separate backend/database/API/DevOps/AI/system design | Future |
+| P0 | Repository foundation | Public repo, governance, approved standards, templates and link check | Complete |
+| P1 | React + Vite cookbook | Complete navigable 28-chapter reference | Source published; technical review continues |
+| P2 | Canonical React + Vite starter | Reusable frontend scaffold with vertical slice, tests and CI | Source scaffold committed; lockfile/build verification pending |
+| P3 | Four-path documentation portal | Explore, Learn, Engineering and Reference website | Source committed; static build/accessibility/deployment pending |
+| P4 | Learning library | Progressive learning paths, sources, exercises | Initial paths committed; content enrichment ongoing |
+| P5 | Professional reference library | API contracts, checklists, troubleshooting, migrations | Initial reference pages committed; review/enrichment ongoing |
+| P6 | Project blueprints and governance | Product-specific approaches and end-to-end delivery practice | Initial blueprints exist; expansion planned |
+| P7 | Reference applications | Admin, CRM and AI products validate the standard | Planned |
+| P8 | Developer onboarding and public knowledge | Practical assessments, articles, diagrams and case studies | Planned |
+| P9 | Additional engineering domains | Separate backend/database/API/DevOps/AI/system-design/security/mobile packs | Reserved structure; no technical choices approved |
 
-## P0 — Repository foundation (complete)
+## P0 — Repository foundation
 
-- [x] Establish public `codexveer-engineering-standard` repository.
+- [x] Establish public `codexveer-engineering-standard`.
 - [x] Publish approved frontend baseline and React + Vite / Next.js selection rules.
 - [x] Record ADR-0001 and production quality gates.
-- [x] Add governance, contribution, agent, security and confidentiality rules.
-- [x] Add kickoff, project README, ADR, code review and handover templates.
-- [x] Add initial product blueprints and learning-resource index.
-- [x] Add dependency-free Markdown link checker and GitHub Actions workflow.
+- [x] Add governance, contribution, AI instructions, security and confidentiality rules.
+- [x] Add templates, initial product blueprints and learning resource index.
+- [x] Add dependency-free Markdown link check and GitHub Actions workflow.
 
 ## P1 — React + Vite cookbook
 
-### Coverage
-
-The full Masterbook has 28 chapters and five appendices. Keep it available as one navigable book even if the docs portal later splits it into separate web pages.
-
-It covers:
-- React + Vite fit/limits, product classification, discovery and vertical-slice planning.
-- Approved stack, project setup, configuration and TypeScript.
-- Architecture principles, folder patterns, feature boundaries, components and design systems.
-- URL state, remote/server state, client state, forms, API boundaries and realtime/offline coordination.
-- Accessibility, performance, frontend SEO considerations and product UX.
-- Browser security, privacy, errors, reliability and observability.
-- Unit/component/integration/E2E testing, CI/CD, environments and release.
-- Single-repo/monorepo decisions, dependency and version governance.
-- Product capabilities: tables, charts, rich text, uploads, search, i18n and operational UX.
-- AI-assisted coding, AI interfaces, streaming, retrieval and safety/quality/cost.
-- Professional delivery, client scope, ADRs, versioning, feature flags, production gate and build sequence.
-
-### Completion and continuing quality work
-
-- [x] Publish full 28-chapter Masterbook source.
-- [x] Align core recommendations with approved frontend defaults.
+- [x] Publish the complete 28-chapter Masterbook and five appendices.
 - [x] Maintain editable Mermaid diagrams for selection, data flow, architecture, realtime, CI, AI and monorepos.
-- [x] Replace unavailable PNG links in the source book with links to editable Mermaid diagrams.
+- [x] Add focused companion chapters and navigation.
+- [x] Replace unavailable raster references with editable diagram links.
 - [ ] Human technical/source review of every chapter and code example.
-- [ ] Re-check version snapshots and hosted-service terms against official sources before project scaffolding.
-- [ ] Add exercises and verified talks/videos for each major default.
-- [ ] Split chapters into independent docs-site pages when the portal is built; preserve the one-file Masterbook.
-
-**Canonical source:** `01-cookbooks/frontend/react-vite/MASTERBOOK.md`  
-**Companion pages:** `01-cookbooks/frontend/react-vite/parts/`  
-**Editable diagrams:** `01-cookbooks/frontend/react-vite/assets/architecture-diagrams.md`
+- [ ] Re-check fast-changing version snapshots and service terms before scaffolding client work.
+- [ ] Complete learning exercises and verified video/talk references for major defaults.
 
 ## P2 — Canonical React + Vite starter
 
-### Approved baseline
+### Source committed
 
-- Strict TypeScript, Node LTS aligned locally and in CI, pnpm and committed lockfile.
-- React + Vite and React Router Data Mode.
-- nuqs for meaningful URL state; include parsed URL state in Query keys.
-- TanStack Query as the one remote-data cache.
-- React Hook Form + Zod; typed `fetch` feature boundary and runtime response validation.
-- Tailwind + shadcn/ui using Base UI foundations; Lucide.
-- Feature-first architecture and narrow public feature APIs.
-- Vitest + Testing Library + MSW + Playwright.
-- ESLint + Prettier (or one explicitly selected equivalent), CI and secret-free environment example.
-- A real vertical slice with loading, empty, error and success states.
+The starter lives in `starters/react-vite/`. It includes:
+- React + Vite, TypeScript strict mode and pnpm package definition;
+- React Router Data Mode and nuqs React Router adapter;
+- TanStack Query;
+- React Hook Form + Zod;
+- Tailwind CSS, Base UI button wrapper and Lucide;
+- feature-first `tasks` slice with schema, in-memory demo adapter, form and screen;
+- shared HTTP helper with runtime validation;
+- Vitest, Testing Library setup, MSW tests and Playwright smoke journey;
+- lint/format configuration and README.
 
-### Optional recipes — not default dependencies
+No backend, database, authentication provider or hosting vendor is selected. The demo adapter is in memory and replaceable.
 
-Storybook, PWA/service worker, IndexedDB/offline sync, Zustand, virtualised grids, charts, i18n, realtime, telemetry and error monitoring.
+### Remaining acceptance criteria
 
-### Acceptance criteria
+- [ ] Install dependencies and generate/commit `pnpm-lock.yaml`.
+- [ ] Verify package version compatibility against official sources.
+- [ ] Frozen clean install succeeds.
+- [ ] Typecheck, lint, unit/component/MSW tests and production build pass.
+- [ ] Install browser and run Playwright critical journey.
+- [ ] Add GitHub Actions CI for starter checks.
+- [ ] Review responsive layout, keyboard, focus and screen-reader use.
+- [ ] Validate the starter against a real project before calling it production-proven.
 
-- [ ] Clean clone installs with committed frozen lockfile.
-- [ ] Development server starts using documented steps.
-- [ ] Typecheck, lint, unit/component tests and production build pass.
-- [ ] MSW tests verify network-boundary behaviour and runtime validation.
-- [ ] Playwright completes a critical user journey.
-- [ ] No secrets or environment-specific identifiers are committed.
-- [ ] README explains baseline versus optional recipes.
-- [ ] A real project validates the starter before it is labelled production-proven.
+Optional recipes, not default dependencies: Storybook, PWA/service worker, IndexedDB/offline sync, Zustand, virtualised data grids, charts, i18n, realtime, telemetry and error monitoring.
 
-## P3 — Public documentation portal
+## P3 — Four-path documentation portal
 
-**Proposed implementation:** Astro Starlight, subject to proof of concept and compatibility review.
+### Source committed
 
-### Audience pathways
+The website is under `website/`, built with Astro + Starlight. It uses a dark theme and presents four journeys inspired by the approved information architecture graphic in the root README:
 
-- **Explore:** engineering approach, product delivery process and diagrams for stakeholders.
-- **Learn:** prerequisites, progressive paths, concepts, exercises, resources and knowledge checks.
-- **Engineering:** approved standards, cookbooks, architecture, examples, trade-offs, quality gates and ADRs.
+- **Explore:** what we build, product capabilities, system overviews and workflows/diagrams.
+- **Learn:** learning paths, concepts, examples and tutorials/exercises.
+- **Engineering:** approved standards, architecture, implementation, trade-offs and React + Vite docs.
+- **Reference:** API contracts, checklists, troubleshooting and migration guides.
 
-### Workstreams
+Canonical Markdown remains in root repository folders. `scripts/sync-website-content.mjs` generates a source-library mirror under `website/src/content/docs/source/`. The generated directory must not be edited manually.
 
-1. Validate framework selection with a small proof of concept.
-2. Keep canonical content in repository Markdown; generate/sync the site rather than maintaining duplicate prose.
-3. Build accessible responsive navigation, local search and entry pages.
-4. Include diagrams with alt text and source links.
-5. Add metadata, sitemap and code samples.
-6. Add link, sync and static-build checks to CI.
-7. Keep hosting, DNS and public deployment as separate infrastructure decisions.
+### Remaining acceptance criteria
 
-### Acceptance criteria
-
-- [ ] Clean install and static production build succeed.
-- [ ] Source-sync check proves site content derives from canonical sources.
-- [ ] All three pathways have clear entry points.
-- [ ] Keyboard-only navigation and screen-reader review completed.
-- [ ] Hosting/deployment choice documented separately.
+- [ ] Install website dependencies and generate/commit `pnpm-lock.yaml`.
+- [ ] Run source sync and build the site successfully.
+- [ ] Fix all route/schema/build issues found.
+- [ ] Add website build workflow to GitHub Actions.
+- [ ] Check keyboard focus, keyboard-only navigation, screen-reader landmarks and responsive layout.
+- [ ] Review theme contrast and reduced-motion behaviour.
+- [ ] Decide hosting, DNS, analytics and deployment separately; do not imply deployment until completed.
 
 ## P4 — Learning library
 
-For each approved default, curate official docs/getting-started guide, migration notes, conceptual reading, practitioner critique, a tutorial/course, specifically named talks/videos, a hands-on exercise and expected result, a reference implementation, and last-verified date/version.
+- [x] Create frontend foundations learning path.
+- [x] Create React + Vite professional developer path.
+- [x] Create AI-assisted engineering path.
+- [ ] Add official links, current migration material, specific talks/videos and hands-on exercises to each approved tool.
+- [ ] Add assessment rubric, expected outcomes and review dates.
+- [ ] Create intern onboarding path and practical projects.
 
-Prioritise React, Vite, TypeScript, pnpm, React Router, nuqs, TanStack Query, React Hook Form, Zod, Tailwind, shadcn/Base UI, Vitest, Testing Library, MSW and Playwright.
+## P5 — Professional reference library
 
-## P5 — Reference applications
+- [x] Add frontend/API boundary reference.
+- [x] Add frontend release checklist.
+- [x] Add pull-request review checklist.
+- [x] Add React + Vite troubleshooting page.
+- [x] Add Vite upgrade procedure.
+- [ ] Add troubleshooting for routing, forms, tests, performance and deploy configurations based on actual failures.
+- [ ] Add migration guides only after testing supported upgrade paths.
 
-| Project | Validation goals |
+## P6 — Project blueprints and governance
+
+- [x] Initial blueprint folders for SaaS, ecommerce, dashboard, CRM and AI platform.
+- [x] Initial governance, kickoff, ADR, PR and handover templates.
+- [ ] Enrich blueprints with requirements, architecture, state ownership, test, security and release plans.
+- [ ] Build a repeatable intake → architecture → implementation → review → release → maintenance → handover process.
+
+## P7 — Reference applications
+
+| Project | Validation purpose |
 |---|---|
-| Admin workspace | Routing, accessible shell/navigation, forms, permission UX and shared UI |
-| CRM workspace | Dense lists, URL state, query cache, filters, concurrency and clear loading/error UX |
-| AI workspace | Streaming UI, cancellation, citations, tool approval, evaluation and safe rendering |
+| Admin workspace | Accessible shell, routes, forms, permission UX and shared UI |
+| CRM workspace | URL state, remote-data cache, dense tables, filters and operational states |
+| AI workspace | Streaming UI, cancellation, citations, tool approvals, evaluation and safe rendering |
 
-Use existing internal/public projects as references, not copy-and-paste starter templates. Backend, database and deployment choices remain project-specific.
+Use reference projects to validate standards, not to copy optional backend/database choices into every product.
 
-## P6 — Governance and delivery operations
+## P8 — Onboarding and public engineering knowledge
 
-Create and adopt project intake/requirements/acceptance criteria; product/framework classification; architecture review and ADRs; PR/code review; type/lint/test/build gates; security/privacy/dependency review; accessibility sign-off and performance budgets; release/rollback/maintenance ownership; and handover/retrospective.
+- Beginner, intermediate and advanced developer paths with practical assessment.
+- Public articles, diagrams, walkthroughs and non-confidential case studies.
+- Learning material tied back to canonical standards.
 
-## P7 — Developer and intern onboarding
+## P9 — Future engineering domains (reserved, no decisions yet)
 
-- **Beginner:** HTML/CSS/JavaScript/TypeScript, browser basics, Git and React mental model.
-- **Intermediate:** Vite, routing, URL/server/local state, forms, API boundaries, feature architecture and tests.
-- **Advanced:** accessibility, security, performance, offline/realtime, monorepos, AI-assisted workflows and operations.
-
-Each level includes a practical project and assessment, not just reading.
-
-## P8 — Public engineering knowledge
-
-Publish articles, diagrams, videos, comparisons and case studies from verified, non-confidential work. Link public material back to canonical standards/cookbook pages.
-
-## P9 — Future separate domains
-
-1. Backend engineering and service architecture.
-2. Database engineering: PostgreSQL, MongoDB, modelling, indexes, transactions, migrations and backup.
-3. API architecture: REST, GraphQL, webhooks, event schemas and versioning.
-4. DevOps/cloud/hosting: containers, CI/CD, environments, monitoring and disaster recovery.
-5. AI engineering: LLMs, agents, RAG, embeddings, vector stores, MCP, evaluations, safety and cost.
-6. System design: distributed systems, messaging, queues, cache, consistency and scalability.
+Folders are reserved in `08-future-domains/` for:
+1. Backend engineering.
+2. Database engineering.
+3. API architecture (REST, GraphQL, webhooks, events).
+4. DevOps/cloud/hosting/infrastructure.
+5. AI engineering (LLMs, agents, RAG, embeddings, MCP, evaluations, safety and cost).
+6. System design and distributed systems.
 7. Security engineering and observability.
-8. Mobile and desktop platforms.
+8. Mobile and desktop product engineering.
 
-Each domain receives its own standards, cookbook, blueprint/starter, learning pack and governance. Keep these decisions out of the frontend baseline.
+Use `05-templates/domain-pack/` when a domain is opened. Each domain must receive its own approved standard, selection guide, cookbook, blueprint/starter where appropriate, learning path, references and ADRs. Do not choose frameworks or providers in these placeholder folders.
 
-## Execution principles
+## Execution rules
 
-- Finish P1 editorial review, then P2, then P3 before broad expansion.
-- Do not label scaffolds as completed products.
-- Do not mark CI, tests, builds or deployment complete without evidence.
-- Update this roadmap and linked issues/ADRs when milestones change.
-- Measure value by consistency, maintainability, onboarding, defect reduction and delivery confidence—not page count.
+1. Complete P2 and P3 verification before expanding into many technologies.
+2. Do not label source code as tested, build-ready or deployed without evidence.
+3. Use owner-approved decisions; ask only about genuinely unresolved product requirements.
+4. Update README, project context, handoff and this roadmap with each material change.
+5. Measure success by maintainability, onboarding, defect reduction and delivery confidence—not raw folder count.
