@@ -224,7 +224,7 @@ Never commit API keys, tokens, credentials, private keys, client personal data, 
 - Editable Mermaid architecture diagram catalogue.
 - Root README reorganised around Explore, Learn, Engineering and Reference.
 - Portal information architecture SVG included at `docs/assets/portal-information-architecture.svg`.
-- Astro + Starlight website source, four-path sidebar, dark styling and audience content created. The committed site lockfile, canonical Markdown sync and static production build have passed CI.
+- Astro + Starlight website source includes the four-path sidebar, responsive dark styling, audience pages and canonical Markdown sync. Its committed lockfile and static production build passed GitHub Actions.
 - React + Vite starter source created with app shell, router/provider setup, task feature, in-memory demo data adapter, Zod schemas, API boundary, tests and Playwright smoke test.
 - Initial learning paths, professional references and reusable future-domain templates created.
 - Reserved domain-pack directories exist for backend, database, API, DevOps/cloud, AI engineering, system design, security/observability and mobile/desktop. These do not select any technology.
@@ -232,7 +232,7 @@ Never commit API keys, tokens, credentials, private keys, client personal data, 
 ### Still requires verification or completion
 
 - Continue running frozen installs and website/starter quality workflows for subsequent changes.
-- Fix compatibility or content issues revealed by future builds.
+- Complete manual keyboard, screen-reader and responsive review of the website and starter.
 - Keep dependency versions and migration notes current against official sources.
 - Complete keyboard/screen-reader review, responsive review and content/source verification on the site.
 - Configure hosting/DNS/deployment only after infrastructure is separately approved.
@@ -242,6 +242,6 @@ Never commit API keys, tokens, credentials, private keys, client personal data, 
 
 ### CI status rule
 
-The documentation relative-link workflow last passed on the previous baseline commit `9aa79a18fb98c53b9a7f175983f104ee9656a2c8` (run #52787206066). This is historical evidence only. Check a new run after the current set of repository updates before describing current CI as green.
+Both current GitHub Actions workflows passed on commit `f6f1898e41ceb40c3f6d29345f9481ab6b4dd499` on 30 December 2026: Documentation Checks run #52792772150 and Product Checks run #52792772148. The product workflow verified frozen installs, the Starlight static build, starter typecheck, lint, unit/MSW tests, production build and Playwright Chromium journey. Re-check after every later change.
 
 Keep this section and `ROADMAP.md` in sync with actual GitHub content and workflow evidence. A committed scaffold is not the same as a built, tested or deployed product.
