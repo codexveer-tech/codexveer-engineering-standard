@@ -110,7 +110,7 @@ pnpm build
 pnpm preview
 ```
 
-The site copies canonical standards, cookbooks, blueprints, ADRs, learning resources, templates, reference content and future-domain placeholders into a generated read-only source section before dev/build. Edit canonical root Markdown, not the generated copies. The production site is not yet deployed.
+The site copies canonical standards, cookbooks, blueprints, ADRs, learning resources, templates, reference content and future-domain placeholders into a generated read-only source section before dev/build. Edit canonical root Markdown, not the generated copies. The site has a committed pnpm lockfile and its static production build passed GitHub Actions. The production site is not yet deployed.
 
 ## Start the React + Vite starter
 
@@ -132,7 +132,7 @@ pnpm exec playwright install chromium
 pnpm test:e2e
 ```
 
-The sample task feature uses an in-memory adapter deliberately. No backend or database has been selected. The starter source is committed, but its dependency installation, lockfile generation and browser tests still need to be run before treating it as a verified production template.
+The sample task feature uses an in-memory adapter deliberately. No backend or database has been selected. The starter has committed pnpm lockfile and passed the CI typecheck, lint, unit/MSW tests, production build and Playwright smoke journey. These checks validate the scaffold; each product still needs its own security, API and production acceptance review.
 
 ## Current delivery status
 
