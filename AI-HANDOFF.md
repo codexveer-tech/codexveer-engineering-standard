@@ -2,115 +2,84 @@
 
 This is the continuity contract for ChatGPT, Codex, Claude Code, Copilot and human developers. No previous conversation is required.
 
-## Read first
+## Read in this order
 
-1. `README.md` — purpose, scope, repository map and status.
-2. `PROJECT_CONTEXT.md` — owner-approved decisions, boundaries and long-term intent.
-3. `ROADMAP.md` — priority order and acceptance criteria.
+1. `README.md` — purpose, four documentation paths, structure and status.
+2. `PROJECT_CONTEXT.md` — owner-approved decisions, scope and future domain boundaries.
+3. `ROADMAP.md` — actual priorities and acceptance criteria.
 4. `AGENTS.md`, `GOVERNANCE.md`, `CONTRIBUTING.md`.
-5. `00-approved-standards/frontend-standard.md` and `frontend-technology-selection.md`.
-6. `03-architecture-decisions/0001-frontend-standard-baseline.md`.
-7. `01-cookbooks/frontend/react-vite/README.md` and `MASTERBOOK.md`.
-8. Relevant product blueprint, template and learning resources.
+5. Relevant approved standard and ADR.
+6. Relevant cookbook, starter, learning path, blueprint and reference.
 
-Before editing, inspect the current GitHub tree, main branch head, open issues/PRs and latest Actions run. Never trust a stale local bundle over current main.
+Before editing, inspect current main, file tree, commits, issues/PRs and the latest Actions run. Current GitHub main outranks old ZIPs, summaries and generated copies.
 
-## Repository identity and mission
+## Identity and mission
 
 - Repository: `codexveer-tech/codexveer-engineering-standard`
 - Branch: `main`
 - Owner: `@codexveer-tech`
-- Mission: public, non-confidential engineering standards and learning library.
-- Active domain: React + Vite frontend engineering.
-- Next milestones: canonical runnable React + Vite starter, then public Explore/Learn/Engineering documentation portal.
+- Mission: public non-confidential engineering standards and learning system.
+- Current technical domain: frontend engineering, React + Vite primary and Next.js secondary where justified.
+- Documentation website paths: Explore, Learn, Engineering, Reference.
 
-## Owner-approved frontend decisions — do not ask the owner to repeat them
+## Owner-approved technical decisions
 
-- React + Vite is the default for interactive web applications.
-- Next.js is the secondary React framework for justified SSR, public SEO/metadata, Server Components or integrated server capabilities.
-- Production frontend uses TypeScript strict mode and pnpm.
-- Architecture is feature-first with explicit public module boundaries, FSD-style organisation where useful, and Clean Architecture selectively within complex features.
-- React Router Data Mode is the Vite SPA routing default. Next.js uses its native router.
-- nuqs is preferred for meaningful URL-backed state; canonical URL state contributes to the TanStack Query key.
-- TanStack Query is the one canonical remote-data cache.
-- Native React state first; Zustand only for shared client-only state when required.
-- React Hook Form + Zod for forms and runtime validation.
-- Tailwind + shadcn/ui using Base UI foundations for new projects; existing Radix projects remain valid.
-- Testing baseline: Vitest + Testing Library + MSW + Playwright.
-- WCAG 2.2 AA is the accessibility target, with manual checks in addition to automation.
-- One repository per app by default; pnpm workspaces/Turborepo when shared apps/packages justify them; Nx only for complex project graphs.
-- AI changes must be bounded, tested, reviewable and human-approved.
+React + Vite; Next.js only for justified rendering/server needs; strict TypeScript; pnpm; hybrid feature-first/FSD-style public boundaries with selective Clean Architecture; React Router Data Mode for Vite; nuqs for shareable URL state; TanStack Query as the one remote-data cache; React state first and Zustand only for shared client state; React Hook Form + Zod; Tailwind + shadcn/ui with Base UI foundations; Vitest + Testing Library + MSW + Playwright; WCAG 2.2 AA; single repo per app by default with workspace tooling only when justified; bounded, tested, human-reviewed AI work.
 
-Do not silently change company defaults. For a company-wide change, collect evidence, write an ADR, update approved standards, then align cookbooks, blueprints and starter.
+Do not ask the owner to repeat these decisions. Do not silently change them. Company-wide change needs evidence, ADR, owner approval and aligned documents.
 
-## Scope boundaries
+## Current repository shape
 
-The frontend standard does not select backend frameworks, database engines, GraphQL servers, hosting/cloud vendors, container infrastructure or organisation-wide DevOps. Those are separate future standards. Frontend content may describe browser-side API contracts, runtime validation, session UX and error mapping.
+- `00-approved-standards/`: authoritative policy.
+- `01-cookbooks/`: detailed how-to and alternatives, including 28-chapter React + Vite Masterbook.
+- `02-project-blueprints/`: product-specific starting approaches.
+- `03-architecture-decisions/`: rationale, consequences and review triggers.
+- `04-learning-resources/`: source references and learning paths.
+- `05-templates/`: ADR, kickoff, review, handover and domain-pack template.
+- `06-examples-and-starters/`: navigation to examples and starter.
+- `07-reference/`: API boundary, checklists, troubleshooting and migration guides.
+- `08-future-domains/`: reserved backend/database/API/DevOps/AI/system-design/security/mobile packs; no technology approvals implied.
+- `starters/react-vite/`: frontend-only starter with task demo and in-memory adapter.
+- `website/`: Astro + Starlight documentation website source with four-path navigation.
+- `docs/`: repository navigation and portal information-architecture diagram.
+- `scripts/`: Markdown link validation and website source sync.
 
-Future domains: backend, databases, API design, DevOps/cloud, AI engineering, system design/reliability, security/observability, mobile and desktop.
+## Canonical-source rules
 
-## Keep artefact types distinct
+- Approved standards and root Markdown are canonical.
+- `website/src/content/docs/source/` is generated; never edit it directly.
+- Update audience pages by linking to canonical sources, not by duplicating technical policy.
+- The portal source is committed, but static build/deployment must be independently verified.
+- The starter source is committed, but lockfile/install/tests/build/browser verification remain required.
 
-- Approved standards: concise authority.
-- Cookbooks: detailed how-to, alternatives, examples, trade-offs and failure modes; not every tool is mandatory.
-- Project blueprints: product-specific starting points adapted to requirements.
-- ADRs: material decision rationale, consequences and review triggers.
-- Learning resources: official docs, migration notes, selected articles/talks and exercises.
+## Future domains
 
-## Mandatory working rules
+Do not select frameworks, vendors or services for backend, databases, API servers, DevOps/cloud, AI engineering, system design, security/observability or mobile/desktop until the domain is deliberately opened. Start from `05-templates/domain-pack/`, collect requirements and alternatives, verify official sources and record approvals/ADRs.
 
-1. Inspect the current tree and relevant file content before writing.
-2. Read the relevant approved standard and ADR first.
-3. Do not ask again about decisions already recorded in `PROJECT_CONTEXT.md`.
-4. Do not invent owner approval, package versions, benchmarks, citations, test results or deployment status.
-5. Verify version/security claims against official sources and date the review.
-6. Label content Default, Required, Optional, Advanced, Experimental or Deprecated.
-7. A cookbook tool is not automatically required in every project.
-8. Preserve approved material and minimise unnecessary changes.
-9. Update navigation and cross-links when adding/moving content.
-10. Use synthetic data; never publish secrets, customer personal data, private incidents or confidential information.
-11. Keep standards, cookbooks, ADRs, blueprints and starter aligned.
-12. Distinguish source completion from verified CI, runnable builds and production deployment.
+## Next actions in priority order
 
-## Verification
+1. Install dependencies and generate/commit pnpm lockfiles separately for `website/` and `starters/react-vite/`.
+2. Run website source sync and Starlight build. Fix navigation, route, content schema and styling issues.
+3. Run starter clean install, typecheck, lint, Vitest/MSW tests, production build and Playwright. Fix all failures.
+4. Add GitHub Actions workflows for the website build and starter quality gates after local commands are stable.
+5. Review the four lanes for completeness, link accuracy, keyboard/screen-reader access, responsive layout and useful content.
+6. Verify package versions and migration paths against official documentation; maintain date-stamped version policy.
+7. Configure hosting/deployment only after infrastructure ownership and choices are approved.
+8. Grow learning paths, reference pages and real project blueprints.
+9. Open future engineering domains only when justified by project needs.
 
-Documentation:
-```bash
-node scripts/check-links.mjs
-```
+## Working and verification rules
 
-Canonical starter (when present): frozen clean install, typecheck, lint, unit/component tests, production build and Playwright critical journeys.
+- Read approved standards and ADRs before changing code.
+- Use synthetic data; never expose private/client information or credentials.
+- Label source, proposal, scaffold, test result and deployment status accurately.
+- Do not claim CI passed from an old run. Inspect the latest run for the current commit.
+- Do not claim static site or starter builds pass until actually run.
+- Run:
+  ```bash
+  node scripts/check-links.mjs
+  node scripts/sync-website-content.mjs
+  ```
+  Then run dependency-backed builds and tests as described in each subproject README.
+- Report exact changed paths, commands run, results and remaining gaps. Perform work in the current task; do not promise background work.
 
-Docs portal (when present): source-sync check, static build, keyboard and accessibility review.
-
-## CI rules
-
-- Inspect the newest Actions run for the relevant commit.
-- Inspect failed job and step logs, not only the badge.
-- Fix root causes before retrying.
-- Verify a new run against the new commit before saying CI passed.
-- A successful historical run does not prove the current commit is green.
-
-## Current work queue
-
-1. Keep the complete 28-chapter React + Vite Masterbook accurate and navigable.
-2. Review chapters, code examples and version claims against primary sources and approved defaults.
-3. Build canonical React + Vite starter with one end-to-end vertical slice and frozen lockfile.
-4. Build the Astro Starlight Explore/Learn/Engineering portal from canonical Markdown, after validating the framework choice.
-5. Build technology-specific learning packs.
-6. Validate standards through admin, CRM and AI reference projects.
-7. Expand separate engineering domains only after the first three foundations are useful.
-
-## Source-of-truth rules
-
-- Current approved standards outrank cookbook prose.
-- Accepted ADRs explain material decisions.
-- Project-approved blueprint/ADR outranks generic defaults for that project.
-- Current official docs outrank stale version snapshots.
-- Current Git history outranks old ZIP archives.
-- If an asset is missing, do not claim it was committed. Use editable source or report the absence.
-- Never say a build, test, deployment or CI passed unless its actual result was checked.
-
-## Completion report
-
-For each unit, report changed paths, content/decisions added, commands/tests actually run, CI run URL/conclusion if available, and remaining gaps. Keep it factual and concise.
