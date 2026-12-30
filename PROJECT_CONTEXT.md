@@ -215,14 +215,34 @@ AI-created code must be bounded, reviewable and tested. Humans own merges, secur
 
 Never commit API keys, tokens, credentials, private keys, client personal data, production identifiers, private incident details, confidential contracts/pricing or restricted runbooks. Use synthetic examples and keep internal operational material in access-controlled systems.
 
-## 13. Current repository status
+## 13. Current repository status — 30 December 2026
 
-- Repository foundation, governance and approved frontend baseline exist.
-- The complete December 2026 Masterbook contains 28 chapters and appendices and is the canonical long-form frontend reference.
-- Editable Mermaid source diagrams live in `01-cookbooks/frontend/react-vite/assets/architecture-diagrams.md`.
-- Markdown link-check workflow exists. The last observed run before this Masterbook publication failed because raster image links were absent. Inspect the new run before marking CI green.
-- Canonical runnable React + Vite starter is not yet published.
-- Public documentation portal is not yet published.
-- Other roadmap items remain planned until files, tests and build/deployment evidence exist.
+### Published and present in main
 
-Keep this status synchronized with the actual repository. Never confuse a draft, local archive or design with committed and verified software.
+- Repository foundation, governance, approved frontend baseline and ADR exist.
+- Complete React + Vite Masterbook: 28 chapters and five appendices.
+- Editable Mermaid architecture diagram catalogue.
+- Root README reorganised around Explore, Learn, Engineering and Reference.
+- Portal information architecture SVG included at `docs/assets/portal-information-architecture.svg`.
+- Astro + Starlight website source, sidebar and dark theme created. Four lanes have their first content pages. Source-library sync script mirrors canonical Markdown into the website.
+- React + Vite starter source created with app shell, router/provider setup, task feature, in-memory demo data adapter, Zod schemas, API boundary, tests and Playwright smoke test.
+- Initial learning paths, professional references and reusable future-domain templates created.
+- Reserved domain-pack directories exist for backend, database, API, DevOps/cloud, AI engineering, system design, security/observability and mobile/desktop. These do not select any technology.
+
+### Still requires verification or completion
+
+- Generate and commit `pnpm-lock.yaml` for both `website/` and `starters/react-vite/`.
+- Perform clean installs, website static build and starter typecheck/lint/unit tests/build/Playwright run.
+- Fix any compatibility or code issues revealed by those builds.
+- Add website and starter build/test workflows to GitHub Actions after lockfiles and commands are stable.
+- Complete keyboard/screen-reader review, responsive review and content/source verification on the site.
+- Configure hosting/DNS/deployment only after infrastructure is separately approved.
+- Continue human technical review of all Masterbook examples and version-sensitive claims.
+- Grow learning exercises, verified talk/video lists, troubleshooting entries and product blueprints.
+- Do not mark future technology domains as approved until requirements, sources and ADRs have been reviewed.
+
+### CI status rule
+
+The documentation relative-link workflow last passed on the previous baseline commit `9aa79a18fb98c53b9a7f175983f104ee9656a2c8` (run #52787206066). This is historical evidence only. Check a new run after the current set of repository updates before describing current CI as green.
+
+Keep this section and `ROADMAP.md` in sync with actual GitHub content and workflow evidence. A committed scaffold is not the same as a built, tested or deployed product.
