@@ -3,7 +3,6 @@
 Reusable templates for repeatable product and engineering work.
 
 - [Project kickoff](project-kickoff.md)
-- [Project README](project-readme.md)
 - [Architecture decision record](architecture-decision-record.md)
 - [Code review](code-review.md)
 - [Project handover](project-handover.md)
