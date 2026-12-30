@@ -81,16 +81,16 @@ The standard is the policy layer. The cookbook explains alternatives; a package 
 | [`00-approved-standards/`](00-approved-standards/README.md) | Concise, authoritative company defaults and quality gates |
 | [`01-cookbooks/`](01-cookbooks/frontend/react-vite/README.md) | Detailed guides, examples, trade-offs and failure modes |
 | [`02-project-blueprints/`](02-project-blueprints/README.md) | Product-specific starting approaches |
-| [`03-architecture-decisions/`](03-architecture-decisions/) | Material decision rationale and review triggers |
+| [ADR-0001](03-architecture-decisions/0001-frontend-standard-baseline.md) | Material decision rationale and review triggers |
 | [`04-learning-resources/`](04-learning-resources/README.md) | Learning paths and curated primary sources |
-| [`05-templates/`](05-templates/) | Kickoff, ADR, review, handover and new-domain templates |
+| [Domain pack template](05-templates/domain-pack/README.md) | Kickoff, ADR, review, handover and new-domain templates |
 | [`06-examples-and-starters/`](06-examples-and-starters/README.md) | Example/starter navigation |
 | [`07-reference/`](07-reference/README.md) | Checklists, API boundaries, troubleshooting and migrations |
 | [`08-future-domains/`](08-future-domains/README.md) | Reserved domain packs; not yet approved or implemented technologies |
 | [`starters/react-vite/`](starters/react-vite/README.md) | Canonical React + Vite application scaffold |
 | [`website/`](website/README.md) | Astro + Starlight documentation website source |
 | [`docs/`](docs/README.md) | Repository documentation and source map |
-| [`scripts/`](scripts/) | Content sync and quality-check scripts |
+| [Repository scripts](scripts/README.md) | Content sync and quality-check scripts |
 
 ## Run the website locally
 
