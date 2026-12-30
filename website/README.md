@@ -7,7 +7,7 @@ The public documentation portal follows four entry paths:
 3. **Engineering** — developers and technical leads working from approved standards.
 4. **Reference** — professional checklists, API boundaries, troubleshooting and migration notes.
 
-The site uses Astro + Starlight. This directory is the implementation source; production hosting and deployment are separate infrastructure decisions.
+The site uses Astro + Starlight. Its `pnpm-lock.yaml` is committed, and the static production build passed GitHub Actions. This directory is the implementation source; production hosting and deployment are separate infrastructure decisions.
 
 ## Run locally
 
@@ -15,7 +15,7 @@ Requirements: Node.js 22.12 or newer and pnpm 10.34.9 or compatible current pnpm
 
 ```bash
 corepack enable
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
