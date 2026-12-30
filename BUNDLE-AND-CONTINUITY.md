@@ -1,39 +1,45 @@
 # Source bundle and continuity
 
-The authoritative source is the current GitHub `main` branch, not an old ZIP archive.
+The current GitHub `main` branch is authoritative. A ZIP, old local copy or AI summary is not authoritative when history has moved forward.
 
-## Reconstruct the project
+## Clone and navigate
 
 ```bash
 git clone https://github.com/codexveer-tech/codexveer-engineering-standard.git
 cd codexveer-engineering-standard
 ```
 
-The repository is documentation-first at this stage. Frontend standards and the complete Masterbook are published source material. The canonical runnable starter and public docs portal are separate roadmap deliverables and must not be assumed to exist until their source directories, commands and CI checks are committed.
+Start with `README.md`, then `PROJECT_CONTEXT.md`, `ROADMAP.md`, `AI-HANDOFF.md` and `AGENTS.md`.
 
-## Continuity order
+## Four documentation paths
 
-1. `README.md`
-2. `PROJECT_CONTEXT.md`
-3. `AI-HANDOFF.md`
-4. `AGENTS.md`
-5. `00-approved-standards/frontend-standard.md`
-6. `03-architecture-decisions/0001-frontend-standard-baseline.md`
-7. `ROADMAP.md`
-8. `01-cookbooks/frontend/react-vite/README.md`
-9. `01-cookbooks/frontend/react-vite/MASTERBOOK.md`
-10. Relevant blueprints and templates.
+- Explore — stakeholder-friendly product and system explanation.
+- Learn — learning paths, concepts, examples and practical exercises.
+- Engineering — approved standards, architecture, implementation and decisions.
+- Reference — API boundaries, checklists, troubleshooting and migration guides.
 
-Before continuing, inspect the live main branch, open GitHub issues/PRs and latest Actions runs. Old source bundles may contain useful drafts or illustrations, but the current Git history is authoritative.
+The website source is `website/`; canonical Markdown remains in the root folders. Do not edit generated copies in `website/src/content/docs/source/`.
 
-## Reproducible documentation check
+## Starter and docs portal
+
+- Canonical React + Vite frontend starter: `starters/react-vite/`.
+- Astro + Starlight portal: `website/`.
+- Reserved future engineering domain packs: `08-future-domains/`.
+- Reusable template for opening a domain: `05-templates/domain-pack/`.
+
+The frontend starter deliberately does not choose a backend, database or hosting provider. Source being present does not mean dependency installation, build or deployment has been verified.
+
+## Quality commands
 
 ```bash
 node scripts/check-links.mjs
+node scripts/sync-website-content.mjs
+cd website && pnpm install && pnpm build
+cd ../starters/react-vite && pnpm install && pnpm typecheck && pnpm lint && pnpm test:run && pnpm build
 ```
 
-The canonical starter and website will have separate documented commands/checks when implemented. Never claim a build or deployment passed unless it was run or the corresponding remote workflow result was inspected.
+For Playwright, install Chromium with `pnpm exec playwright install chromium` and run `pnpm test:e2e`.
 
-## Scope and confidentiality
+## Public / private boundary
 
-This is a public non-confidential engineering knowledge base. Do not include credentials, customer data, private incidents, commercial secrets or restricted runbooks. Use synthetic examples. Internal reference projects may inform lessons but must not be copied or exposed without owner approval.
+Do not add credentials, client data, private incidents, confidential commercial terms or restricted runbooks. Use synthetic examples. Internal projects can inform public standards only after the owner has approved the specific non-confidential lesson to share.
