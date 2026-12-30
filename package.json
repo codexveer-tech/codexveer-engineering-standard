@@ -1,0 +1,9 @@
+{
+  "name": "codexveer-engineering-standard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Codexveer public engineering standards, cookbooks, architecture guidance and learning resources.",
+  "scripts": {
+    "check:links": "node scripts/check-links.mjs"
+  }
+}
