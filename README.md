@@ -99,7 +99,7 @@ Requirements: Node.js 22.12 or newer and pnpm 10.
 ```bash
 corepack enable
 cd website
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
@@ -117,7 +117,7 @@ The site copies canonical standards, cookbooks, blueprints, ADRs, learning resou
 ```bash
 corepack enable
 cd starters/react-vite
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
@@ -141,8 +141,8 @@ The sample task feature uses an in-memory adapter deliberately. No backend or da
 | Approved frontend standard and ADR | Published |
 | Complete React + Vite Masterbook | Published: 28 chapters and five appendices |
 | Four-lane documentation information architecture | Published in README and website source |
-| Astro + Starlight documentation portal source | Committed; local build and accessibility review pending |
-| Canonical React + Vite starter source | Committed; lockfile, install, tests and browser verification pending |
+| Astro + Starlight documentation portal | Source, committed lockfile and static build verified in CI; accessibility review and production deployment pending |
+| Canonical React + Vite starter | Source, committed lockfile and CI verification complete (typecheck, lint, tests, build and Playwright); product-specific adaptation remains |
 | Learning paths and practical reference pages | Initial versions published; content review continues |
 | Future domain packs | Structure reserved; technologies and standards not selected |
 | Production website hosting/deployment | Not configured |
