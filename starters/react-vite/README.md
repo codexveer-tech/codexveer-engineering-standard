@@ -94,4 +94,8 @@ src/
 
 This repository source is prepared as a starter, but it has not yet been dependency-installed or browser-tested in the authoring environment because the package registry was unreachable. Generate and commit `pnpm-lock.yaml`, run every verification command above, and make the resulting GitHub Actions checks green before treating a project generated from it as verified.
 
+### TypeScript compiler and lint compatibility
+
+TypeScript 7.1.2 is the current compiler line, but the default typescript-eslint path still expects TypeScript 6 or older. The starter therefore uses TypeScript 6.0.2 for predictable type-aware tooling. TypeScript 7 can be evaluated separately with TypeScript 6 installed alongside it and the experimental native backend enabled; do not remove the stable compiler until the lint toolchain supports the chosen configuration. See the [typescript-eslint TypeScript 7 guide](https://typescript-eslint.io/blog/native-typescript-backends/).
+
 Adapt authentication, authorisation, CSP, API contracts, logging, monitoring, accessibility requirements and release procedures to each actual product. Never place secrets in `.env.example`.
