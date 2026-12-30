@@ -1,0 +1,14 @@
+# Architecture Decisions
+
+This directory records material, owner-approved engineering decisions. Accepted ADRs explain context, alternatives, rationale, consequences and review triggers.
+
+## Current decisions
+
+- [ADR-0001 — Frontend standard baseline](0001-frontend-standard-baseline.md)
+
+## Decision policy
+
+- Do not use an ADR for every small code choice.
+- Record decisions that affect architecture, security, cost, team workflow, support or migration.
+- Mark status clearly: Proposed, Accepted, Superseded or Deprecated.
+- A company-wide default changes only after evidence, owner approval and coordinated updates to the approved standard, cookbook, starter and website.
