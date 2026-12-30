@@ -6,7 +6,6 @@ export default defineConfig({
     starlight({
       title: 'Codexveer Engineering',
       description: 'Explore the engineering approach, learn the craft, implement approved standards, and find professional references.',
-      defaultTheme: 'dark',
       customCss: ['./src/styles/custom.css'],
       social: [{
         icon: 'github',
