@@ -13,7 +13,7 @@ A living, practical standard for selecting, building, testing, releasing, and ma
 | Choose an architecture for a new product | [Frontend technology selection](00-approved-standards/frontend-technology-selection.md) |
 | Understand how the standard is maintained | [Governance](GOVERNANCE.md) |
 | Contribute or propose a change | [Contributing](CONTRIBUTING.md) |
-| Understand how this repository is organised | [Repository map](docs/repository-map.md) |
+| Understand how this repository is organised | [Repository map](docs/repository-map.md) |\n| See what is planned next | [Roadmap](ROADMAP.md) |
 
 ## What this repository is
 
