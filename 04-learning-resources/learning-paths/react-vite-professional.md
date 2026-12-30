@@ -17,7 +17,7 @@
 
 ## Capstone
 
-Extend the [canonical React + Vite starter](../../../../starters/react-vite/) with a second feature and a simulated API adapter. Preserve URL state, add runtime schema validation, test failure behaviour and document one ADR.
+Extend the [canonical React + Vite starter](../../starters/react-vite/README.md) with a second feature and a simulated API adapter. Preserve URL state, add runtime schema validation, test failure behaviour and document one ADR.
 
 ## Assessment
 
