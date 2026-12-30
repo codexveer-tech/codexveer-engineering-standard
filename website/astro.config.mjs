@@ -1,0 +1,58 @@
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+
+export default defineConfig({
+  integrations: [
+    starlight({
+      title: 'Codexveer Engineering',
+      description: 'Explore the engineering approach, learn the craft, implement approved standards, and find professional references.',
+      defaultTheme: 'dark',
+      customCss: ['./src/styles/custom.css'],
+      social: [{
+        icon: 'github',
+        label: 'GitHub',
+        href: 'https://github.com/codexveer-tech/codexveer-engineering-standard',
+      }],
+      sidebar: [
+        { label: 'Explore', items: [
+          { label: 'Overview', link: '/explore/' },
+          { label: 'What we build', link: '/explore/what-we-build/' },
+          { label: 'Product capabilities', link: '/explore/product-capabilities/' },
+          { label: 'System overviews', link: '/explore/system-overviews/' },
+          { label: 'Workflows and diagrams', link: '/explore/workflows/' },
+        ]},
+        { label: 'Learn', items: [
+          { label: 'Overview', link: '/learn/' },
+          { label: 'Learning paths', link: '/learn/learning-paths/' },
+          { label: 'Concepts', link: '/learn/concepts/' },
+          { label: 'Examples', link: '/learn/examples/' },
+          { label: 'Tutorials and exercises', link: '/learn/tutorials-exercises/' },
+        ]},
+        { label: 'Engineering', items: [
+          { label: 'Overview', link: '/engineering/' },
+          { label: 'Approved standards', link: '/engineering/approved-standards/' },
+          { label: 'Architecture', link: '/engineering/architecture/' },
+          { label: 'Implementation', link: '/engineering/implementation/' },
+          { label: 'Trade-offs and decisions', link: '/engineering/trade-offs/' },
+          { label: 'React + Vite Masterbook', link: '/engineering/react-vite/' },
+          { label: 'Canonical React + Vite starter', link: '/engineering/react-vite-starter/' },
+        ]},
+        { label: 'Reference', items: [
+          { label: 'Overview', link: '/reference/' },
+          { label: 'API references', link: '/reference/api/' },
+          { label: 'Checklists', link: '/reference/checklists/' },
+          { label: 'Troubleshooting', link: '/reference/troubleshooting/' },
+          { label: 'Migration guides', link: '/reference/migrations/' },
+        ]},
+        { label: 'Source library', collapsed: true, items: [
+          { label: 'Approved standards', link: '/source/00-approved-standards/' },
+          { label: 'React + Vite cookbook', link: '/source/01-cookbooks/frontend/react-vite/' },
+          { label: 'Project blueprints', link: '/source/02-project-blueprints/' },
+          { label: 'Architecture decisions', link: '/source/03-architecture-decisions/' },
+          { label: 'Learning resources', link: '/source/04-learning-resources/' },
+          { label: 'Templates', link: '/source/05-templates/' },
+        ]},
+      ],
+    }),
+  ],
+});
