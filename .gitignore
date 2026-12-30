@@ -12,12 +12,27 @@ Thumbs.db
 *.pem
 *.key
 
-# Build outputs / caches
+# Dependencies and package manager
+node_modules/
+.pnpm-store/
+.pnp.*
+*.log
+
+# Generated / build outputs
 dist/
 build/
 coverage/
 .next/
 .turbo/
-node_modules/
-.pnpm-store/
-*.log
+.astro/
+website/dist/
+website/src/content/docs/source/
+starters/react-vite/dist/
+starters/react-vite/coverage/
+starters/react-vite/playwright-report/
+starters/react-vite/test-results/
+
+# Local caches / temporary files
+*.tsbuildinfo
+.cache/
+.tmp/

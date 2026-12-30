@@ -1,8 +1,18 @@
-# Documentation
+# Documentation and Information Architecture
 
-This public repository serves two audiences:
+The documentation experience follows the user's four journeys:
 
-1. Customers, stakeholders and non-developers: product-facing explanation, capabilities, workflows, diagrams and getting-started material.
-2. Developers and technical learners: architecture, implementation, trade-offs, tests, security, performance and learning resources.
+- **Explore:** what Codexveer builds, product capabilities, system overviews and visual workflows.
+- **Learn:** progressive learning paths, concepts, examples, tutorials and exercises.
+- **Engineering:** approved standards, architecture, implementation and trade-offs.
+- **Reference:** API contracts, checklists, troubleshooting and migration guides.
 
-Keep the root README navigational. Detailed material belongs in focused chapters. Private client runbooks, internal incident reports and operational secrets do not belong here.
+The canonical engineering content remains in the top-level standards, cookbooks, ADRs, blueprints, learning and reference directories. The Astro + Starlight website presents this content for different audiences and generates a source-library mirror at build time.
+
+## Local tooling
+
+- Check repository-relative Markdown links: `node scripts/check-links.mjs`.
+- Sync canonical Markdown into the site: `node scripts/sync-website-content.mjs`.
+- Build the website: `cd website && pnpm install && pnpm build`.
+
+See [the repository map](repository-map.md), [project context](../PROJECT_CONTEXT.md), and [roadmap](../ROADMAP.md).

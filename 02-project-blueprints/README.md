@@ -1,11 +1,25 @@
 # Project Blueprints
 
-Blueprints combine company defaults with product-specific requirements. They are starting points, not rigid templates.
+Blueprints describe a product-specific starting architecture. They are not universal architectures or production guarantees. Adapt each one to the real requirements and record meaningful deviations in an ADR.
 
-- SaaS: saas/README.md
-- CRM: crm/README.md
-- Dashboard: dashboard/README.md
-- Ecommerce: ecommerce/README.md
-- AI platform: ai-platform/README.md
+## Current product types
 
-Each blueprint documents product assumptions, architecture, state ownership, integrations, quality risks, security/accessibility and justified deviations.
+- [SaaS](saas/README.md)
+- [Ecommerce](ecommerce/README.md)
+- [Dashboard](dashboard/README.md)
+- [CRM](crm/README.md)
+- [AI platform](ai-platform/README.md)
+
+## Blueprint contract
+
+Every mature blueprint should include:
+- product problem, users and acceptance criteria;
+- rendering/framework decision;
+- frontend architecture and state ownership;
+- API boundary assumptions without prescribing a backend;
+- accessibility, security and performance requirements;
+- test strategy, release gates and maintenance;
+- optional capabilities with adoption triggers;
+- an example project shape and associated ADRs.
+
+Do not mark a blueprint as production-proven until a real project validates it.

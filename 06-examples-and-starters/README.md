@@ -1,7 +1,14 @@
 # Examples and Starters
 
-The canonical React + Vite starter will demonstrate the approved baseline with a small production-conscious vertical slice.
+This folder provides navigation to demonstrations and reusable code foundations. The canonical starter implementation is kept separately at [`starters/react-vite/`](../starters/react-vite/README.md).
 
-It should include strict TypeScript and pinned Node/pnpm; Vite and React; React Router Data Mode; nuqs; TanStack Query; React Hook Form and Zod; Tailwind and shadcn/ui with Base UI; Vitest, Testing Library, MSW and Playwright; lint/format and GitHub Actions; an environment example without secrets; feature-first boundaries; loading/empty/error states; accessibility and CI gates.
+## Current example
 
-Do not install optional libraries merely to demonstrate them. Keep the starter small, understandable and upgradeable.
+- [Codexveer React + Vite starter](../starters/react-vite/README.md): strict TypeScript, Vite, routing, URL state, server-data cache, validated forms, task feature, tests and a replaceable in-memory demo adapter.
+
+## Rules
+
+- Keep reusable starter source separate from conceptual examples.
+- Examples use synthetic data and identify whether they are illustrative, tested or production-verified.
+- Optional recipes do not become default dependencies.
+- Do not embed backend, database or hosting assumptions before those domains are approved.

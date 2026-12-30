@@ -1,139 +1,178 @@
 # Codexveer Engineering Standard
 
-**A practical engineering system for choosing, building, testing, shipping and maintaining software.**
+**A practical engineering system for exploring, learning, building and referencing reliable software.**
 
 > Build the smallest architecture that safely satisfies the product's real requirements. Prefer clear defaults, explain trade-offs, record meaningful exceptions, and improve the standard from evidence gathered in real projects.
 
 **Repository:** [codexveer-tech/codexveer-engineering-standard](https://github.com/codexveer-tech/codexveer-engineering-standard)  
 **Owner:** [@codexveer-tech](https://github.com/codexveer-tech)  
-**Edition:** Foundation 0.2.x · **Context baseline:** 30 December 2026
-
-## Start here
-
-| Goal | Source |
-|---|---|
-| Understand purpose, scope and complete plan | [Project context](PROJECT_CONTEXT.md) · [Roadmap](ROADMAP.md) |
-| Start a React + Vite product | [React + Vite cookbook](01-cookbooks/frontend/react-vite/README.md) |
-| Read the complete frontend reference | [React + Vite Masterbook — 28 chapters](01-cookbooks/frontend/react-vite/MASTERBOOK.md) |
-| Check company frontend defaults | [Approved frontend standard](00-approved-standards/frontend-standard.md) |
-| Select React + Vite or Next.js | [Frontend technology selection](00-approved-standards/frontend-technology-selection.md) |
-| Apply quality gates | [Production quality gates](00-approved-standards/production-quality-gates.md) |
-| Continue with an AI coding agent | [AI handoff](AI-HANDOFF.md) · [AGENTS.md](AGENTS.md) |
-| Understand decisions/governance | [Governance](GOVERNANCE.md) · [ADR-0001](03-architecture-decisions/0001-frontend-standard-baseline.md) |
-
-## What Codexveer is building
-
-This repository is the public, non-confidential source of truth for Codexveer engineering standards and learning material. It serves the owner and technical leads, developers/collaborators, interns/learners, and clients/stakeholders. It is intended to improve consistency, maintainability, onboarding, product quality and delivery confidence—not to collect every popular library.
-
-## Scope
-
-### Active now: frontend engineering
-
-**React + Vite is the primary stack** for interactive web applications: SaaS workspaces, CRM/ERP systems, admin panels, dashboards, internal tools, customer portals and AI interfaces.
-
-**Next.js is the secondary React framework**, used when requirements justify SSR, public SEO/metadata, React Server Components or integrated server capabilities. It is not the default for every project.
-
-The React + Vite cookbook covers product/rendering selection, setup, architecture, components, routing, URL and remote state, forms, browser/API integration, realtime/offline capabilities, accessibility, performance, security boundaries, reliability, testing, CI/CD, versioning, release, AI-assisted development and professional delivery.
-
-### Future domains: separate standards and cookbooks
-
-These are deliberately outside the frontend standard and will each receive a separate standard, cookbook, learning path and appropriate starter/blueprints:
-
-- Backend engineering and service architecture.
-- Database engineering and data modelling.
-- API architecture: REST, GraphQL, webhooks and event contracts.
-- DevOps, CI/CD, cloud, hosting and infrastructure.
-- AI engineering and AI-native products.
-- System design, distributed systems, scalability and reliability.
-- Security engineering and observability.
-- Mobile, desktop and specialised product platforms.
-
-Frontend chapters may define browser-side integration contracts; they do not select backend frameworks, databases, API servers, hosting providers or cloud architecture.
-
-## Approved frontend baseline
-
-| Concern | Company default | Boundary |
-|---|---|---|
-| Primary application stack | React + Vite | Default for interactive application experiences |
-| Secondary React framework | Next.js | Use for justified SSR, SEO/metadata, Server Components or integrated server features |
-| Language | TypeScript strict mode | Production baseline |
-| Package manager | pnpm | Commit lockfile; frozen installs in CI |
-| Architecture | Feature-first with explicit public boundaries; FSD-style where useful; Clean Architecture selectively | Keep simple apps simple; add layers only when they solve real complexity |
-| Routing | React Router Data Mode for Vite | Next.js apps use Next.js routing |
-| URL state | nuqs for substantial shareable search/filter/sort/page state | Native params suffice for simple cases |
-| Remote state | TanStack Query as the one canonical browser remote-data cache | Avoid duplicate caches |
-| Local/shared UI state | Native React state first; Zustand only for shared client-only state when needed | Do not mirror server records into another store |
-| Forms and validation | React Hook Form + Zod | Validate untrusted runtime data |
-| Styling/UI | Tailwind CSS + shadcn/ui with Base UI for new projects | Existing Radix systems remain valid |
-| Tests | Vitest + Testing Library + MSW + Playwright | Retain equivalent coverage for existing team tools |
-| Accessibility | WCAG 2.2 AA target; automated and manual checks | A score alone does not prove conformance |
-| Repository | One repo per app by default | pnpm workspaces/Turborepo when apps/packages genuinely share code |
-| AI development | Bounded tasks, repo instructions, tests, reviewable diffs and human approval | AI output is untrusted until reviewed |
-
-The cookbook explains alternatives and trade-offs. **A tool appearing in a chapter does not make it mandatory.** The approved standard is the policy layer.
-
-## Deliverables and actual status
-
-| Deliverable | Completion means | Status |
-|---|---|---|
-| React + Vite cookbook | Complete reference on product choice, setup, architecture, state/data, quality, security, tests, delivery and AI workflows | **Complete source edition:** 28 chapters and appendices published in the Masterbook |
-| Canonical React + Vite starter | Clean-clone runnable starter, approved stack, vertical slice, lockfile, tests and CI | **Next — not published yet** |
-| Public docs portal | Explore / Learn / Engineering experience sourced from canonical Markdown | **Planned after starter** |
-| Learning library | Official docs, migration guides, practitioner resources and exercises | Planned |
-| Reference applications | Admin, CRM and AI workspace validate standards in real use | Planned |
-| Broader standards | Separate backend/database/API/DevOps/AI/system-design guides | Future |
-
-See [ROADMAP.md](ROADMAP.md) for the full sequence and acceptance criteria. A source document or scaffold is not production-verified until its checks pass.
-
-## Repository map
-
-| Path | Purpose |
-|---|---|
-| `00-approved-standards/` | Concise company defaults, selection rules and quality gates |
-| `01-cookbooks/` | Detailed how-to material, alternatives, examples and trade-offs |
-| `02-project-blueprints/` | Product-specific approaches: SaaS, ecommerce, dashboard, CRM, AI platform |
-| `03-architecture-decisions/` | Material decision rationale, consequences and review triggers |
-| `04-learning-resources/` | Curated primary documentation and learning material |
-| `05-templates/` | Kickoff, README, ADR, code review and handover templates |
-| `06-examples-and-starters/` | Example/starter navigation |
-| `docs/` | Repository navigation and learner guidance |
-| `PROJECT_CONTEXT.md` | Durable charter, decisions, boundaries and future scope |
-| `AI-HANDOFF.md` and `AGENTS.md` | Instructions for future contributors and AI agents |
-| `ROADMAP.md` | Priorities, workstreams and completion criteria |
-
-## How decisions are made
-
-1. Capture product requirements and delivery constraints before selecting tools.
-2. Start from the approved standard and check whether it fits.
-3. If it does not fit, compare credible alternatives and record an exception or ADR.
-4. Keep the approved standard concise; put implementation detail in the cookbook.
-5. Keep project-specific architecture in that project's blueprint/ADR.
-6. Revisit recommendations when upstream releases, security guidance or real project evidence changes.
-
-See [GOVERNANCE.md](GOVERNANCE.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Quality checks
-
-Run from the repository root:
-
-```bash
-node scripts/check-links.mjs
-```
-
-GitHub Actions runs this check on pushes to `main` and pull requests. Inspect the actual run for the current commit before describing CI as green.
-
-- [Documentation Checks workflow](https://github.com/codexveer-tech/codexveer-engineering-standard/actions/workflows/docs-check.yml)
-- [Security policy](SECURITY.md)
-- [Code of Conduct](CODE_OF_CONDUCT.md)
-
-## Public / private boundary
-
-This is a public standards and learning repository. Never commit credentials, API keys, private keys, client personal data, production identifiers, private incident records, confidential commercial terms, restricted runbooks or unapproved client-specific architecture. Use synthetic examples. Keep internal operational material in access-controlled systems.
-
-## Licensing and reuse
-
-Unless a file states otherwise, repository material is distributed under the repository's [LICENSE](LICENSE). Third-party names, marks, quoted works and linked resources remain their owners' property. Verify licence and commercial-use terms before reusing external code, media or hosted services.
+**Edition:** Foundation 0.3.x · **Context baseline:** 30 December 2026
 
 ---
 
-**Maintenance rule:** recommendations are living guidance, not permanent package mandates. Re-check official documentation, support windows, security advisories and service terms at implementation/upgrade time.
+## The documentation experience
+
+The repository and the planned public documentation website are organised around four user journeys. This information architecture is the main navigation model; it does not imply that every future technology domain has already been implemented.
+
+![Codexveer Engineering portal information architecture](docs/assets/portal-information-architecture.svg)
+
+| Path | Audience | What belongs here |
+|---|---|---|
+| [Explore](website/src/content/docs/explore/index.md) | Customers and non-technical stakeholders | What we build, product capabilities, system overviews, workflows and diagrams |
+| [Learn](website/src/content/docs/learn/index.md) | Interns, learners and developing engineers | Learning paths, concepts, examples, tutorials and exercises |
+| [Engineering](website/src/content/docs/engineering/index.md) | Developers and technical leads | Approved standards, architecture, implementation, trade-offs and decisions |
+| [Reference](website/src/content/docs/reference/index.md) | Practitioners during delivery | API references, checklists, troubleshooting and migration guides |
+
+**Website source:** [`website/`](website/README.md). It is built with Astro + Starlight; the site source is committed, but a production deployment has not been configured or verified.
+
+## Start here
+
+| Your goal | Start with |
+|---|---|
+| Understand the project, scope and decisions | [Project context](PROJECT_CONTEXT.md) |
+| See what is complete and what comes next | [Master roadmap](ROADMAP.md) |
+| Read the complete frontend cookbook | [React + Vite Masterbook — 28 chapters](01-cookbooks/frontend/react-vite/MASTERBOOK.md) |
+| Start a React + Vite project | [Canonical starter](starters/react-vite/README.md) |
+| Check company frontend defaults | [Approved frontend standard](00-approved-standards/frontend-standard.md) |
+| Choose React + Vite or Next.js | [Frontend technology selection](00-approved-standards/frontend-technology-selection.md) |
+| Follow the learning path | [Learning resources](04-learning-resources/README.md) |
+| Find implementation checklists | [Reference library](07-reference/README.md) |
+| Continue using another AI or developer | [AI handoff](AI-HANDOFF.md), then [AGENTS.md](AGENTS.md) |
+
+## Current technical scope
+
+### Active: frontend engineering
+
+**React + Vite is the primary application stack** for interactive products such as SaaS workspaces, CRM/ERP systems, admin panels, dashboards, internal tools, customer portals and AI interfaces.
+
+**Next.js is the secondary React framework**, selected when requirements justify server rendering, public SEO/metadata, React Server Components or integrated server capabilities. It is not the default for every application.
+
+The frontend standard covers React, Vite, strict TypeScript, pnpm, feature-first architecture, React Router Data Mode, nuqs, TanStack Query, React Hook Form, Zod, Tailwind, Base UI, accessibility, performance, browser security boundaries, testing, delivery, AI-assisted development and professional handover.
+
+### Explicitly not selected by the frontend standard
+
+Backend frameworks, databases, API servers, GraphQL servers, hosting providers, cloud accounts, containers and infrastructure-as-code are not prescribed here. Frontend material defines browser-facing contracts only. These domains have separate reserved packs in [`08-future-domains/`](08-future-domains/README.md).
+
+## Approved frontend baseline
+
+| Area | Default | Decision boundary |
+|---|---|---|
+| Application | React + Vite | Next.js only when server rendering/SEO/server capabilities justify it |
+| Language | TypeScript strict mode | Production baseline |
+| Package manager | pnpm | Commit lockfile; use frozen installs in CI |
+| Architecture | Feature-first with explicit public module boundaries | FSD-style concepts where useful; Clean Architecture selectively within complex features |
+| Routing | React Router Data Mode | Next.js applications use their native router |
+| URL-backed state | nuqs | Use for shareable search, filters, sorting and pagination |
+| Remote data | TanStack Query | One canonical remote-data cache |
+| Local state | Native React state first | Zustand only for genuinely shared client-only state |
+| Forms and validation | React Hook Form + Zod | Validate untrusted runtime data |
+| Styling/UI | Tailwind CSS + shadcn/ui on Base UI foundations | Existing Radix systems remain valid |
+| Tests | Vitest + Testing Library + MSW + Playwright | Equivalent coverage may be retained in existing projects |
+| Accessibility | WCAG 2.2 AA target | Automated and manual checks; a score is not proof of conformance |
+| Repositories | One repo per app by default | pnpm workspaces/Turborepo when shared apps/packages justify them |
+| AI development | Bounded tasks, repository instructions, tests and human-reviewed PRs | AI output is untrusted until reviewed |
+
+The standard is the policy layer. The cookbook explains alternatives; a package mentioned in a chapter is not automatically required in every project.
+
+## What is in this repository
+
+| Directory | Role |
+|---|---|
+| [`00-approved-standards/`](00-approved-standards/README.md) | Concise, authoritative company defaults and quality gates |
+| [`01-cookbooks/`](01-cookbooks/frontend/react-vite/README.md) | Detailed guides, examples, trade-offs and failure modes |
+| [`02-project-blueprints/`](02-project-blueprints/README.md) | Product-specific starting approaches |
+| [`03-architecture-decisions/`](03-architecture-decisions/) | Material decision rationale and review triggers |
+| [`04-learning-resources/`](04-learning-resources/README.md) | Learning paths and curated primary sources |
+| [`05-templates/`](05-templates/) | Kickoff, ADR, review, handover and new-domain templates |
+| [`06-examples-and-starters/`](06-examples-and-starters/README.md) | Example/starter navigation |
+| [`07-reference/`](07-reference/README.md) | Checklists, API boundaries, troubleshooting and migrations |
+| [`08-future-domains/`](08-future-domains/README.md) | Reserved domain packs; not yet approved or implemented technologies |
+| [`starters/react-vite/`](starters/react-vite/README.md) | Canonical React + Vite application scaffold |
+| [`website/`](website/README.md) | Astro + Starlight documentation website source |
+| [`docs/`](docs/README.md) | Repository documentation and source map |
+| [`scripts/`](scripts/) | Content sync and quality-check scripts |
+
+## Run the website locally
+
+Requirements: Node.js 22.12 or newer and pnpm 10.
+
+```bash
+corepack enable
+cd website
+pnpm install
+pnpm dev
+```
+
+Build and preview:
+
+```bash
+pnpm build
+pnpm preview
+```
+
+The site copies canonical standards, cookbooks, blueprints, ADRs, learning resources, templates, reference content and future-domain placeholders into a generated read-only source section before dev/build. Edit canonical root Markdown, not the generated copies. The production site is not yet deployed.
+
+## Start the React + Vite starter
+
+```bash
+corepack enable
+cd starters/react-vite
+pnpm install
+pnpm dev
+```
+
+Run the starter checks:
+
+```bash
+pnpm typecheck
+pnpm lint
+pnpm test:run
+pnpm build
+pnpm exec playwright install chromium
+pnpm test:e2e
+```
+
+The sample task feature uses an in-memory adapter deliberately. No backend or database has been selected. The starter source is committed, but its dependency installation, lockfile generation and browser tests still need to be run before treating it as a verified production template.
+
+## Current delivery status
+
+| Deliverable | Status |
+|---|---|
+| Approved frontend standard and ADR | Published |
+| Complete React + Vite Masterbook | Published: 28 chapters and five appendices |
+| Four-lane documentation information architecture | Published in README and website source |
+| Astro + Starlight documentation portal source | Committed; local build and accessibility review pending |
+| Canonical React + Vite starter source | Committed; lockfile, install, tests and browser verification pending |
+| Learning paths and practical reference pages | Initial versions published; content review continues |
+| Future domain packs | Structure reserved; technologies and standards not selected |
+| Production website hosting/deployment | Not configured |
+
+See [ROADMAP.md](ROADMAP.md) for acceptance criteria and remaining tasks. Never describe a source scaffold as deployed or tested unless there is evidence from the relevant build and workflow.
+
+## How standards and decisions are governed
+
+1. Capture product requirements and delivery constraints before selecting tools.
+2. Start from the approved standard and check whether it fits.
+3. When it does not, compare credible alternatives and record a reasoned exception or ADR.
+4. Keep company-wide standards concise and implementation detail in the cookbook.
+5. Keep product-specific choices in that project's blueprint/ADR.
+6. Verify fast-changing versions and security claims against official sources.
+7. Use human review for architecture, security, data and production decisions.
+
+Read [GOVERNANCE.md](GOVERNANCE.md), [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
+## AI and developer continuity
+
+A future contributor should not need this conversation. Read [AI-HANDOFF.md](AI-HANDOFF.md), [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) and [ROADMAP.md](ROADMAP.md) before changing the repository. The instructions in [AGENTS.md](AGENTS.md) apply to coding agents.
+
+## Public / private boundary
+
+This is a public engineering knowledge base. Never commit credentials, API keys, private keys, client personal data, production identifiers, private incident details, confidential commercial terms or restricted runbooks. Use synthetic examples. Keep private client and company operations material in access-controlled systems.
+
+## Licence and reuse
+
+Unless a file states otherwise, repository material is distributed under [LICENSE](LICENSE). Third-party names, marks, quoted works, code and linked media remain the property of their respective owners. Verify licence and commercial-use terms before reuse.
+
+---
+
+**Maintenance principle:** this repository is a living standard, not a permanent list of package versions. Re-check official documentation, support windows, security advisories and service terms at implementation and upgrade time.
