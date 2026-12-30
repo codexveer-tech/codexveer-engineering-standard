@@ -1,0 +1,86 @@
+name: Product checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  documentation-site:
+    name: Build Astro Starlight documentation site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.9
+          run_install: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - name: Install website dependencies
+        working-directory: website
+        run: pnpm install --no-frozen-lockfile
+      - name: Build documentation site
+        working-directory: website
+        run: pnpm build
+      - name: Preserve generated website lockfile
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-pnpm-lock
+          path: website/pnpm-lock.yaml
+          if-no-files-found: ignore
+          retention-days: 7
+
+  react-vite-starter:
+    name: Verify React + Vite starter
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.9
+          run_install: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - name: Install starter dependencies
+        working-directory: starters/react-vite
+        run: pnpm install --no-frozen-lockfile
+      - name: Typecheck
+        working-directory: starters/react-vite
+        run: pnpm typecheck
+      - name: Lint
+        working-directory: starters/react-vite
+        run: pnpm lint
+      - name: Unit and API-boundary tests
+        working-directory: starters/react-vite
+        run: pnpm test:run
+      - name: Production build
+        working-directory: starters/react-vite
+        run: pnpm build
+      - name: Install Playwright browser
+        working-directory: starters/react-vite
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Browser smoke test
+        working-directory: starters/react-vite
+        run: pnpm test:e2e
+      - name: Preserve generated starter lockfile
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: starter-pnpm-lock
+          path: starters/react-vite/pnpm-lock.yaml
+          if-no-files-found: ignore
+          retention-days: 7
