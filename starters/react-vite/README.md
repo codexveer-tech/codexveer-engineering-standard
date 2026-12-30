@@ -23,7 +23,7 @@ Requirements: Node.js 22.12 or newer; Node 26 is the current starter line. Use p
 
 ```bash
 corepack enable
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
@@ -92,7 +92,7 @@ src/
 
 ## Before production use
 
-This repository source is prepared as a starter, but it has not yet been dependency-installed or browser-tested in the authoring environment because the package registry was unreachable. Generate and commit `pnpm-lock.yaml`, run every verification command above, and make the resulting GitHub Actions checks green before treating a project generated from it as verified.
+The starter has a committed `pnpm-lock.yaml`. GitHub Actions has verified the frozen dependency graph, strict typecheck, lint, unit/API-boundary tests, production build and Playwright Chromium smoke journey. Treat this as a validated starter scaffold, not as a complete client product: adapt auth, backend, CSP, permissions, telemetry, privacy, accessibility and release controls to the actual project.
 
 ### TypeScript compiler and lint compatibility
 
