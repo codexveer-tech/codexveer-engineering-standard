@@ -58,6 +58,7 @@ No backend, database, authentication provider or hosting vendor is selected. The
 
 - [ ] Install dependencies and generate/commit `pnpm-lock.yaml`.
 - [ ] Verify package version compatibility against official sources.
+- [ ] Use the new [Product checks workflow](../.github/workflows/product-checks.yml) to validate the website and starter; inspect its actual run before marking builds complete.
 - [ ] Frozen clean install succeeds.
 - [ ] Typecheck, lint, unit/component/MSW tests and production build pass.
 - [ ] Install browser and run Playwright critical journey.
