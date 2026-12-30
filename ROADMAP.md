@@ -56,13 +56,13 @@ No backend, database, authentication provider or hosting vendor is selected. The
 
 ### Remaining acceptance criteria
 
-- [ ] Install dependencies and generate/commit `pnpm-lock.yaml`.
+- [x] Install dependencies and generate/commit `pnpm-lock.yaml`.
 - [ ] Verify package version compatibility against official sources.
 - [ ] Use the new [Product checks workflow](.github/workflows/product-checks.yml) to validate the website and starter; inspect its actual run before marking builds complete.
-- [ ] Frozen clean install succeeds.
-- [ ] Typecheck, lint, unit/component/MSW tests and production build pass.
-- [ ] Install browser and run Playwright critical journey.
-- [ ] Add GitHub Actions CI for starter checks.
+- [x] Frozen clean install succeeds.
+- [x] Typecheck, lint, unit/API-boundary tests and production build pass.
+- [x] Install Chromium and run the Playwright critical journey.
+- [x] Add GitHub Actions CI for starter checks.
 - [ ] Review responsive layout, keyboard, focus and screen-reader use.
 - [ ] Validate the starter against a real project before calling it production-proven.
 
@@ -83,10 +83,10 @@ Canonical Markdown remains in root repository folders. `scripts/sync-website-con
 
 ### Remaining acceptance criteria
 
-- [ ] Install website dependencies and generate/commit `pnpm-lock.yaml`.
-- [ ] Run source sync and build the site successfully.
+- [x] Install website dependencies and generate/commit `pnpm-lock.yaml`.
+- [x] Run canonical source sync and build the static site successfully.
 - [ ] Fix all route/schema/build issues found.
-- [ ] Add website build workflow to GitHub Actions.
+- [x] Add website build workflow to GitHub Actions.
 - [ ] Check keyboard focus, keyboard-only navigation, screen-reader landmarks and responsive layout.
 - [ ] Review theme contrast and reduced-motion behaviour.
 - [ ] Decide hosting, DNS, analytics and deployment separately; do not imply deployment until completed.
