@@ -1,9 +1,23 @@
 :root {
-  color-scheme: dark;
   --sl-color-accent-low: #172b36;
   --sl-color-accent: #65c5c8;
   --sl-color-accent-high: #c6f2ed;
   --sl-content-width: 58rem;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --sl-color-accent-low: #17313a;
+  --sl-color-accent: #69d4c7;
+  --sl-color-accent-high: #c8fff2;
+  --sl-color-white: #f2f6fa;
+  --sl-color-gray-1: #e5edf3;
+  --sl-color-gray-2: #c0ccd6;
+  --sl-color-gray-3: #9aaab8;
+  --sl-color-gray-4: #526474;
+  --sl-color-gray-5: #283744;
+  --sl-color-gray-6: #17232e;
+  --sl-color-black: #0b1117;
 }
 
 .portal-intro {
