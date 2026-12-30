@@ -1,6 +1,16 @@
 # React + Vite Frontend Engineering Masterbook
 
-This is the navigational chapter index for the Codexveer React + Vite cookbook. The detailed December 2026 Masterbook source is being integrated into focused chapters so examples, diagrams, references and upgrade notes can be maintained independently.
+This is the navigational chapter index for the Codexveer React + Vite cookbook. Detailed implementation guidance is being maintained in focused chapters so examples, diagrams, references and upgrade notes can evolve independently.
+
+## Approved starting points
+
+- [Codexveer baseline](00-CODEXVEER-BASELINE.md)
+- [Folder architecture](02-project-architecture/folder-architecture.md)
+- [Routing and URL state](03-routing-and-url-state/README.md)
+- [State management](04-state-management/README.md)
+- [Editable architecture diagrams](assets/architecture-diagrams.md)
+
+## Cookbook map
 
 | Chapter group | Coverage |
 |---|---|
@@ -16,8 +26,8 @@ This is the navigational chapter index for the Codexveer React + Vite cookbook. 
 | 10 Testing | Vitest, Testing Library, MSW, Playwright, visual tests |
 | 11 Security | XSS, CSP, CSRF, browser storage, dependencies, trust boundaries |
 | 12 Realtime and offline | Polling, SSE, WebSockets, BroadcastChannel, Web Locks, IndexedDB, service workers |
-| 13 Delivery and operations | Build, CI, deployment integration, release safety, version skew, monitoring |
+| 13 Delivery and operations | Build, CI, release safety, version skew, monitoring; hosting standards remain separate |
 
 ## Editorial rule
 
-Every technical claim that changes over time must have a source link and last-verified date. Prefer official documentation first, then reputable practitioner explanations and carefully selected courses/videos.
+Every technical claim that changes over time must have a source link and last-verified date. Prefer official documentation first, then reputable practitioner explanations and carefully selected courses/videos. The full December 2026 source edition is being split into these focused chapters; this index is not itself the full long-form book.
