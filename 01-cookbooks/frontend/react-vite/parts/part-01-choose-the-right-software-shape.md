@@ -74,7 +74,7 @@ React renders data, loading, empty, or error state
 
 [Diagram — Product type decision flow (editable Mermaid source)](../assets/architecture-diagrams.md#1-product-and-framework-selection)
 
-See the [approved framework selection standard](../../../00-approved-standards/frontend-technology-selection.md) and the [editable framework-selection diagram](../assets/architecture-diagrams.md#8-approved-framework-selection).
+See the [approved framework selection standard](../../../../00-approved-standards/frontend-technology-selection.md) and the [editable framework-selection diagram](../assets/architecture-diagrams.md#8-approved-framework-selection).
 
 Use the diagram as a filter, then ask:
 
