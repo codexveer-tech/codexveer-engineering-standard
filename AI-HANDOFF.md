@@ -58,15 +58,14 @@ Do not select frameworks, vendors or services for backend, databases, API server
 
 ## Next actions in priority order
 
-1. Install dependencies and generate/commit pnpm lockfiles separately for `website/` and `starters/react-vite/`.
-2. Run website source sync and Starlight build. Fix navigation, route, content schema and styling issues.
-3. Run starter clean install, typecheck, lint, Vitest/MSW tests, production build and Playwright. Fix all failures.
-4. Add GitHub Actions workflows for the website build and starter quality gates after local commands are stable.
-5. Review the four lanes for completeness, link accuracy, keyboard/screen-reader access, responsive layout and useful content.
-6. Verify package versions and migration paths against official documentation; maintain date-stamped version policy.
-7. Configure hosting/deployment only after infrastructure ownership and choices are approved.
-8. Grow learning paths, reference pages and real project blueprints.
-9. Open future engineering domains only when justified by project needs.
+1. Keep the docs-link and product-check workflows green with frozen installs on every material change.
+2. Complete manual keyboard-only, screen-reader and responsive review of the four portal paths and starter UI.
+3. Enrich learning paths with named, verified official resources, exercises, expected outcomes and review dates.
+4. Continue technical review of Masterbook examples and dated version claims.
+5. Configure hosting, DNS and production deployment only after infrastructure choices and ownership are approved.
+6. Validate the starter against a real project and record project-specific security/API decisions.
+7. Enrich product blueprints, troubleshooting guides and migration docs from real engineering evidence.
+8. Open future engineering domains only when justified by project needs.
 
 ## Working and verification rules
 
