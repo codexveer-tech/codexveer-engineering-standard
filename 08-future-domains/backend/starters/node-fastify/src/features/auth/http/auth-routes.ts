@@ -1,0 +1,110 @@
+
+import type { FastifyPluginAsync } from 'fastify';
+import { Type, type TypeBoxTypeProvider } from '@fastify/type-provider-typebox';
+import { AppError } from '../../../shared/errors/app-error.js';
+import type { AuthService } from '../application/auth-service.js';
+import type { AuthMode } from '../domain/auth-types.js';
+import { CSRF_COOKIE_NAME, SESSION_COOKIE_NAME, SESSION_TTL_MS } from '../domain/auth-types.js';
+import { createCsrfToken, readCookie, serializeCookie, setCookies } from '../../../lib/http-security.js';
+
+export const UserSchema = Type.Object({
+  id: Type.String(), email: Type.String({ format: 'email' }), name: Type.String(),
+  role: Type.Union([Type.Literal('admin'), Type.Literal('user'), Type.Literal('manager')]),
+});
+export const ErrorSchema = Type.Object({ message: Type.String(), code: Type.String(), details: Type.Optional(Type.Record(Type.String(), Type.Unknown())) });
+export const LoginSchema = Type.Object({ email: Type.String({ format: 'email', maxLength: 254 }), password: Type.String({ minLength: 1, maxLength: 256 }) }, { additionalProperties: false });
+export const RefreshSchema = Type.Object({ refreshToken: Type.String({ minLength: 32, maxLength: 256 }) }, { additionalProperties: false });
+export const UserResponseSchema = Type.Object({ user: UserSchema });
+export const LoginResponseSchema = Type.Union([UserResponseSchema, Type.Object({ user: UserSchema, accessToken: Type.String(), refreshToken: Type.String() })]);
+export const AccessResponseSchema = Type.Object({ accessToken: Type.String() });
+
+export type AuthRouteOptions = { service: AuthService; mode: AuthMode; csrfSecret: string; cookieSecure: boolean };
+
+const cookieValue = (name: string, value: string, secure: boolean, httpOnly = false) =>
+  serializeCookie(name, value, { maxAge: Math.floor(SESSION_TTL_MS / 1000), secure, httpOnly });
+const sessionCookie = (value: string, secure: boolean) => cookieValue(SESSION_COOKIE_NAME, value, secure, true);
+const csrfCookie = (secret: string, secure: boolean) => cookieValue(CSRF_COOKIE_NAME, createCsrfToken(secret), secure);
+
+export function currentCredential(request: { headers: { cookie?: string; authorization?: string } }, mode: AuthMode): string | undefined {
+  if (mode === 'cookie') return readCookie(request.headers.cookie, SESSION_COOKIE_NAME);
+  const header = request.headers.authorization;
+  return header?.startsWith('Bearer ') ? header.slice(7).trim() : undefined;
+}
+
+export const authRoutes: FastifyPluginAsync<AuthRouteOptions> = async (fastify, options) => {
+  const app = fastify.withTypeProvider<TypeBoxTypeProvider>();
+
+  app.get('/auth/csrf', async (_request, reply) => {
+    if (options.mode === 'cookie') setCookies(reply, [csrfCookie(options.csrfSecret, options.cookieSecure)]);
+    return reply.code(204).send();
+  });
+
+  app.post('/auth/login', {
+    schema: { body: LoginSchema, response: { 200: LoginResponseSchema, 400: ErrorSchema, 401: ErrorSchema } },
+    config: { rateLimit: { max: 10, timeWindow: '1 minute' } },
+  }, async (request, reply) => {
+    const result = await options.service.login(request.body.email, request.body.password, options.mode);
+    if (options.mode === 'cookie') {
+      setCookies(reply, [sessionCookie(result.credential, options.cookieSecure), csrfCookie(options.csrfSecret, options.cookieSecure)]);
+      return reply.code(200).send({ user: result.user });
+    }
+    return reply.code(200).send({ user: result.user, accessToken: result.credential, refreshToken: result.refreshToken });
+  });
+
+  app.get('/auth/me', { schema: { response: { 200: UserResponseSchema, 401: ErrorSchema } } }, async (request, reply) => {
+    const user = await options.service.authenticate(currentCredential(request, options.mode), options.mode);
+    if (!user) return reply.code(401).send({ message: 'Authentication is required.', code: 'AUTHENTICATION_REQUIRED' });
+    return { user };
+  });
+
+  app.post('/auth/refresh', {
+    schema: { response: { 200: AccessResponseSchema, 400: ErrorSchema, 401: ErrorSchema } },
+    config: { rateLimit: { max: 20, timeWindow: '1 minute' } },
+  }, async (request, reply) => {
+    if (options.mode === 'cookie') {
+      const rotated = await options.service.refreshCookie(readCookie(request.headers.cookie, SESSION_COOKIE_NAME));
+      setCookies(reply, [sessionCookie(rotated.credential, options.cookieSecure), csrfCookie(options.csrfSecret, options.cookieSecure)]);
+      return reply.code(204).send();
+    }
+    const body = request.body as unknown;
+    if (!body || typeof body !== 'object' || Array.isArray(body) || typeof (body as { refreshToken?: unknown }).refreshToken !== 'string') {
+      throw new AppError(400, 'REFRESH_TOKEN_REQUIRED', 'A refreshToken string is required.');
+    }
+    const refreshToken = (body as { refreshToken: string }).refreshToken;
+    if (refreshToken.length < 32 || refreshToken.length > 256 || Object.keys(body).some((key) => key !== 'refreshToken')) {
+      throw new AppError(400, 'REFRESH_TOKEN_INVALID', 'The refresh token request is invalid.');
+    }
+    return reply.code(200).send(await options.service.refreshBearer(refreshToken));
+  });
+
+  app.post('/auth/logout', async (request, reply) => {
+    const credential = currentCredential(request, options.mode);
+    if (!credential || !(await options.service.authenticate(credential, options.mode))) {
+      return reply.code(401).send({ message: 'Authentication is required.', code: 'AUTHENTICATION_REQUIRED' });
+    }
+    await options.service.logout(credential, options.mode);
+    if (options.mode === 'cookie') {
+      setCookies(reply, [
+        serializeCookie(SESSION_COOKIE_NAME, '', { maxAge: 0, secure: options.cookieSecure, httpOnly: true }),
+        serializeCookie(CSRF_COOKIE_NAME, '', { maxAge: 0, secure: options.cookieSecure }),
+      ]);
+    }
+    return reply.code(204).send();
+  });
+
+  const dashboardResponse = Type.Object({ message: Type.String(), user: UserSchema });
+  app.get('/dashboard', { schema: { response: { 200: dashboardResponse, 401: ErrorSchema } } }, async (request, reply) => {
+    const user = await options.service.authenticate(currentCredential(request, options.mode), options.mode);
+    if (!user) return reply.code(401).send({ message: 'Authentication is required.', code: 'AUTHENTICATION_REQUIRED' });
+    return { message: 'Authenticated dashboard demo.', user };
+  });
+
+  const echoBody = Type.Object({}, { additionalProperties: Type.Unknown() });
+  app.post('/dashboard/echo', {
+    schema: { body: echoBody, response: { 200: Type.Object({ user: UserSchema, body: echoBody }), 401: ErrorSchema } },
+  }, async (request, reply) => {
+    const user = await options.service.authenticate(currentCredential(request, options.mode), options.mode);
+    if (!user) return reply.code(401).send({ message: 'Authentication is required.', code: 'AUTHENTICATION_REQUIRED' });
+    return { user, body: request.body };
+  });
+};

@@ -3,7 +3,7 @@
 **Repository:** `codexveer-tech/codexveer-engineering-standard`  
 **Default branch:** `main`  
 **Owner:** `@codexveer-tech`  
-**Context baseline:** 30 December 2026  
+**Context baseline:** 1 January 2027  
 **Purpose:** durable project charter. A new developer or AI agent must be able to continue without the original conversation.
 
 ## 1. Why this project exists

@@ -108,7 +108,14 @@ Use reference projects to validate standards, not to copy optional backend/datab
 
 ## P9 — Backend Engineering foundation
 
-Backend Engineering remains separate under `08-future-domains/backend/`. Its Node.js + Fastify starter remains a proposed proof of concept, not an approved company-wide backend stack. Do not change the backend proposal or `08-future-domains/backend/decisions/` as part of frontend adoption.
+- [x] Accept Backend ADR-0002 for the backend-domain runtime, framework, modular-monolith structure and frozen frontend auth contract.
+- [x] Consolidate the former seven-chapter cookbook into a normative architecture guide and an educational distributed-runtime companion.
+- [x] Extend the existing Node + Fastify starter in place with cookie/bearer auth, opaque in-memory sessions, Argon2id, CSRF, allowlisted credentialed CORS, protected routes and HTTP integration tests.
+- [x] Raise Fastify to the accepted 5.12.10 security floor and enable V8 coverage with the 70% statements gate.
+- [x] Align AGENTS, handoff, project context, standards index, root README, backend navigation and website-generated source process.
+- [ ] Confirm backend checks, documentation checks and Astro site build pass on the current pull request before merge.
+
+The accepted Node 26 + Fastify 5.12.x baseline applies to the backend domain, not every company service. The existing starter remains an in-memory demo, not a production deployment. Database, ORM, external identity, hosting and platform choices remain separate. Do not change frontend ADR-0002/0003 or database-domain files as part of backend adoption.
 
 ## P10 — Other future engineering domains (reserved)
 

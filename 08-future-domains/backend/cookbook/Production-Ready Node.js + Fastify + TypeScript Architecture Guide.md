@@ -153,7 +153,7 @@ Never compile arbitrary client-supplied schemas.
 
 ### OpenAPI
 
-Generate OpenAPI from the same route schemas used for runtime validation. Do not hand-maintain a second API description that can drift. Keep the spec free of credentials, example production identifiers and internal-only fields. Make the spec available only at an exposure level appropriate to the product.
+Production services generate OpenAPI from the same route schemas used for runtime validation with the Fastify Swagger integration. The existing starter includes a deliberately minimal schema-backed `/openapi.json` demonstration; it is not a replacement for the full production plugin. Do not hand-maintain a second API description that can drift. Keep the spec free of credentials, example production identifiers and internal-only fields. Make the spec available only at an exposure level appropriate to the product.
 
 Frontend runtime validation remains Zod. The backend owns TypeBox/JSON Schema; the frontend contract process checks that the published API description and frontend schemas remain aligned.
 

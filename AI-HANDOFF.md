@@ -19,7 +19,7 @@ Before editing, inspect current main, file tree, commits, issues/PRs and the lat
 - Branch: `main`
 - Owner: `@codexveer-tech`
 - Mission: public non-confidential engineering standards and learning system.
-- Current technical domains: frontend baseline (React + Vite primary; Next.js 16.5.x secondary when justified, governed by ADR-0003) and Backend Engineering foundation (proposed Node + Fastify proof of concept; owner approval pending).
+- Current technical domains: frontend baseline (React + Vite primary; Next.js 16.5.x secondary when justified, governed by frontend ADR-0002/0003) and Backend Engineering (accepted backend-domain baseline in Backend ADR-0002; not a company-wide framework mandate).
 - Documentation website paths: Explore, Learn, Engineering, Reference.
 
 ## React + Vite frontend source of truth
@@ -40,7 +40,7 @@ Next.js is the secondary React framework, selected only when the product needs s
 - `05-templates/`: ADR, kickoff, review, handover and domain-pack template.
 - `06-examples-and-starters/`: navigation to examples and starter.
 - `07-reference/`: API boundary, checklists, troubleshooting and migration guides.
-- `08-future-domains/backend/`: active backend foundation with principles, cookbook, blueprints, learning/reference material and proposed Fastify starter; Fastify is not approved as a company-wide default.
+- `08-future-domains/backend/`: active Backend ADR-0002 baseline, two canonical cookbook guides (one normative and one educational), blueprints, learning/reference material and the existing Fastify starter with demo auth. The starter remains in-memory and is not a production deployment.
 - Other `08-future-domains/` packs: database/API/DevOps/AI/system-design/security/mobile remain reserved; no technology choices approved.
 - `starters/react-vite/`: canonical auth/dashboard starter on `main`; PR #6 merged after product, documentation and advanced-workbench checks passed. No Next.js starter exists yet.
 - `website/`: Astro + Starlight documentation website source with four-path navigation.
@@ -57,16 +57,16 @@ Next.js is the secondary React framework, selected only when the product needs s
 
 ## Backend and future domains
 
-Backend Engineering has been opened. Read `08-future-domains/backend/README.md`, its technology-selection page and proposed decision before changing the starter. Node 26 + Fastify 5 is a proposed candidate only. Do not present it as an approved company standard until the owner has reviewed the actual use case and approved the decision.
+Backend Engineering is governed by accepted [Backend ADR-0002](08-future-domains/backend/decisions/0002-backend-architecture.md). Follow its [normative Node.js + Fastify guide](08-future-domains/backend/cookbook/Production-Ready%20Node.js%20%2B%20Fastify%20%2B%20TypeScript%20Architecture%20Guide.md); the [distributed-runtime companion](08-future-domains/backend/cookbook/Distributed%20Backend%20%26%20Runtime%20Engineering%20Practices.md) is educational only. The accepted backend-domain baseline is Node.js 26, Fastify 5.12.x (minimum patched 5.12.10), TypeScript strict mode, TypeBox, Pino and Vitest. It is not a company-wide framework mandate.
 
-The backend starter is in-memory and has no auth, database or deployment platform. Database, API governance, DevOps/cloud, identity/security platform, observability, AI, system design and mobile/desktop remain separate domains. Use `05-templates/domain-pack/` when one is formally opened.
+The existing backend starter now demonstrates cookie-default and bearer-fallback auth, opaque server-side sessions, Argon2id password hashing, CSRF, credentialed allowlisted CORS, protected routes and HTTP tests. Users, tasks and sessions remain in memory; there is no durable database or selected identity/hosting provider. Extend this starter in place. Do not create a second starter, edit frontend ADR-0002/0003, or change the Database Engineering domain. API governance, DevOps/cloud, enterprise identity, observability, AI, system design and mobile/desktop remain separate domains.
 
 ## Next actions in priority order
 
-1. Keep the docs-link, product-check and backend-check workflows green with frozen installs on every material change.
-2. Review the proposed Node + Fastify backend path against the first real service use case; explicitly accept, change or reject the proposal.
-3. Confirm the backend workflow passes using the committed lockfile with `pnpm install --frozen-lockfile`.
-4. Add a database adapter only after Database Engineering makes its own technology decision.
+1. Keep docs-link, product-check and backend-check workflows green with frozen installs on every material change.
+2. Review the accepted backend baseline against the first real service use case; use a separate ADR to change material decisions.
+3. Confirm backend auth, coverage, website sync and all CI checks pass using the committed frozen lockfile.
+4. Add durable persistence only after Database Engineering makes its own technology decision.
 5. Add authentication/authorization integration only after the project's identity and permission model is approved.
 6. Complete manual keyboard-only, screen-reader and responsive review of the four portal paths and frontend starter.
 7. Enrich learning paths with named, verified official resources, exercises, expected outcomes and review dates.

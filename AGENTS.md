@@ -52,9 +52,9 @@ Keep each path purposeful. Stakeholder copy belongs in Explore; instruction and 
 
 ## Future technology domains
 
-`08-future-domains/backend/` is now an active foundation workstream. Its Node 26 + Fastify 5 starter is a proposed proof of concept, not an approved company-wide backend stack. Review the technology comparison and proposal record before changing it. Do not assume a database, auth provider, broker or hosting stack.
+`08-future-domains/backend/` is an active backend domain governed by accepted Backend ADR-0002. Its accepted domain baseline is Node.js 26 + TypeScript strict mode + Fastify 5.12.x (security floor 5.12.10+), TypeBox, Pino and Vitest. This is a backend-domain decision, not a company-wide mandate for every service.
 
-The other domain packs (database, API, DevOps/cloud, AI, system design, security/observability and mobile/desktop) remain reserved and have no approved technology choices. Use `05-templates/domain-pack/` when opening one.
+Read the ADR and the two canonical cookbook guides before changing the starter. The Production-Ready Node.js + Fastify + TypeScript Architecture Guide is normative; Distributed Backend & Runtime Engineering Practices is educational only. Database, API governance, DevOps/cloud, identity/security platform, observability, AI, system design and mobile/desktop remain separate domains. Use `05-templates/domain-pack/` when opening one.
 
 ## React + Vite starter
 
@@ -62,11 +62,12 @@ The canonical starter is `starters/react-vite/`. Its complete architecture and i
 
 ## Backend starter rules
 
-- The proposed backend proof of concept lives in `08-future-domains/backend/starters/node-fastify/`.
-- Keep process startup, application construction, feature logic and transport routes separate.
-- Use request and response schemas at untrusted HTTP boundaries; TypeScript alone is not runtime validation.
-- Keep the demo repository in memory until Database Engineering selects persistence.
-- Do not add authentication, database, queue, hosting or observability vendors without project requirements and separate decisions.
+- The single existing backend starter lives in `08-future-domains/backend/starters/node-fastify/`; extend it in place. Do not create a second starter or rebuild the current one.
+- Follow Backend ADR-0002 and the normative backend guide; the distributed-runtime companion is educational only.
+- Preserve the frozen frontend auth wire contract. The starter demonstrates cookie-default and bearer-fallback auth, opaque sessions, CSRF protection and allowlisted credentialed CORS.
+- Keep users, tasks and sessions in memory until Database Engineering selects durable persistence. Do not add a DB/ORM/driver or edit the database domain as part of backend work.
+- Keep process startup, application construction, feature logic and transport routes separate; validate request/response schemas at untrusted HTTP boundaries.
+- Do not edit frontend ADR-0002/0003 or frontend starter files during backend implementation.
 - Run the backend-specific workflow and inspect its actual result before claiming verification.
 
 ## Mandatory content and code rules
