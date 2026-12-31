@@ -10,6 +10,7 @@ on:
     branches: [main]
     paths:
       - "08-future-domains/backend/**"
+      - "08-future-domains/database/**"
       - ".github/workflows/backend-checks.yml"
   workflow_dispatch:
 
@@ -34,20 +35,7 @@ jobs:
           node-version: 26
       - name: Install dependencies
         working-directory: 08-future-domains/backend/starters/node-fastify
-        run: pnpm install --no-frozen-lockfile
-      - name: Generate initial PostgreSQL migration and Drizzle snapshots
-        working-directory: 08-future-domains/backend/starters/node-fastify
-        env:
-          DATABASE_URL: postgresql://codexveer:local-only@127.0.0.1:5432/codexveer
-        run: pnpm db:generate
-      - name: Upload generated database files for commit
-        uses: actions/upload-artifact@v4
-        with:
-          name: database-bootstrap-artifacts
-          path: |
-            08-future-domains/backend/starters/node-fastify/pnpm-lock.yaml
-            08-future-domains/backend/starters/node-fastify/src/db/migrations
-          retention-days: 7
+        run: pnpm install --frozen-lockfile
       - name: Typecheck
         working-directory: 08-future-domains/backend/starters/node-fastify
         run: pnpm typecheck
@@ -62,85 +50,3 @@ jobs:
         run: pnpm build
       - name: Markdown link validation
         run: node scripts/check-links.mjs
-      - name: Preserve generated lockfile
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: backend-pnpm-lock
-          path: |
-            08-future-domains/backend/starters/node-fastify/pnpm-lock.yaml
-            08-future-domains/backend/starters/node-fastify/src/db/migrations
-          if-no-files-found: ignore
-          retention-days: 7
-
-  commit-verified-lockfile:
-    name: Commit backend lockfile after successful verification
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [node-fastify-starter]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Checkout main
-        uses: actions/checkout@v4
-        with:
-          ref: main
-      - name: Download verified lockfile
-        uses: actions/download-artifact@v4
-        with:
-          name: backend-pnpm-lock
-          path: .artifacts/backend
-      - name: Commit lockfile when changed
-        run: |
-          set -euo pipefail
-          cp .artifacts/backend/pnpm-lock.yaml 08-future-domains/backend/starters/node-fastify/pnpm-lock.yaml
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add 08-future-domains/backend/starters/node-fastify/pnpm-lock.yaml
-          if git diff --cached --quiet; then
-            echo "Backend lockfile already matches the verified dependency graph."
-          else
-            git commit -m "chore: commit verified backend starter lockfile [skip ci]"
-            git push origin main
-          fi
-
-  commit-generated-database-artifacts:
-    name: Commit generated database lockfile and migrations to PR branch
-    if: >-
-      always() &&
-      github.event_name == 'pull_request' &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      needs.node-fastify-starter.result == 'success'
-    needs: [node-fastify-starter]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Checkout PR branch
-        uses: actions/checkout@v4
-        with:
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
-          ref: ${{ github.event.pull_request.head.ref }}
-          token: ${{ secrets.GITHUB_TOKEN }}
-          fetch-depth: 0
-      - name: Download generated database artifacts
-        uses: actions/download-artifact@v4
-        with:
-          name: database-bootstrap-artifacts
-          path: .artifacts/database
-      - name: Commit the generated lockfile and Drizzle migration files
-        shell: bash
-        run: |
-          set -euo pipefail
-          cp .artifacts/database/pnpm-lock.yaml 08-future-domains/backend/starters/node-fastify/pnpm-lock.yaml
-          mkdir -p 08-future-domains/backend/starters/node-fastify/src/db/migrations
-          cp -R .artifacts/database/src/db/migrations/. 08-future-domains/backend/starters/node-fastify/src/db/migrations/
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add 08-future-domains/backend/starters/node-fastify/pnpm-lock.yaml 08-future-domains/backend/starters/node-fastify/src/db/migrations
-          if git diff --cached --quiet; then
-            echo "Generated database files already match the committed baseline."
-          else
-            git commit -m "chore(database): commit generated lockfile and initial migrations [skip ci]"
-            git push origin "HEAD:${{ github.event.pull_request.head.ref }}"
-          fi
