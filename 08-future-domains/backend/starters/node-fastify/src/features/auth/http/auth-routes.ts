@@ -58,7 +58,7 @@ export const authRoutes: FastifyPluginAsync<AuthRouteOptions> = async (fastify, 
   });
 
   app.post('/auth/refresh', {
-    schema: { response: { 200: AccessResponseSchema, 204: Type.Null(), 400: ErrorSchema, 401: ErrorSchema } },
+    schema: { body: options.mode === 'bearer' ? RefreshSchema : Type.Any(), response: { 200: AccessResponseSchema, 204: Type.Null(), 400: ErrorSchema, 401: ErrorSchema } },
     config: { rateLimit: { max: 20, timeWindow: '1 minute' } },
   }, async (request, reply) => {
     if (options.mode === 'cookie') {
