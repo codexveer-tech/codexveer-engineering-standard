@@ -62,7 +62,9 @@ Keep each path purposeful. Stakeholder copy belongs in Explore; instruction and 
 
 ## Future technology domains
 
-`08-future-domains/` contains reserved domain-pack outlines for backend, database, API, DevOps/cloud, AI, system design, security/observability and mobile/desktop. They are not approved technical standards. Do not invent or present their tools/frameworks/vendors as selected. Use `05-templates/domain-pack/` when a domain is formally opened.
+`08-future-domains/backend/` is now an active foundation workstream. Its Node 26 + Fastify 5 starter is a proposed proof of concept, not an approved company-wide backend stack. Review the technology comparison and proposal record before changing it. Do not assume a database, auth provider, broker or hosting stack.
+
+The other domain packs (database, API, DevOps/cloud, AI, system design, security/observability and mobile/desktop) remain reserved and have no approved technology choices. Use `05-templates/domain-pack/` when opening one.
 
 ## Starter source rules
 
@@ -72,6 +74,15 @@ Keep each path purposeful. Stakeholder copy belongs in Explore; instruction and 
 - Use narrow public entry points; do not import another feature's private implementation path.
 - Keep remote data in one TanStack Query cache; do not duplicate it in Zustand.
 - The source scaffold is not verified until lockfile generation, clean install, typecheck, lint, tests, build and browser checks pass.
+
+## Backend starter rules
+
+- The proposed backend proof of concept lives in `08-future-domains/backend/starters/node-fastify/`.
+- Keep process startup, application construction, feature logic and transport routes separate.
+- Use request and response schemas at untrusted HTTP boundaries; TypeScript alone is not runtime validation.
+- Keep the demo repository in memory until Database Engineering selects persistence.
+- Do not add authentication, database, queue, hosting or observability vendors without project requirements and separate decisions.
+- Run the backend-specific workflow and inspect its actual result before claiming verification.
 
 ## Mandatory content and code rules
 
@@ -96,7 +107,8 @@ When dependencies are installed:
 
 ```bash
 cd website && pnpm install && pnpm build
-cd ../starters/react-vite && pnpm install && pnpm typecheck && pnpm lint && pnpm test:run && pnpm build
+cd ../starters/react-vite && pnpm install --frozen-lockfile && pnpm typecheck && pnpm lint && pnpm test:run && pnpm build
+cd ../../08-future-domains/backend/starters/node-fastify && pnpm install --frozen-lockfile && pnpm typecheck && pnpm lint && pnpm test:run && pnpm build
 ```
 
 For the starter also install Playwright Chromium and run `pnpm test:e2e`.
