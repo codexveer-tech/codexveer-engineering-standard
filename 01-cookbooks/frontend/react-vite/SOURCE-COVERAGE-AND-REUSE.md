@@ -410,8 +410,8 @@ The supplied articles provide useful teaching prompts and engineering scenarios.
 
 **Implemented in the current learning-system branch:**
 - The Masterbook chapters contain original Vite 8, feature-architecture, advanced React, cross-tab, tree-shaking, memory, Error Boundary, IndexedDB and PWA sections with diagrams at the point of explanation.
-- The separate [advanced workbench](../../../../labs/react-vite/workbench/README.md) provides the runnable exercises.
-- The [optional Workbox/Dexie extensions](../../../../labs/react-vite/workbench/OPTIONAL-WORKBOX.md) remain outside the baseline lab dependencies.
+- The separate [advanced workbench](../../../labs/react-vite/workbench/README.md) provides the runnable exercises.
+- The [optional Workbox/Dexie extensions](../../../labs/react-vite/workbench/OPTIONAL-WORKBOX.md) remain outside the baseline lab dependencies.
 - The professional learning path now points to the actual exercises.
 - The documentation checker validates paths and heading anchors, with focused Node built-in tests and a dedicated workbench CI workflow.
 
