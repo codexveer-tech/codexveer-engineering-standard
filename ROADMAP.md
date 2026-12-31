@@ -16,7 +16,7 @@
 | P6 | Project blueprints and governance | Product-specific approaches and end-to-end delivery practice | Initial blueprints exist; expansion planned |
 | P7 | Reference applications | Admin, CRM and AI products validate the standard | Planned |
 | P8 | Developer onboarding and public knowledge | Practical assessments, articles, diagrams and case studies | Planned |
-| P9 | Backend Engineering | Server-side principles, framework evaluation, cookbook, proposed starter, learning and reference | Foundation committed; Fastify proposal and starter CI validation underway |
+| P9 | Backend Engineering | Server-side principles, framework evaluation, cookbook, proposed starter, learning and reference | Foundation, starter, committed lockfile and backend CI verification complete; framework approval pending |
 | P10 | Other engineering domains | Database/API/DevOps/AI/system-design/security/mobile packs | Reserved structure; no technical choices approved |
 
 ## P0 — Repository foundation
@@ -166,9 +166,9 @@ Fastify is a proposed candidate for lean Node API services, not an approved comp
 
 ### Acceptance criteria
 
-- [ ] Backend CI passes frozen dependency installation, typecheck, lint, tests and production build.
-- [ ] Commit the verified backend starter pnpm lockfile.
-- [ ] Review runtime/framework versions and support policies against official sources.
+- [x] Backend CI passes dependency installation, typecheck, lint, unit/HTTP integration tests, production build and repository link validation.
+- [x] Commit the verified backend starter pnpm lockfile.
+- [x] Review Node.js and Fastify support guidance and compare Fastify with NestJS/Express; framework selection remains a proposal pending owner review.
 - [ ] Owner reviews and accepts/rejects the Fastify proposal based on the first intended backend use case.
 - [ ] Add real authentication/authorization only after the identity model is selected.
 - [ ] Add a database adapter only after Database Engineering selects the persistence technology.
