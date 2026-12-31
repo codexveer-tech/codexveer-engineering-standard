@@ -12,6 +12,15 @@ type BuildAppOptions = {
   rateLimitMax?: number;
 };
 
+function isValidationError(error: unknown): boolean {
+  return (
+    typeof error === 'object' &&
+    error !== null &&
+    'validation' in error &&
+    Array.isArray((error as { validation?: unknown }).validation)
+  );
+}
+
 export async function buildApp(options: BuildAppOptions = {}) {
   const app = Fastify({
     logger: options.logger ?? false,
@@ -36,7 +45,7 @@ export async function buildApp(options: BuildAppOptions = {}) {
       });
     }
 
-    if (error.validation) {
+    if (isValidationError(error)) {
       return reply.code(400).send({
         error: {
           code: 'REQUEST_VALIDATION_FAILED',
