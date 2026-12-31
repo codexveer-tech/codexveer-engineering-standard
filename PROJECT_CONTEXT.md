@@ -41,30 +41,13 @@ Prioritise understandable, maintainable, secure, accessible and economically pra
 
 ### 4.1 Active domain: frontend engineering
 
-The first active domain is **React + Vite as the primary frontend application stack**. It targets interactive SaaS workspaces, CRM/ERP products, admin panels, internal tools, dashboards, customer portals and AI interfaces.
-
-The cookbook covers:
-- product classification and rendering-model selection;
-- React, Vite, strict TypeScript, Node and pnpm setup;
-- feature-first architecture, public module APIs and selective FSD/Clean Architecture;
-- components, design systems and UI foundations;
-- routing, URL state, remote/server state and local state ownership;
-- API contracts, runtime validation and browser-side integration;
-- forms, tables, charts, uploads/imports/exports and operational UX;
-- realtime, multi-tab coordination, PWA and offline browser capabilities;
-- accessibility, performance, responsive UX and frontend SEO;
-- browser security, privacy boundaries, errors, reliability and observability;
-- unit/component/integration/E2E testing and CI/CD;
-- repository design, workspaces, dependency/version upgrades and release management;
-- product-specific capabilities and specialised frontend systems;
-- AI-assisted coding and AI features in frontend products;
-- professional product delivery, documentation, governance and handover.
+React + Vite is an active frontend domain. Its complete mandatory architecture is recorded in [ADR-0002](03-architecture-decisions/0002-frontend-architecture.md) and the normative [Production-Ready React + Vite + TypeScript Architecture Guide](01-cookbooks/frontend/react-vite/Production-Ready%20React%20%2B%20Vite%20%2B%20TypeScript%20Architecture%20Guide.md). The [Runtime and Distributed Front-End Engineering Practices](01-cookbooks/frontend/react-vite/Runtime%20and%20Distributed%20Front-End%20Engineering%20Practices.md) document is educational only. This file does not duplicate stack decisions.
 
 ### 4.2 Secondary framework: Next.js
 
-Next.js is the secondary React framework, selected when requirements justify server rendering, public SEO/metadata, React Server Components or integrated server capabilities. A Next.js project follows Next.js routing/rendering conventions; do not add React Router by default.
+Next.js is a separate framework option when requirements justify server rendering, public SEO/metadata, server components or integrated server capabilities. A Next.js project follows its own routing and rendering conventions. Evaluate product requirements and deployment boundaries before selecting a framework.
 
-A mixed public website and authenticated workspace may be separate Next.js and Vite apps or a single framework if shared requirements make that simpler. Choose based on rendering, ownership, deployment, security and maintenance boundaries—not popularity.
+A mixed public website and authenticated workspace may be separate applications or one framework if shared requirements make that simpler. Choose based on rendering, ownership, deployment, security and maintenance boundaries—not popularity.
 
 ### 4.3 Explicitly outside the frontend standard
 
@@ -99,62 +82,9 @@ The first proof of concept evaluates Node.js 26 Active LTS, TypeScript strict mo
 
 The starter uses in-memory data and intentionally does not choose a database, ORM, identity provider, API gateway, broker, cloud/hosting or observability vendor. Database Engineering and the other related domains retain their own decision authority.
 
-## 5. Owner-approved frontend decisions
+## 5. Frontend source of truth
 
-These are the company baseline. Do not reopen them casually. Project exceptions are allowed when requirements justify them; a company-wide change requires evidence, an ADR and consistent document updates.
-
-| Area | Approved baseline | Boundary |
-|---|---|---|
-| Primary stack | React + Vite | Default for interactive application experiences |
-| Secondary framework | Next.js | Justified SSR, SEO/metadata, Server Components or integrated server features |
-| Language | TypeScript strict mode | Production baseline |
-| Package manager | pnpm | Commit lockfile; frozen install in CI |
-| Architecture | Feature-first with explicit public boundaries | FSD-style concepts where useful; Clean Architecture selectively in complex features |
-| Routing (Vite SPA) | React Router Data Mode | Next.js apps use Next.js routing |
-| URL state | nuqs for substantial shareable URL state | Simple route params may stay native |
-| Remote/server state | TanStack Query | One canonical client-side cache |
-| Local UI state | React state/reducer | Keep state close to its owner |
-| Shared client-only state | Zustand only when required | Do not duplicate server/query data without a reason |
-| Forms | React Hook Form | Default form lifecycle |
-| Validation | Zod | Runtime validation; TypeScript is not runtime validation |
-| Styling | Tailwind CSS | Use coherent design tokens |
-| UI primitives | shadcn/ui + Base UI foundation for new projects | Existing Radix projects remain valid |
-| Icons | Lucide | Default unless product system already exists |
-| HTTP | Native `fetch` behind typed API boundary | Centralise cancellation, parsing, validation, error mapping |
-| Unit/component tests | Vitest + Testing Library | Default |
-| Network mocking | MSW | API-boundary tests |
-| Browser E2E | Playwright | Critical user journeys |
-| Accessibility | WCAG 2.2 AA target | Automation plus keyboard/manual assistive-technology review |
-| Component workbench | Storybook | Shared libraries/design systems/complex products; optional for small apps |
-| Repository model | One repo per app | Default for one independent delivery boundary |
-| Workspaces | pnpm workspaces | Multiple apps/packages with genuine shared code |
-| Task orchestration | Turborepo | When pipelines/caching add value; Nx only for complex project graph |
-| AI development | AGENTS.md, bounded tasks, tests and human-reviewed PRs | AI output is untrusted until reviewed |
-
-### 5.1 State ownership
-
-- Shareable search/filter/sort/pagination state belongs in the URL; use nuqs for substantial state.
-- Remote records and API responses belong to backend plus TanStack Query cache.
-- Transient UI state belongs in the closest component or feature.
-- Cross-feature client-only preferences may use Context or Zustand when necessary.
-- Form draft/dirty/touched/errors belong to React Hook Form.
-- Durable offline records need an explicit IndexedDB and sync/conflict strategy.
-- Cross-tab messaging must not broadcast credentials, tokens or sensitive records.
-- Parsed canonical URL state contributes to TanStack Query keys so URL and cache do not disagree.
-
-### 5.2 Architecture contract
-
-- Start with `app/`, `features/`, `shared/` and a clear entry point.
-- Keep feature API, components, hooks, schemas and model close to feature ownership.
-- Expose narrow public entry points; never import another feature's private implementation paths.
-- Keep `shared/` genuinely generic, not a dumping ground.
-- Add entities/widgets/pages layers when they improve ownership and composition.
-- In complex features, use domain/application/ports/adapters/presentation boundaries only when justified.
-- Avoid premature micro-frontends, packages, empty layers and abstractions without a real consumer.
-
-### 5.3 Monorepo contract
-
-Start with one repo per app. Evolve to pnpm workspaces when multiple apps or packages share code and ownership. Add Turborepo when task caching/orchestration provides value. Evaluate Nx only for a genuinely complex project graph, generators and boundary enforcement. A monorepo is not the default for a single app.
+[ADR-0002](03-architecture-decisions/0002-frontend-architecture.md) is the controlling record for the React + Vite frontend. Its §19 Decisions log governs implementation. The Architecture Guide is normative; the companion is educational only. Do not duplicate frontend stack, routing, state, API, folder, UI or testing rules here. Project-specific exceptions must follow repository governance and the ADR process.
 
 ## 6. Keep four document types distinct
 
@@ -168,22 +98,18 @@ The learning library is separate: primary docs, migration guides, selected pract
 ## 7. Project references and boundaries
 
 - `codexveer-nexus` is a private internal project. It may inform company/monorepo governance when the owner supplies that context. Never publish private code, secrets or confidential details.
-- `crm-workspace` is a public practical React + Vite reference, not a universal template. Its backend, database, PWA, IndexedDB, virtualised tables and workspace tooling are optional choices.
+- `crm-workspace` is a public practical product reference, not a universal template. Evaluate its patterns against the current domain decisions; do not copy unrelated product complexity.
 - Do not copy a private or public project wholesale. Extract lessons that fit the current product.
 
 ## 8. First three deliverables
 
-### 8.1 Complete React + Vite cookbook
+### 8.1 React + Vite architecture guides
 
-28 chapters and five appendices spanning product selection, setup, architecture, components, data/state, integration, browser capabilities, accessibility, performance, security, reliability, testing, CI/CD, monorepos, upgrades, product capabilities, AI engineering, professional delivery and production readiness.
-
-Acceptance: complete navigable Masterbook; companions aligned to defaults; diagrams resolve or have editable Mermaid source; links pass CI; version-sensitive claims checked before implementation; code examples undergo human technical review.
+The two canonical guides and ADR-0002 replace the former React + Vite Masterbook and focused cookbook fragments. The Architecture Guide is the normative implementation source; its companion is educational only. Their content is stored in `01-cookbooks/frontend/react-vite/`.
 
 ### 8.2 Canonical React + Vite starter
 
-Baseline: strict TypeScript, pnpm, React + Vite, React Router Data Mode, nuqs, TanStack Query, React Hook Form + Zod, Tailwind + shadcn/Base UI, Lucide, Vitest, Testing Library, MSW, Playwright, lint/format, CI and a useful vertical slice.
-
-Acceptance: frozen clean install; dev server, typecheck, lint, tests, build and critical Playwright journey pass; runtime validation and loading/empty/error/success states demonstrated; optional recipes separated.
+The starter is being reconstructed from scratch against ADR-0002. It demonstrates the approved authentication/session contract and a protected dashboard. The lockfile must be regenerated, then clean install, typecheck, lint, coverage, production build, analyzer, boundary checks and Playwright verification must pass before it is treated as complete.
 
 ### 8.3 Public documentation portal
 
@@ -223,34 +149,24 @@ AI-created code must be bounded, reviewable and tested. Humans own merges, secur
 
 Never commit API keys, tokens, credentials, private keys, client personal data, production identifiers, private incident details, confidential contracts/pricing or restricted runbooks. Use synthetic examples and keep internal operational material in access-controlled systems.
 
-## 13. Current repository status — 30 December 2026
+## 13. Current repository status — 1 January 2027
 
-### Published and present in main
+### Published on main
 
-- Repository foundation, governance, approved frontend baseline and ADR exist.
-- Complete React + Vite Masterbook: 28 chapters and five appendices.
-- Editable Mermaid architecture diagram catalogue.
-- Root README reorganised around Explore, Learn, Engineering and Reference.
-- Portal information architecture SVG included at `docs/assets/portal-information-architecture.svg`.
-- Astro + Starlight website source includes the four-path sidebar, responsive dark styling, audience pages and canonical Markdown sync. Its committed lockfile and static production build passed GitHub Actions.
-- React + Vite starter source created with app shell, router/provider setup, task feature, in-memory demo data adapter, Zod schemas, API boundary, tests and Playwright smoke test.
-- Initial learning paths, professional references and reusable future-domain templates created.
-- Backend Engineering foundation includes principles, framework comparison, seven-chapter cookbook, blueprints, learning/reference pack, proposed Node + Fastify starter and independent CI. Node + Fastify starter passed a frozen install, typecheck, lint, unit/HTTP tests, production build and link validation in Backend Checks run #52921415447; the verified lockfile is committed. Fastify remains a proposal, not an approved company default.
-- Reserved domain-pack directories remain for database, API, DevOps/cloud, AI engineering, system design, security/observability and mobile/desktop. Their technologies are not selected.
+- Repository foundation, governance, portal navigation and backend-domain foundation remain in place.
+- ADR-0002 is committed on `main` and is the controlling React + Vite architecture record.
+- ADR-0001 is retained with its body unchanged and marked superseded.
+- The starter reconstruction and two canonical guide copies are on the separate `frontend/react-vite-architecture` working branch and are not merged.
 
-### Still requires verification or completion
+### Pending on the working branch
 
-- Continue running frozen installs and website/starter/backend quality workflows for subsequent changes.
-- Complete manual keyboard, screen-reader and responsive review of the website and starter.
-- Keep dependency versions and migration notes current against official sources.
-- Complete keyboard/screen-reader review, responsive review and content/source verification on the site.
-- Configure hosting/DNS/deployment only after infrastructure is separately approved.
-- Continue human technical review of all Masterbook examples and version-sensitive claims.
-- Grow learning exercises, verified talk/video lists, troubleshooting entries and product blueprints.
-- Do not mark future technology domains as approved until requirements, sources and ADRs have been reviewed.
+- Regenerate `starters/react-vite/pnpm-lock.yaml` from the new package manifest.
+- Run every verification command in ADR-0002, including boundary-violation checks, Playwright login, POST 401 body replay, cookie 204 handling, deep-link fallback and hidden source-map checks.
+- Complete the repository-wide content alignment and verify the website source synchronization.
+- Re-run CI on the final candidate commit using frozen pnpm installs.
 
-### CI status rule
+### Verification status
 
-Frontend and website workflows passed previously on commit `f6f1898e41ceb40c3f6d29345f9481ab6b4dd499`. Backend Checks run #52921415447 passed on 31 December 2026 with the committed backend lockfile and a frozen install, typecheck, lint, unit/HTTP integration tests, production build and link validation. Re-check after every subsequent change.
+No clean install, typecheck, lint, test, build, bundle analysis or Playwright result is claimed for the reconstructed starter. The available environment did not provide pnpm and could not reach the package registry. Recheck GitHub Actions on the candidate commit after the lockfile is regenerated.
 
-Keep this section and `ROADMAP.md` in sync with actual GitHub content and workflow evidence. A committed scaffold is not the same as a built, tested or deployed product.
+The backend starter and its decision record remain in a separate domain. Do not modify `08-future-domains/backend/decisions/` as part of this frontend adoption.

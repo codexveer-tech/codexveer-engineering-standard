@@ -8,7 +8,7 @@ The active engineering baseline does not prescribe a backend or API server. This
 ## Frontend API boundary
 
 - Put endpoint calls in feature-owned API modules or a deliberately shared HTTP client.
-- Use native `fetch` behind a typed boundary.
+- Use one shared HTTP client behind a typed boundary (the canonical starter uses ky).
 - Parse untrusted payloads at runtime with Zod or an equivalent schema.
 - Propagate abort signals and handle cancellation.
 - Map transport, validation, authentication, authorization and server errors into UI-safe states.
@@ -19,4 +19,4 @@ The active engineering baseline does not prescribe a backend or API server. This
 
 Use stable query keys that include canonical URL-backed search, sort, filter and page state. Keep one remote-data cache.
 
-See the [state and data chapters](/source/01-cookbooks/frontend/react-vite/MASTERBOOK/) and [approved frontend standard](/source/00-approved-standards/frontend-standard/).
+See the [current architecture guide](/source/01-cookbooks/frontend/react-vite/Production-Ready%20React%20%2B%20Vite%20%2B%20TypeScript%20Architecture%20Guide.md) and [approved frontend standard](/source/00-approved-standards/frontend-standard/).

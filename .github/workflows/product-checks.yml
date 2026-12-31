@@ -25,20 +25,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 26
+          cache: pnpm
+          cache-dependency-path: website/pnpm-lock.yaml
       - name: Install website dependencies
         working-directory: website
         run: pnpm install --frozen-lockfile
       - name: Build documentation site
         working-directory: website
         run: pnpm build
-      - name: Preserve generated website lockfile
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: website-pnpm-lock
-          path: website/pnpm-lock.yaml
-          if-no-files-found: ignore
-          retention-days: 7
 
   react-vite-starter:
     name: Verify React + Vite starter
@@ -55,69 +49,32 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 26
+          cache: pnpm
+          cache-dependency-path: starters/react-vite/pnpm-lock.yaml
       - name: Install starter dependencies
         working-directory: starters/react-vite
-        run: pnpm install --no-frozen-lockfile
+        run: pnpm install --frozen-lockfile
       - name: Typecheck
         working-directory: starters/react-vite
-        run: pnpm typecheck
+        run: pnpm tsc -b
       - name: Lint
         working-directory: starters/react-vite
         run: pnpm lint
-      - name: Unit and API-boundary tests
+      - name: Tests and statement coverage
         working-directory: starters/react-vite
-        run: pnpm test:run
+        run: pnpm test
       - name: Production build
         working-directory: starters/react-vite
         run: pnpm build
-      - name: Install Playwright browser
+      - name: Bundle analysis
+        working-directory: starters/react-vite
+        run: pnpm analyze
+      - name: Verify analyzer output
+        working-directory: starters/react-vite
+        run: test -f dist/stats.html
+      - name: Install Playwright Chromium
         working-directory: starters/react-vite
         run: pnpm exec playwright install --with-deps chromium
-      - name: Browser smoke test
+      - name: Browser login journey
         working-directory: starters/react-vite
-        run: pnpm test:e2e
-      - name: Preserve generated starter lockfile
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: starter-pnpm-lock
-          path: starters/react-vite/pnpm-lock.yaml
-          if-no-files-found: ignore
-          retention-days: 7
-
-  commit-lockfiles:
-    name: Commit verified pnpm lockfiles
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [documentation-site, react-vite-starter]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Checkout main
-        uses: actions/checkout@v4
-        with:
-          ref: main
-      - name: Download website lockfile
-        uses: actions/download-artifact@v4
-        with:
-          name: website-pnpm-lock
-          path: .artifacts/website
-      - name: Download starter lockfile
-        uses: actions/download-artifact@v4
-        with:
-          name: starter-pnpm-lock
-          path: .artifacts/starter
-      - name: Commit lockfiles when changed
-        run: |
-          set -euo pipefail
-          cp .artifacts/website/pnpm-lock.yaml website/pnpm-lock.yaml
-          cp .artifacts/starter/pnpm-lock.yaml starters/react-vite/pnpm-lock.yaml
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add website/pnpm-lock.yaml starters/react-vite/pnpm-lock.yaml
-          if git diff --cached --quiet; then
-            echo "Lockfiles already match the validated dependency graph."
-          else
-            git commit -m "chore: commit verified pnpm lockfiles [skip ci]"
-            git push origin main
-          fi
+        run: pnpm exec playwright test

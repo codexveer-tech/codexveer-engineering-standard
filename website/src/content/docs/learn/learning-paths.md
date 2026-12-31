@@ -11,11 +11,11 @@ HTML, semantic structure, CSS layout, responsive design, JavaScript, TypeScript,
 
 ## Path 2 — React application developer
 
-React mental model, components, props/state, effects, composition, forms, routing and browser debugging.
+React mental model, components, props/state, effects, composition, forms and browser debugging.
 
 ## Path 3 — React + Vite product engineer
 
-Vite setup, TypeScript strict mode, feature-first structure, React Router Data Mode, nuqs, TanStack Query, forms, Zod, design systems and API boundaries.
+Read [ADR-0002](https://github.com/codexveer-tech/codexveer-engineering-standard/blob/main/03-architecture-decisions/0002-frontend-architecture.md), then study the normative [Architecture Guide](https://github.com/codexveer-tech/codexveer-engineering-standard/blob/main/01-cookbooks/frontend/react-vite/Production-Ready%20React%20%2B%20Vite%20%2B%20TypeScript%20Architecture%20Guide.md). Use the [companion](https://github.com/codexveer-tech/codexveer-engineering-standard/blob/main/01-cookbooks/frontend/react-vite/Runtime%20and%20Distributed%20Front-End%20Engineering%20Practices.md) for educational breadth only.
 
 ## Path 4 — Production engineer
 
@@ -29,6 +29,6 @@ Task specification, repository instructions, bounded agent work, diff review, te
 
 ## Backend engineering
 
-The Backend Engineering domain has started with a service fundamentals path, a proposed Node + Fastify proof of concept and practical exercises.
+The Backend Engineering domain has started with a service fundamentals path and a proposed proof of concept.
 
 [Open the backend learning path](https://github.com/codexveer-tech/codexveer-engineering-standard/blob/main/08-future-domains/backend/learning/learning-path.md).

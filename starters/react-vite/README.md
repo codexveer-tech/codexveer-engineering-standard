@@ -1,101 +1,80 @@
-# Codexveer React + Vite Starter
+# Codexveer React + Vite starter
 
-A small, reusable React + Vite starter aligned with the approved Codexveer frontend standard. It is intentionally an application scaffold, not a bundled backend or a full client product.
+A clean, production-oriented React + Vite + TypeScript scaffold. The mandatory architecture is defined by [ADR-0002](../../03-architecture-decisions/0002-frontend-architecture.md) and the [Architecture Guide](../../01-cookbooks/frontend/react-vite/Production-Ready%20React%20%2B%20Vite%20%2B%20TypeScript%20Architecture%20Guide.md). The companion guide is educational only.
 
-## What's included
+## Stack
 
-- React 19.3 + Vite 8.4 + strict TypeScript.
-- pnpm as the package manager.
-- React Router Data Mode for application routing.
-- nuqs 2.10 with the React Router v8 adapter for URL state.
-- TanStack Query as the one remote-data cache.
-- React Hook Form + Zod for form state and validation.
-- Tailwind CSS 4 and Base UI primitives; Lucide icons.
-- Vitest, Testing Library, MSW and Playwright.
-- ESLint and Prettier.
-- Feature-first task example with a public feature entry point.
-- A typed `fetch` boundary with runtime schema validation.
-- Loading, empty and error states, URL-backed search and a demo data adapter.
+React 19, Vite 8, strict TypeScript, pnpm, TanStack Router (file-based), TanStack Query, ky 2, Zod, React Hook Form, Tailwind CSS 4, shadcn/ui-style components on Radix primitives, Vitest, Testing Library, MSW and Playwright.
 
-## Start locally
+Zustand, Sentry, i18next, Storybook, Terser, vite-plugin-inspect and vite-plugin-checker are not installed.
 
-Requirements: Node.js 22.12 or newer; Node 26 is the current starter line. Use pnpm 10.
+## Requirements and setup
+
+Use Node.js 22.12 or newer and pnpm 10.
 
 ```bash
-corepack enable
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-The application opens on the local URL printed by Vite.
-
-## Verify
+## Verification
 
 ```bash
-pnpm typecheck
+pnpm tsc -b
 pnpm lint
-pnpm test:run
+pnpm test
 pnpm build
-pnpm exec playwright install chromium
-pnpm test:e2e
+pnpm analyze
+pnpm exec playwright test
 ```
 
-## Data and backend boundary
+The test command explicitly enables V8 coverage and enforces a 70% statement threshold. Playwright uses Chromium and serves the app through Vite.
 
-The task feature currently uses an in-memory demo adapter so the app runs without selecting a backend framework, database or hosting provider. This is intentional.
+## Environment and authentication
 
-When a project has an approved API:
-1. Replace the demo implementation in `src/features/tasks/api/tasks.ts` with feature-owned calls through `src/shared/api/http.ts`.
-2. Define request and response schemas with Zod.
-3. Pass cancellation signals from TanStack Query to the HTTP boundary.
-4. Map API errors into loading, empty, error and permission-denied UI states.
-5. Keep authorisation, business rules and persistence on the server.
+Copy `.env.example` to your local environment file and set:
 
-The frontend starter does not make backend decisions.
+```dotenv
+VITE_API_URL=http://localhost:3000/api/
+VITE_AUTH_MODE=cookie
+```
 
-## Architecture
+`VITE_AUTH_MODE` accepts `cookie` (default) or `bearer`. Exactly one transport path is active at a time.
+
+| Endpoint | Cookie mode (default) | Bearer mode |
+|---|---|---|
+| `POST /auth/login` | `{ user }` plus HttpOnly session cookies | `{ user, accessToken, refreshToken }` |
+| `GET /auth/me` | `{ user }` | `{ user }` |
+| `POST /auth/refresh` | `204 No Content`, rotated cookies | `{ accessToken }` |
+| `POST /auth/logout` | `204 No Content`, cookies cleared | `204 No Content`, tokens cleared |
+
+In cookie mode the backend must issue a JavaScript-readable, non-HttpOnly `csrf_token` cookie before the first login and refresh, and rotate it on refresh. The frontend reads it from `document.cookie` and sends `X-CSRF-Token` on state-changing requests. Session/refresh cookies remain HttpOnly. Cookie-mode refresh returns 204 and the frontend does not parse a response body. In bearer mode, the refresh token is sent in the request body and access/refresh tokens are stored by `src/lib/tokenManager.ts`.
+
+The frontend does not supply a backend. Configure `VITE_API_URL` for the API contract described above.
+
+## Source layout
 
 ```text
 src/
-  app/
-    query-client.ts
-    root-layout.tsx
-    router.tsx
+  app/                 # router, query client and providers
+  assets/              # application assets and styles
+  components/           # shared UI and layout
+  config/               # validated environment
   features/
-    tasks/
-      api/
-      components/
-      model/
-      pages/
-      index.ts
-  shared/
-    api/
-    ui/
-  test/
+    auth/               # login, session query and auth API
+    dashboard/          # protected example screen
+  hooks/                # shared React hooks
+  lib/                  # ky ApiService and bearer token manager
+  mocker/               # MSW request handlers
+  routes/               # file-based TanStack Router routes
+  testing/              # shared test setup and MSW server
+  types/                # shared TypeScript types
+  utils/                # generic utilities
   main.tsx
-  index.css
 ```
 
-- `app/` owns providers and route composition.
-- `features/tasks/` owns task-specific schemas, API adapter, form and screen.
-- `features/tasks/index.ts` is the public feature entry point.
-- `shared/api/` contains transport and runtime validation helpers used across features.
-- `shared/ui/` holds generic UI primitives, not product-specific components.
+Tests stay beside the code they cover. Import files directly; do not add `index.ts` barrels. Features do not import one another. Routes/app compose features. There is no `src/shared/`, `src/test/` or top-level `src/pages/`.
 
-## State ownership in the example
+## Deployment notes
 
-- Search belongs to the URL and is stored with nuqs.
-- Query results belong to TanStack Query.
-- Form draft and validation belong to React Hook Form + Zod.
-- Demo task data belongs to the local demo adapter.
-- The search string is included in the TanStack Query key.
-
-## Before production use
-
-The starter has a committed `pnpm-lock.yaml`. GitHub Actions has verified the frozen dependency graph, strict typecheck, lint, unit/API-boundary tests, production build and Playwright Chromium smoke journey. Treat this as a validated starter scaffold, not as a complete client product: adapt auth, backend, CSP, permissions, telemetry, privacy, accessibility and release controls to the actual project.
-
-### TypeScript compiler and lint compatibility
-
-TypeScript 7.1.2 is the current compiler line, but the default typescript-eslint path still expects TypeScript 6 or older. The starter therefore uses TypeScript 6.0.2 for predictable type-aware tooling. TypeScript 7 can be evaluated separately with TypeScript 6 installed alongside it and the experimental native backend enabled; do not remove the stable compiler until the lint toolchain supports the chosen configuration. See the [typescript-eslint TypeScript 7 guide](https://typescript-eslint.io/blog/native-typescript-backends/).
-
-Adapt authentication, authorisation, CSP, API contracts, logging, monitoring, accessibility requirements and release procedures to each actual product. Never place secrets in `.env.example`.
+Vite's SPA fallback serves `index.html` for deep links. Production source maps are generated as hidden `.map` files for controlled upload; do not publish them or reference them from served assets. Adapt CSP, cookie attributes, CORS, permissions, monitoring, privacy and release practices to the actual backend and hosting environment.

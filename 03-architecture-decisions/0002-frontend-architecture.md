@@ -131,4 +131,24 @@ Precedence: this table is the mandatory record. If the Architecture Guide, a PR,
 
 - `03-architecture-decisions/0001-frontend-standard-baseline.md` — superseded by ADR-0002; retained with its original body as a historical record.
 - `01-cookbooks/frontend/react-vite/MASTERBOOK.md` — scheduled for removal/replacement by the two canonical guides during Step 4.
-- Additional removed or superseded paths will be recorded individually here as Step 4 cleanup is performed. No repository-wide documents are removed in this Step 1 commit.
+- `01-cookbooks/frontend/react-vite/00-CODEXVEER-BASELINE.md` — replaced by ADR-0002 and the canonical guides.
+- `01-cookbooks/frontend/react-vite/02-project-architecture/folder-architecture.md` — replaced by the normative Architecture Guide.
+- `01-cookbooks/frontend/react-vite/03-routing-and-url-state/README.md` — replaced by the normative Architecture Guide.
+- `01-cookbooks/frontend/react-vite/04-state-management/README.md` — replaced by the normative Architecture Guide.
+- `01-cookbooks/frontend/react-vite/05-data-fetching/README.md` — replaced by the normative Architecture Guide.
+- `01-cookbooks/frontend/react-vite/06-forms-and-validation/README.md` — replaced by the normative Architecture Guide.
+- `01-cookbooks/frontend/react-vite/07-design-systems/README.md` — replaced by the normative Architecture Guide.
+- `01-cookbooks/frontend/react-vite/08-accessibility/README.md` — replaced by the normative Architecture Guide.
+- `01-cookbooks/frontend/react-vite/09-performance/README.md` — replaced by the normative Architecture Guide.
+- `01-cookbooks/frontend/react-vite/10-testing/README.md` — replaced by the normative Architecture Guide.
+- `01-cookbooks/frontend/react-vite/11-security/README.md` — replaced by the normative Architecture Guide.
+- `01-cookbooks/frontend/react-vite/12-realtime-and-offline/README.md` — replaced by the normative Architecture Guide; companion remains educational only.
+- `01-cookbooks/frontend/react-vite/13-delivery-and-operations/README.md` — replaced by the normative Architecture Guide.
+- `01-cookbooks/frontend/react-vite/MASTER-FLOW.md` — superseded by the two canonical guides.
+- `01-cookbooks/frontend/react-vite/MASTERBOOK.md` — superseded by the two canonical guides.
+- `01-cookbooks/frontend/react-vite/SOURCE-COVERAGE-AND-REUSE.md` — superseded by the two canonical guides.
+- `01-cookbooks/frontend/react-vite/assets/architecture-diagrams.md` — diagrams are maintained in the normative guide as Mermaid source.
+- `01-cookbooks/frontend/react-vite/parts/00-how-to-use-this-cookbook.md` — superseded by the two canonical guides.
+- `01-cookbooks/frontend/react-vite/parts/part-01-choose-the-right-software-shape.md` — superseded by the two canonical guides.
+- `01-cookbooks/frontend/react-vite/parts/part-02-approved-stack-and-project-setup.md` — superseded by ADR-0002 and the normative guide.
+- `01-cookbooks/frontend/react-vite/parts/part-03-architecture-and-folder-structures.md` — superseded by the normative guide.

@@ -1,17 +1,13 @@
 ---
-title: React + Vite Masterbook
-description: Complete 28-chapter Codexveer frontend engineering reference.
+title: React + Vite frontend architecture
+description: The controlling architecture decision and canonical guide entry points.
 ---
 
-The Masterbook is the canonical long-form cookbook for React + Vite. It contains 28 chapters and five appendices, covering product selection, setup, architecture, state/data, UI systems, accessibility, performance, security, reliability, tests, CI/CD, monorepos, upgrades, specialised capabilities, AI-assisted engineering and delivery.
+The React + Vite frontend baseline is controlled by [ADR-0002](https://github.com/codexveer-tech/codexveer-engineering-standard/blob/main/03-architecture-decisions/0002-frontend-architecture.md).
 
-[Open the full Masterbook in the generated source library](/source/01-cookbooks/frontend/react-vite/MASTERBOOK/).
+Read the two canonical guides in the repository:
 
-Supporting content:
+- [Production-Ready React + Vite + TypeScript Architecture Guide](https://github.com/codexveer-tech/codexveer-engineering-standard/blob/main/01-cookbooks/frontend/react-vite/Production-Ready%20React%20%2B%20Vite%20%2B%20TypeScript%20Architecture%20Guide.md) — normative.
+- [Runtime and Distributed Front-End Engineering Practices](https://github.com/codexveer-tech/codexveer-engineering-standard/blob/main/01-cookbooks/frontend/react-vite/Runtime%20and%20Distributed%20Front-End%20Engineering%20Practices.md) — educational companion only.
 
-- [React + Vite master flow](/source/01-cookbooks/frontend/react-vite/MASTER-FLOW/)
-- [Source coverage and reuse register](/source/01-cookbooks/frontend/react-vite/SOURCE-COVERAGE-AND-REUSE/)
-- [Runnable advanced workbench](/source/labs/react-vite/workbench/)
-- [Cookbook entry point](/source/01-cookbooks/frontend/react-vite/)
-- [Editable architecture diagrams](/source/01-cookbooks/frontend/react-vite/assets/architecture-diagrams/)
-- [Approved frontend standard](/source/00-approved-standards/frontend-standard/)
+This page is navigation only; it does not restate the stack or define additional requirements.

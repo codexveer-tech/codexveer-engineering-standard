@@ -1,5 +1,5 @@
 # CRM Blueprint
 
-Use the CRM workspace as an implementation reference for feature-first organisation, URL-backed list views, TanStack Query server state, large-table strategies, optimistic updates with rollback, concurrency/conflict handling and safe releases.
+Model customer and account lifecycle, ownership, role-sensitive workflows, audit history, search and filtering expectations, bulk actions, concurrency conflicts, data import/export and safe releases.
 
-Do not copy CRM-specific complexity into every application. Virtualisation, offline reads, bulk actions and conflict merges are requirement-driven capabilities.
+Do not copy CRM-specific complexity into every application. For React + Vite implementation, follow [ADR-0002](../../03-architecture-decisions/0002-frontend-architecture.md). Backend and database decisions remain separate.

@@ -1,10 +1,19 @@
-import { createBrowserRouter } from 'react-router';
-import { RootLayout } from './root-layout';
-import { TasksPage } from '../features/tasks';
+import { createRouter } from "@tanstack/react-router";
+import { queryClient } from "@/app/query-client";
+import { routeTree } from "@/routeTree.gen";
 
-export const router = createBrowserRouter([
-  {
-    element: <RootLayout />,
-    children: [{ path: '/', element: <TasksPage /> }],
+export const router = createRouter({
+  routeTree,
+  context: {
+    auth: { user: null, isLoading: true },
+    queryClient,
   },
-]);
+  defaultPreload: "intent",
+  defaultPreloadStaleTime: 0,
+});
+
+declare module "@tanstack/react-router" {
+  interface Register {
+    router: typeof router;
+  }
+}

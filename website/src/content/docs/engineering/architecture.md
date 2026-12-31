@@ -1,19 +1,10 @@
 ---
 title: Architecture
-description: Product-first architecture principles and frontend boundaries.
+description: Product-first architecture principles and source-of-truth pointers.
 ---
 
-Architecture starts with product shape, users, data sensitivity, rendering requirements, delivery constraints and team ownership.
+Architecture starts with product shape, users, data sensitivity, delivery constraints, security requirements and team ownership.
 
-The current frontend baseline favours feature-first modules with explicit public boundaries. FSD-style organisation is used where it improves ownership; Clean Architecture is applied selectively inside complex features.
+For React + Vite frontend implementation, [ADR-0002](https://github.com/codexveer-tech/codexveer-engineering-standard/blob/main/03-architecture-decisions/0002-frontend-architecture.md) and its normative guide are authoritative. This website page does not restate frontend stack rules.
 
-## Core rules
-
-- High cohesion and low coupling.
-- One canonical owner for each state category.
-- Explicit API and runtime validation boundaries.
-- No cross-feature imports from private implementation paths.
-- Avoid empty layers, premature micro-frontends and unnecessary packages.
-- Start with one application repository unless real sharing justifies a workspace.
-
-Read the [folder architecture guide](/source/01-cookbooks/frontend/react-vite/02-project-architecture/folder-architecture/) and [architecture decisions](/source/03-architecture-decisions/).
+For other domains, use their own approved standards and decision records. Do not infer backend, database, identity or infrastructure choices from frontend documentation.

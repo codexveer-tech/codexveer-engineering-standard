@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.0 — 2027-01-01
+
+- Added ADR-0002 as the controlling React + Vite frontend architecture decision and marked ADR-0001 superseded without changing its body.
+- Reconstructed the React + Vite starter on the `frontend/react-vite-architecture` branch against ADR-0002.
+- Replaced the former frontend cookbook set with the normative Architecture Guide and educational companion.
+- Aligned repository instructions, project context, navigation, examples, references and website pages to point to ADR-0002.
+- Changed product CI to frozen dependency installs and removed automated lockfile mutation.
+- Verification remains pending: the starter lockfile must be regenerated and dependency-backed checks must run before merge.
+
 ## 0.3.0 — 2026-12-30
 
 - Reorganised the root README and repository map around the four portal journeys: Explore, Learn, Engineering and Reference.

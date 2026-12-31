@@ -1,25 +1,11 @@
 # React + Vite Troubleshooting
 
-## Deep links return 404 after refresh
+This page intentionally does not duplicate framework, routing, API or build instructions.
 
-For a client-rendered SPA, check the static host's history fallback/rewrite to `index.html`. Do not apply SPA fallback rules to an SSR deployment without reviewing its route handling.
+Use the following sources:
 
-## URL state updates but data does not
+- [ADR-0002](../../03-architecture-decisions/0002-frontend-architecture.md) — binding frontend decisions and verification requirements.
+- [Production-Ready React + Vite + TypeScript Architecture Guide](../../01-cookbooks/frontend/react-vite/Production-Ready%20React%20%2B%20Vite%20%2B%20TypeScript%20Architecture%20Guide.md) — normative implementation and troubleshooting guidance.
+- [Runtime and Distributed Front-End Engineering Practices](../../01-cookbooks/frontend/react-vite/Runtime%20and%20Distributed%20Front-End%20Engineering%20Practices.md) — educational background only; companion practices are not required by default.
 
-Check that:
-- the selected nuqs adapter matches the router version;
-- the parsed URL state updates as expected;
-- the TanStack Query key includes every query-relevant value;
-- a stale second state source is not used by the view.
-
-## Multiple requests or stale results
-
-Look for duplicate QueryClient instances, unstable keys, duplicate data caches, components fetching the same endpoint independently, and missing mutation invalidation.
-
-## An API response passes TypeScript but fails in production
-
-TypeScript does not validate external JSON. Parse unknown responses at runtime with Zod or another schema library and handle validation failures explicitly.
-
-## Vite builds locally but CI fails
-
-Compare Node and pnpm versions, ensure the lockfile is committed, use frozen installs, check case-sensitive import paths and confirm required environment variables are available at build time.
+When troubleshooting a repository implementation, inspect the actual package lockfile, installed versions, Vite output, browser console, network requests and current CI run before changing architecture.

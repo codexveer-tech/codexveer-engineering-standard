@@ -1,6 +1,6 @@
 # Project Blueprints
 
-Blueprints describe a product-specific starting architecture. They are not universal architectures or production guarantees. Adapt each one to the real requirements and record meaningful deviations in an ADR.
+Blueprints describe product problems, users, domain boundaries, acceptance criteria and product-specific risks. They are not universal architectures or production guarantees.
 
 ## Current product types
 
@@ -10,16 +10,12 @@ Blueprints describe a product-specific starting architecture. They are not unive
 - [CRM](crm/README.md)
 - [AI platform](ai-platform/README.md)
 
+## Frontend architecture source
+
+For any React + Vite implementation in a blueprint, follow [ADR-0002](../03-architecture-decisions/0002-frontend-architecture.md) and its two canonical guides. Do not duplicate frontend stack rules in individual blueprints.
+
 ## Blueprint contract
 
-Every mature blueprint should include:
-- product problem, users and acceptance criteria;
-- rendering/framework decision;
-- frontend architecture and state ownership;
-- API boundary assumptions without prescribing a backend;
-- accessibility, security and performance requirements;
-- test strategy, release gates and maintenance;
-- optional capabilities with adoption triggers;
-- an example project shape and associated ADRs.
+Every mature blueprint should include product requirements, users and acceptance criteria; rendering and deployment constraints; data classification and API assumptions; accessibility, security and performance needs; test and release strategy; optional capabilities with adoption triggers; and relevant ADRs.
 
 Do not mark a blueprint as production-proven until a real project validates it.
