@@ -50,7 +50,7 @@ Excluded until separately standardised: choosing a production database, ORM, mes
 
 ## Verification status
 
-The Node + Fastify starter passed the isolated [Backend Checks workflow #52921264239](https://github.com/codexveer-tech/codexveer-engineering-standard/actions/runs/52921264239): dependency installation, typecheck, lint, unit/HTTP integration tests, production build and repository link validation. The verified pnpm lockfile has been committed. Subsequent runs use frozen installs.
+The Node + Fastify starter passed the isolated [Backend Checks workflow #52921415447](https://github.com/codexveer-tech/codexveer-engineering-standard/actions/runs/52921415447) using the committed lockfile with a frozen install: typecheck, lint, unit/HTTP integration tests, production build and repository link validation all passed.
 
 ## Publication and approval rules
 
