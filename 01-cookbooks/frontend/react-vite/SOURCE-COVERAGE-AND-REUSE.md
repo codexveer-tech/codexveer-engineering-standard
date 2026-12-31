@@ -404,3 +404,15 @@ The supplied articles provide useful teaching prompts and engineering scenarios.
 - [Bulletproof React MIT licence](https://github.com/alan2207/bulletproof-react/blob/master/LICENSE) — recorded for transparency; excluded from direct reuse by Codexveer policy.
 
 **Audit limitation:** this register accounts for all 16 supplied URLs. The advanced-React article was not directly accessible, so its coverage uses the author's indexed five-topic summary. The NekoNote page was also inaccessible, and its contents remain pending. Neither inaccessible page is treated as fully reviewed.
+
+
+## 12. Implementation record
+
+**Implemented in the current learning-system branch:**
+- The Masterbook chapters contain original Vite 8, feature-architecture, advanced React, cross-tab, tree-shaking, memory, Error Boundary, IndexedDB and PWA sections with diagrams at the point of explanation.
+- The separate [advanced workbench](../../../../labs/react-vite/workbench/README.md) provides the runnable exercises.
+- The [optional Workbox/Dexie extensions](../../../../labs/react-vite/workbench/OPTIONAL-WORKBOX.md) remain outside the baseline lab dependencies.
+- The professional learning path now points to the actual exercises.
+- The documentation checker validates paths and heading anchors, with focused Node built-in tests and a dedicated workbench CI workflow.
+
+**Still pending:** direct inspection of the NekoNote service-worker article and the full advanced-React article. The register does not claim that those two inaccessible article bodies have been completely audited. Further focused exercises may be added if their accessible content reveals a distinct concept not already represented.
