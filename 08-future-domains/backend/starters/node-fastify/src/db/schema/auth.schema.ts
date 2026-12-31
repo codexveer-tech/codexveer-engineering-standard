@@ -30,7 +30,7 @@ export const sessions = pgTable('sessions', {
   uniqueIndex('sessions_refresh_hash_unique').on(table.refreshTokenHash),
   index('sessions_user_id_idx').on(table.userId),
   index('sessions_expiry_idx').on(table.expiresAt),
-  check('sessions_mode_check', sql\`${table.mode} IN ('cookie', 'bearer')\`),
+  check('sessions_mode_check', sql`${table.mode} IN ('cookie', 'bearer')`),
 ]);
 
 export const auditLogs = pgTable('audit_logs', {
