@@ -163,7 +163,7 @@ Never commit API keys, tokens, credentials, private keys, client personal data, 
 ### Current frontend boundary
 
 - React + Vite remains the primary baseline for client-driven authenticated applications.
-- Next.js 16.5.x is the secondary framework when rendering/SEO requirements justify it; ADR-0003 records its App Router, server/client component, data-access, proxy and shared backend contract.
+- Next.js 16.5.x is the secondary framework when rendering/SEO requirements justify it. This documentation change adds ADR-0003 and its cookbook; after merge, ADR-0003 will control the App Router, server/client component, data-access, proxy and shared backend contract.
 - Do not create a Next.js starter until a real project pins its runtime, hosting, cookie, caching and rendering requirements.
 
 ### Next workstream

@@ -78,7 +78,7 @@ Keep the two server fetch functions separate. Do not create a single helper that
 
 ### Proxy convention and security boundary
 
-For the repository's Next.js 16.5.x target, use `src/proxy.ts` and a named `export function proxy(...)`. Do not introduce a new `middleware.ts` file. On Next.js 15 and earlier, the convention is `middleware.ts`; in Next.js 16 the middleware filename and named export are deprecated and renamed to `proxy.ts` and `proxy`, respectively.
+For the repository's Next.js 16.5.x target, use `src/proxy.ts` with the named `proxy` export. The minimal function-name convention is `export function proxy() { ... }`; when the implementation needs the incoming request, declare the documented request parameter (for example, `export function proxy(request: NextRequest) { ... }`). Do not introduce a new `middleware.ts` file. On Next.js 15 and earlier, the convention is `middleware.ts`; in Next.js 16 the middleware filename and named export are deprecated and renamed to `proxy.ts` and `proxy`, respectively.
 
 The proxy performs only an optimistic cookie-presence check and UX redirect. It must not import from `src/features/`, call protected APIs as an authorization substitute, or contain feature/business logic.
 
@@ -112,7 +112,7 @@ The backend is designed once for the React + Vite and Next.js frontends. The fol
 | `POST /auth/refresh` | `204`, rotated cookies | `{ accessToken }` |
 | `POST /auth/logout` | `204`, cookies cleared | `204`, tokens cleared |
 
-The backend issues a JavaScript-readable, non-HttpOnly `csrf_token` cookie before the first login and refresh, rotates it on refresh, and accepts it on state-changing cookie-mode requests through the `X-CSRF-Token` header. Session cookies remain HttpOnly. Cookie-mode refresh returns 204 No Content; clients must not parse its body as JSON. Bearer-mode refresh returns the access token in JSON.
+The backend must issue a JavaScript-readable, non-HttpOnly `csrf_token` cookie before the first login and refresh, and rotate it on refresh. The frontend reads it through `document.cookie` and sends `X-CSRF-Token` on state-changing requests. Cookie-mode `/auth/refresh` returns 204; its response body must not be parsed as JSON. Bearer-mode refresh returns the access token in its JSON response.
 
 ### Shared API naming, response schemas and environment
 

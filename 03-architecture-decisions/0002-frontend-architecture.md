@@ -133,6 +133,7 @@ Precedence: this table is the mandatory record. If the Architecture Guide, a PR,
 
 ## Changelog
 
+- 2027-01-01: Added the shared backend API contract used by ADR-0003.
 - 2027-01-01: Recorded the permitted copy-time formatting-only correction on the Architecture Guide's pre-publish checklist: replace the literal pattern `* \[ \]` with `- [ ]`; checklist meaning is unchanged.
 
 ## Superseded / removed documents
