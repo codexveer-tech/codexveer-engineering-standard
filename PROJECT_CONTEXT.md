@@ -235,7 +235,7 @@ Never commit API keys, tokens, credentials, private keys, client personal data, 
 - Astro + Starlight website source includes the four-path sidebar, responsive dark styling, audience pages and canonical Markdown sync. Its committed lockfile and static production build passed GitHub Actions.
 - React + Vite starter source created with app shell, router/provider setup, task feature, in-memory demo data adapter, Zod schemas, API boundary, tests and Playwright smoke test.
 - Initial learning paths, professional references and reusable future-domain templates created.
-- Backend Engineering foundation includes principles, framework comparison, seven-chapter cookbook, blueprints, learning/reference pack, proposed Node + Fastify starter and independent CI. Node + Fastify starter passed install, typecheck, lint, unit/HTTP tests, production build and link validation; the verified lockfile is committed. Fastify remains a proposal, not an approved company default.
+- Backend Engineering foundation includes principles, framework comparison, seven-chapter cookbook, blueprints, learning/reference pack, proposed Node + Fastify starter and independent CI. Node + Fastify starter passed a frozen install, typecheck, lint, unit/HTTP tests, production build and link validation in Backend Checks run #52921415447; the verified lockfile is committed. Fastify remains a proposal, not an approved company default.
 - Reserved domain-pack directories remain for database, API, DevOps/cloud, AI engineering, system design, security/observability and mobile/desktop. Their technologies are not selected.
 
 ### Still requires verification or completion
@@ -251,6 +251,6 @@ Never commit API keys, tokens, credentials, private keys, client personal data, 
 
 ### CI status rule
 
-Frontend and website workflows passed previously on commit `f6f1898e41ceb40c3f6d29345f9481ab6b4dd499`. Backend Checks run #52921264239 passed on 31 December 2026 on the backend source commit and verified dependency installation, typecheck, lint, unit/HTTP integration tests, production build and repository link validation; its lockfile was committed afterward. The backend workflow has now been tightened to frozen installs. Re-check the newest run after this workflow change before treating the frozen backend install as verified.
+Frontend and website workflows passed previously on commit `f6f1898e41ceb40c3f6d29345f9481ab6b4dd499`. Backend Checks run #52921415447 passed on 31 December 2026 with the committed backend lockfile and a frozen install, typecheck, lint, unit/HTTP integration tests, production build and link validation. Re-check after every subsequent change.
 
 Keep this section and `ROADMAP.md` in sync with actual GitHub content and workflow evidence. A committed scaffold is not the same as a built, tested or deployed product.
