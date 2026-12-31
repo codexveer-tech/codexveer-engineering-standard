@@ -1,34 +1,48 @@
-# Database Engineering — Domain Pack
+# Database Engineering
 
-**Status:** Reserved for future standardisation · **Active technical policy:** Not yet approved
+**Domain status:** Active · **Default:** PostgreSQL 18.x · **Decision:** Database ADR-0001 · **Alternative:** MongoDB by project election under ADR-0002
 
-## Purpose
+Database Engineering owns relational/document data modelling, schema and collection ownership, transactions, indexes, migrations, connection pools, persistence security, backup/restore, retention and data access governance.
 
-Define data modelling, relational/document trade-offs, transactions, indexes, migrations, backup/restore, retention and data access governance. Do not choose a database from frontend convenience.
+## Start here
 
-## What this domain pack will contain
+| Goal | Document |
+|---|---|
+| Understand the default relational architecture | [Database ADR-0001 — PostgreSQL default](decisions/0001-database-default-postgresql.md) |
+| Implement PostgreSQL with Drizzle | [Production-Ready PostgreSQL + Drizzle Guide](cookbook/Production-Ready%20PostgreSQL%20%2B%20Drizzle%20Guide.md) |
+| Understand when MongoDB can be elected | [Database ADR-0002 — MongoDB alternative](decisions/0002-mongodb-alternative.md) |
+| Implement a project that has elected MongoDB | [MongoDB Alternative Guide](cookbook/MongoDB%20Alternative%20Guide.md) |
+| Study distributed data and high-scale patterns | [Distributed Data & High-Scale Practices](cookbook/Distributed%20Data%20%26%20High-Scale%20Practices.md) |
+| See shared security and boundary rules | [Database cookbook](cookbook/README.md) |
 
-1. Approved standard with explicit defaults, exceptions and quality gates.
-2. Detailed cookbook with implementation patterns and failure modes.
-3. Project blueprints and a practical starter where appropriate.
-4. Architecture decision records for material choices.
-5. Curated official documentation, learning path and exercises.
-6. Reference material: checklists, troubleshooting and migration notes.
+## Accepted default
 
-## Decision boundary
+PostgreSQL 18.x is the default database engine. The canonical Node + Fastify starter ships only the PostgreSQL path, using Drizzle ORM, pg through @fastify/postgres, Drizzle Kit migrations and Vitest/Testcontainers.
 
-No framework, database, vendor, hosting service or tool is selected by this placeholder. Future work must start with requirements, compare credible options, verify current official documentation, record the decision and get owner approval before marking a default as approved.
+PostgreSQL 19 is now the newest major release; PostgreSQL 18 remains supported. Version 18 is retained as the explicitly selected compatibility baseline for this standard. Review the official PostgreSQL support matrix before starting a new production project or upgrading a major version.
 
-## Entry gate
+## MongoDB alternative
 
-Do not activate this domain until:
-- the React + Vite baseline, starter and documentation portal are in a maintainable state;
-- a real project or learning need justifies the domain;
-- the owner agrees to the scope and acceptance criteria;
-- primary sources and support policies have been reviewed.
+MongoDB 8.x is documented as a supported alternative path, not a second default. A project may use it only after an accepted project-specific election ADR cites Database ADR-0002, justifies the applicable workload criteria, records accepted trade-offs, preserves the auth contract and defines any polyglot boundaries. No MongoDB code or dependency is included in the starter.
 
-## Cross-links
+MongoDB 9.0 is the current major series as of this edition; the MongoDB 8.0 series remains supported. Verify the latest supported 8.0 patch and re-evaluate 9.x at election time.
 
-- [Project context](../../PROJECT_CONTEXT.md)
-- [Master roadmap](../../ROADMAP.md)
-- [Domain pack template](../../05-templates/domain-pack/)
+## Domain boundaries
+
+| Related domain | Database responsibility | Separate decision boundary |
+|---|---|---|
+| Backend | Persist feature-owned entities behind repository ports | Backend owns use cases, ports and HTTP contracts |
+| Frontend | Support the frozen API/auth contract | Browser state, UX and client libraries remain in frontend ADRs |
+| DevOps/cloud | Expose connection, backup and recovery requirements | Hosting, secrets platforms, network and cloud services remain separate |
+| Security/observability | Enforce DB least privilege, hashing, audit and safe diagnostics | Enterprise security governance and observability platforms remain separate |
+
+The backend owns repository ports in feature domain/application layers. Database adapters belong in the matching feature infrastructure layer. src/db/ owns only engine client and schema registry code and never imports feature modules.
+
+## Testing and operations
+
+Use Vitest + Testcontainers to validate real database behaviour. Local integration tests require Docker Desktop or an equivalent Docker daemon. GitHub Actions Linux runners provide Docker. Production projects must separately assign ownership for migration release steps, least-privilege roles, backup/restore drills, retention, RPO/RTO and on-call operations.
+
+## Precedence
+
+Database ADR-0001 controls the default and shared data policy. This domain README navigates the cookbook. The PostgreSQL guide is normative for the default implementation. The MongoDB guide applies only after an accepted project election under ADR-0002. The distributed-data companion is educational only.
+

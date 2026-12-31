@@ -135,3 +135,4 @@ This ADR does not select a hosted database provider, cloud, secrets manager, bac
 - 2027-01-01: Accepted PostgreSQL 18.x as the default Database Engineering path, with Drizzle ORM, node-postgres via @fastify/postgres, Drizzle Kit migrations and Vitest/Testcontainers integration testing.
 - 2027-01-01: Initial database audit found no legacy database cookbook chapters to remove; only the reserved database README existed. No legacy-file removals were necessary.
 - 2027-01-01: Recorded the session-ID hash rule, UUIDv7 user key, hard-delete-plus-audit default, ownership/import boundaries and expand-migrate-contract migration discipline.
+- 2027-01-01: Published the shared database cookbook README, normative PostgreSQL + Drizzle guide, MongoDB alternative guide and engine-agnostic Distributed Data & High-Scale Practices companion. The initial audit found no legacy cookbook chapters, so no conflicting legacy chapters were removed or archived.
