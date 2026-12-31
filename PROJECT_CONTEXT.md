@@ -89,7 +89,15 @@ Create separate standards, cookbooks, starters/blueprints and learning paths for
 7. Security engineering and observability.
 8. Mobile, desktop and advanced product engineering.
 
-Do not expand into these domains before the React + Vite standard, starter and docs workflow are useful.
+Backend Engineering has now been opened as the next active workstream. The remaining domains stay separate and reserved until requirements and owner approval justify them.
+
+### 4.5 Backend Engineering — foundation started
+
+Backend Engineering is a separate active workstream under 08-future-domains/backend/. It starts with technology-neutral service principles, framework evaluation, a backend cookbook, modular-monolith/worker blueprints, learning materials, references and a proposed Node API starter.
+
+The first proof of concept evaluates Node.js 26 Active LTS, TypeScript strict mode, Fastify 5, TypeBox JSON Schema, Pino and Fastify injection tests. This is **Proposed**, not an approved company-wide backend standard. The decision record is 08-future-domains/backend/decisions/0001-node-fastify-proposal.md.
+
+The starter uses in-memory data and intentionally does not choose a database, ORM, identity provider, API gateway, broker, cloud/hosting or observability vendor. Database Engineering and the other related domains retain their own decision authority.
 
 ## 5. Owner-approved frontend decisions
 
@@ -227,7 +235,8 @@ Never commit API keys, tokens, credentials, private keys, client personal data, 
 - Astro + Starlight website source includes the four-path sidebar, responsive dark styling, audience pages and canonical Markdown sync. Its committed lockfile and static production build passed GitHub Actions.
 - React + Vite starter source created with app shell, router/provider setup, task feature, in-memory demo data adapter, Zod schemas, API boundary, tests and Playwright smoke test.
 - Initial learning paths, professional references and reusable future-domain templates created.
-- Reserved domain-pack directories exist for backend, database, API, DevOps/cloud, AI engineering, system design, security/observability and mobile/desktop. These do not select any technology.
+- Backend Engineering foundation has started with principles, framework comparison, cookbook, blueprints, learning/reference pack and a proposed Node + Fastify starter. Fastify remains a proposal, not an approved company default.
+- Reserved domain-pack directories remain for database, API, DevOps/cloud, AI engineering, system design, security/observability and mobile/desktop. Their technologies are not selected.
 
 ### Still requires verification or completion
 
