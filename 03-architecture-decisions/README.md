@@ -4,7 +4,11 @@ This directory records material, owner-approved engineering decisions. Accepted 
 
 ## Current decisions
 
-- [ADR-0001 — Frontend standard baseline](0001-frontend-standard-baseline.md)
+- [ADR-0002 — React + Vite frontend architecture](0002-frontend-architecture.md)
+
+## Historical decisions
+
+- [ADR-0001 — Frontend standard baseline](0001-frontend-standard-baseline.md) — Superseded by ADR-0002; retained for history.
 
 ## Decision policy
 

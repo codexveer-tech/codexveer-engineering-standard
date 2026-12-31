@@ -1,3 +1,4 @@
+Status: Superseded by ADR-0002
 # ADR-0001: Codexveer Frontend Standard Baseline
 
 - **Status:** Accepted
