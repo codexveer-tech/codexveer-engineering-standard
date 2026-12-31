@@ -15,7 +15,7 @@ Backend Engineering is the next active engineering workstream. It is being devel
 
 The first proof of concept evaluates Node.js 26 LTS + TypeScript + Fastify 5, JSON Schema/TypeBox, Pino logging and Fastify HTTP injection tests.
 
-<badge color="warning">Proposed technology choice — owner review required</badge>
+**Proposed technology choice — owner review required.**
 
 [Open the Node + Fastify starter](/source/08-future-domains/backend/starters/node-fastify/)
 
