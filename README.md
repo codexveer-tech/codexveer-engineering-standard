@@ -49,9 +49,15 @@ The repository and the planned public documentation website are organised around
 
 The frontend standard covers React, Vite, strict TypeScript, pnpm, feature-first architecture, React Router Data Mode, nuqs, TanStack Query, React Hook Form, Zod, Tailwind, Base UI, accessibility, performance, browser security boundaries, testing, delivery, AI-assisted development and professional handover.
 
-### Explicitly not selected by the frontend standard
+### In progress: Backend Engineering
 
-Backend frameworks, databases, API servers, GraphQL servers, hosting providers, cloud accounts, containers and infrastructure-as-code are not prescribed here. Frontend material defines browser-facing contracts only. These domains have separate reserved packs in [`08-future-domains/`](08-future-domains/README.md).
+Backend Engineering has now started as a separate domain. Its initial principles, technology comparison, seven-chapter cookbook, blueprints, learning path, reference guides and proposed Node + Fastify API starter are in [08-future-domains/backend](08-future-domains/backend/README.md).
+
+The first starter evaluates Node.js 26 LTS + TypeScript + Fastify 5 + TypeBox. **This is a proposed proof of concept, not an approved company-wide stack.** No database, ORM, identity provider, API gateway, message broker or hosting provider is selected. See the [backend technology proposal](08-future-domains/backend/01-technology-selection.md) and [proposal record](08-future-domains/backend/decisions/0001-node-fastify-proposal.md).
+
+### Separate engineering boundaries
+
+The frontend standard does not prescribe backend implementation. Backend Engineering defines server-side service patterns but does not choose database, API governance, cloud/hosting, identity or observability vendors. Those domains have their own packs in [08-future-domains](08-future-domains/README.md).
 
 ## Approved frontend baseline
 
@@ -86,7 +92,7 @@ The standard is the policy layer. The cookbook explains alternatives; a package 
 | [Domain pack template](05-templates/domain-pack/README.md) | Kickoff, ADR, review, handover and new-domain templates |
 | [`06-examples-and-starters/`](06-examples-and-starters/README.md) | Example/starter navigation |
 | [`07-reference/`](07-reference/README.md) | Checklists, API boundaries, troubleshooting and migrations |
-| [`08-future-domains/`](08-future-domains/README.md) | Reserved domain packs; not yet approved or implemented technologies |
+| [`08-future-domains/`](08-future-domains/README.md) | Backend foundation started; other domain packs reserved and technology decisions separate |
 | [`starters/react-vite/`](starters/react-vite/README.md) | Canonical React + Vite application scaffold |
 | [`website/`](website/README.md) | Astro + Starlight documentation website source |
 | [`docs/`](docs/README.md) | Repository documentation and source map |
@@ -143,8 +149,9 @@ The sample task feature uses an in-memory adapter deliberately. No backend or da
 | Four-lane documentation information architecture | Published in README and website source |
 | Astro + Starlight documentation portal | Source, committed lockfile and static build verified in CI; accessibility review and production deployment pending |
 | Canonical React + Vite starter | Source, committed lockfile and CI verification complete (typecheck, lint, tests, build and Playwright); product-specific adaptation remains |
-| Learning paths and practical reference pages | Initial versions published; content review continues |
-| Future domain packs | Structure reserved; technologies and standards not selected |
+| Learning paths and practical reference pages | Frontend library published; backend learning and reference foundations started |
+| Backend Engineering | Initial principles, cookbook, blueprints, learning/reference and Fastify proof of concept; framework approval pending |
+| Other future domains | Structure reserved; technologies and standards not selected |
 | Production website hosting/deployment | Not configured |
 
 See [ROADMAP.md](ROADMAP.md) for acceptance criteria and remaining tasks. Never describe a source scaffold as deployed or tested unless there is evidence from the relevant build and workflow.
