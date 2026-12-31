@@ -5,12 +5,11 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import { visualizer } from "rollup-plugin-visualizer";
-import { defineConfig, loadEnv, type PluginOption } from "vite";
+import { defineConfig, type PluginOption } from "vite";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, root);
   const plugins: PluginOption[] = [tanstackRouter(), react(), tailwindcss()];
 
   if (process.env.ANALYZE === "true") {
