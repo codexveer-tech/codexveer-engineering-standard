@@ -19,7 +19,7 @@ Before editing, inspect current main, file tree, commits, issues/PRs and the lat
 - Branch: `main`
 - Owner: `@codexveer-tech`
 - Mission: public non-confidential engineering standards and learning system.
-- Current technical domains: frontend baseline (React + Vite primary; Next.js 16.5.x secondary when justified, governed by frontend ADR-0002/0003) and Backend Engineering (accepted backend-domain baseline in Backend ADR-0002; not a company-wide framework mandate).
+- Current technical domains: frontend baseline (React + Vite primary; Next.js 16.5.x secondary when justified, governed by frontend ADR-0002/0003) and Backend Engineering (accepted backend-domain baseline in Backend ADR-0005; not a company-wide framework mandate).
 - Documentation website paths: Explore, Learn, Engineering, Reference.
 
 ## React + Vite frontend source of truth
@@ -35,14 +35,15 @@ Next.js is the secondary React framework, selected only when the product needs s
 - `00-approved-standards/`: authoritative policy.
 - `01-cookbooks/`: the two canonical React + Vite guides plus the short Next.js reference; ADR-0002 and ADR-0003 control their respective authority and precedence.
 - `02-project-blueprints/`: product-specific starting approaches.
-- `03-architecture-decisions/`: rationale, consequences and review triggers.
+- `03-architecture-decisions/`: every ADR for every domain, in one global number sequence.
 - `04-learning-resources/`: source references and learning paths.
 - `05-templates/`: ADR, kickoff, review, handover and domain-pack template.
 - `06-examples-and-starters/`: navigation to examples and starter.
 - `07-reference/`: API boundary, checklists, troubleshooting and migration guides.
-- `08-future-domains/backend/`: active Backend ADR-0002 baseline, two canonical cookbook guides and the existing Fastify starter.
-- `08-future-domains/database/`: active Database ADR-0001 PostgreSQL 18.x default, Database ADR-0002 MongoDB alternative election, shared cookbook rules, both engine guides and distributed-data companion.
-- Other `08-future-domains/` packs: API/DevOps/AI/system-design/security/mobile remain reserved; no technology choices approved.
+- `01-cookbooks/backend/node-fastify/`: Backend ADR-0005 baseline guides (normative guide, educational companion, proposed principles).
+- `01-cookbooks/database/`: Database ADR-0006 PostgreSQL 18.x default, Database ADR-0007 MongoDB alternative election, shared cookbook rules, both engine guides and distributed-data companion.
+- `starters/node-fastify/`: PostgreSQL-backed Fastify reference implementation for the backend and database domains.
+- `08-future-domains/`: only domains not yet accepted. API/DevOps/AI/system-design/security/mobile remain reserved; no technology choices approved.
 - `starters/react-vite/`: canonical auth/dashboard starter on `main`; PR #6 merged after product, documentation and advanced-workbench checks passed. No Next.js starter exists yet.
 - `website/`: Astro + Starlight documentation website source with four-path navigation.
 - `docs/`: repository navigation and portal information-architecture diagram.
@@ -58,23 +59,23 @@ Next.js is the secondary React framework, selected only when the product needs s
 
 ## Backend and future domains
 
-Backend Engineering is governed by accepted [Backend ADR-0002](08-future-domains/backend/decisions/0002-backend-architecture.md). Follow its [normative Node.js + Fastify guide](08-future-domains/backend/cookbook/Production-Ready%20Node.js%20%2B%20Fastify%20%2B%20TypeScript%20Architecture%20Guide.md); the [distributed-runtime companion](08-future-domains/backend/cookbook/Distributed%20Backend%20%26%20Runtime%20Engineering%20Practices.md) is educational only. The accepted backend-domain baseline is Node.js 26, Fastify 5.12.x (minimum patched 5.12.10), TypeScript strict mode, TypeBox, Pino and Vitest. It is not a company-wide framework mandate.
+Backend Engineering is governed by accepted [Backend ADR-0005](03-architecture-decisions/0005-backend-architecture.md). Follow its [normative Node.js + Fastify guide](01-cookbooks/backend/node-fastify/Production-Ready%20Node.js%20%2B%20Fastify%20%2B%20TypeScript%20Architecture%20Guide.md); the [distributed-runtime companion](01-cookbooks/backend/node-fastify/Distributed%20Backend%20%26%20Runtime%20Engineering%20Practices.md) is educational only. The accepted backend-domain baseline is Node.js 26, Fastify 5.12.x (minimum patched 5.12.10), TypeScript strict mode, TypeBox, Pino and Vitest. It is not a company-wide framework mandate.
 
-The existing backend starter now uses PostgreSQL/Drizzle for users, sessions, audit events and tasks while preserving cookie-default/bearer-fallback auth, opaque server-side sessions, Argon2id hashing, CSRF and allowlisted credentialed CORS. Follow Database ADR-0001 for the PostgreSQL path; do not ship MongoDB in the starter. MongoDB requires a project-specific election ADR under Database ADR-0002. Extend the existing starter in place. Do not create a second starter or edit frontend ADR-0002/0003. API governance, DevOps/cloud, enterprise identity, observability, AI, system design and mobile/desktop remain separate domains.
+The existing backend starter now uses PostgreSQL/Drizzle for users, sessions, audit events and tasks while preserving cookie-default/bearer-fallback auth, opaque server-side sessions, Argon2id hashing, CSRF and allowlisted credentialed CORS. Follow Database ADR-0006 for the PostgreSQL path; do not ship MongoDB in the starter. MongoDB requires a project-specific election ADR under Database ADR-0007. Extend the existing starter in place. Do not create a second starter or edit frontend ADR-0002/0003. API governance, DevOps/cloud, enterprise identity, observability, AI, system design and mobile/desktop remain separate domains.
 
 ## Database Engineering source of truth
 
-- PostgreSQL 18.x is the database default under [Database ADR-0001](08-future-domains/database/decisions/0001-database-default-postgresql.md).
-- MongoDB 8.x is a documented alternative elected only through a reviewed project ADR under [Database ADR-0002](08-future-domains/database/decisions/0002-mongodb-alternative.md).
+- PostgreSQL 18.x is the database default under [Database ADR-0006](03-architecture-decisions/0006-database-default-postgresql.md).
+- MongoDB 8.x is a documented alternative elected only through a reviewed project ADR under [Database ADR-0007](03-architecture-decisions/0007-database-mongodb-alternative.md).
 - The canonical starter ships only PostgreSQL + Drizzle; Testcontainers tests require Docker locally.
-- See the [database-standard pointer](00-approved-standards/database-standard.md) and [database cookbook](08-future-domains/database/cookbook/README.md).
+- See the [database-standard pointer](00-approved-standards/database-standard.md) and [database cookbook](01-cookbooks/database/README.md).
 
 ## Next actions in priority order
 
-1. Keep docs-link, product-check and backend-check workflows green with frozen installs on every material change.
+1. Keep the single `CI` workflow green (it runs only the areas a pull request touches) with frozen installs on every material change.
 2. Review the accepted backend baseline against the first real service use case; use a separate ADR to change material decisions.
 3. Confirm backend auth, coverage, website sync and all CI checks pass using the committed frozen lockfile.
-4. Maintain PostgreSQL migrations, Testcontainers integration coverage, role boundaries and backup/restore notes under Database ADR-0001.
+4. Maintain PostgreSQL migrations, Testcontainers integration coverage, role boundaries and backup/restore notes under Database ADR-0006.
 5. Replace the local demo bootstrap account with the project's approved identity/provisioning flow; do not change the frozen auth contract without a separate ADR.
 6. Complete manual keyboard-only, screen-reader and responsive review of the four portal paths and frontend starter.
 7. Enrich learning paths with named, verified official resources, exercises, expected outcomes and review dates.
@@ -94,6 +95,7 @@ The existing backend starter now uses PostgreSQL/Drizzle for users, sessions, au
   node scripts/check-links.mjs
   node scripts/sync-website-content.mjs
   ```
+  or `node scripts/verify.mjs`, which runs every CI gate locally in parallel.
   Then run dependency-backed builds and tests as described in each subproject README.
 - Report exact changed paths, commands run, results and remaining gaps. Perform work in the current task; do not promise background work.
 

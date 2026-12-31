@@ -6,6 +6,8 @@ Learning paths turn the approved standards and cookbooks into progressive practi
 
 - [Frontend foundations](frontend-foundations.md)
 - [React + Vite professional developer](react-vite-professional.md)
+- [Backend engineering](backend-engineering.md)
+- [Backend exercises](backend-exercises.md)
 - [AI-assisted engineering](ai-assisted-engineering.md)
 
 ## Learning principles
@@ -17,4 +19,4 @@ Learning paths turn the approved standards and cookbooks into progressive practi
 5. Submit reviewable work and explain the trade-offs.
 6. Advance based on demonstrated outcomes, not elapsed time or pages read.
 
-Future backend, database, API, DevOps, AI and system-design paths belong with their own domain packs.
+Future API, DevOps, AI and system-design paths belong with their own domain packs.

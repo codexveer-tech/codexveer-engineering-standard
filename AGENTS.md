@@ -15,11 +15,12 @@ Inspect current main, file tree, latest commits and GitHub Actions before editin
 
 ## Source-of-truth hierarchy
 
-1. `00-approved-standards/` — authoritative company defaults.
-2. `03-architecture-decisions/` — accepted rationale and review triggers.
+1. `03-architecture-decisions/` — accepted ADRs, the mandatory record.
+2. `00-approved-standards/` — concise defaults, quality gates and pointers to the owning ADR.
 3. Project-specific approved blueprint/ADR.
-4. `01-cookbooks/` — detailed how-to and alternatives.
-5. Learning resources, examples and informal references.
+4. `01-cookbooks/` — normative guides and alternatives.
+5. `starters/` — CI-verified reference implementations.
+6. Companions, learning resources and informal examples — educational only.
 
 README and the website are navigational/presentation layers; they do not silently override standards.
 
@@ -50,11 +51,11 @@ Keep each path purposeful. Stakeholder copy belongs in Explore; instruction and 
 - Keep keyboard focus visible, responsive layouts, semantic headings and reduced-motion support.
 - Astro/Starlight source being committed is not proof of a successful build or deployment.
 
-## Future technology domains
+## Backend source of truth
 
-`08-future-domains/backend/` is an active backend domain governed by accepted Backend ADR-0002. Its accepted domain baseline is Node.js 26 + TypeScript strict mode + Fastify 5.12.x (security floor 5.12.10+), TypeBox, Pino and Vitest. This is a backend-domain decision, not a company-wide mandate for every service.
+Backend Engineering is governed by accepted [Backend ADR-0005](03-architecture-decisions/0005-backend-architecture.md), with its cookbook in `01-cookbooks/backend/node-fastify/`. Its accepted domain baseline is Node.js 26 + TypeScript strict mode + Fastify 5.12.x (security floor 5.12.10+), TypeBox, Pino and Vitest. This is a backend-domain decision, not a company-wide mandate for every service.
 
-Read the ADR and the two canonical cookbook guides before changing the starter. The Production-Ready Node.js + Fastify + TypeScript Architecture Guide is normative; Distributed Backend & Runtime Engineering Practices is educational only. Database Engineering is active under [Database ADR-0001](08-future-domains/database/decisions/0001-database-default-postgresql.md) (PostgreSQL default) and [Database ADR-0002](08-future-domains/database/decisions/0002-mongodb-alternative.md) (MongoDB project-election alternative). API governance, DevOps/cloud, enterprise identity/security platform, observability, AI, system design and mobile/desktop remain separate domains. Use `05-templates/domain-pack/` when opening one.
+Read the ADR and the two canonical cookbook guides before changing the starter. The Production-Ready Node.js + Fastify + TypeScript Architecture Guide is normative; Distributed Backend & Runtime Engineering Practices is educational only. Database Engineering is active under [Database ADR-0006](03-architecture-decisions/0006-database-default-postgresql.md) (PostgreSQL default) and [Database ADR-0007](03-architecture-decisions/0007-database-mongodb-alternative.md) (MongoDB project-election alternative). API governance, DevOps/cloud, enterprise identity/security platform, observability, AI, system design and mobile/desktop remain separate domains. Use `05-templates/domain-pack/` when opening one.
 
 ## React + Vite starter
 
@@ -62,21 +63,22 @@ The canonical starter is `starters/react-vite/`. Its complete architecture and i
 
 ## Backend starter rules
 
-- The single existing backend starter lives in `08-future-domains/backend/starters/node-fastify/`; extend it in place. Do not create a second starter or rebuild the current one.
-- Follow Backend ADR-0002 and the normative backend guide; the distributed-runtime companion is educational only.
+- The single existing backend starter lives in `starters/node-fastify/`; extend it in place. Do not create a second starter or rebuild the current one.
+- Follow Backend ADR-0005 and the normative backend guide; the distributed-runtime companion is educational only.
 - Preserve the frozen frontend auth wire contract. The starter demonstrates cookie-default and bearer-fallback auth, opaque sessions, CSRF protection and allowlisted credentialed CORS.
-- Persist starter users, sessions, audit events and tasks through PostgreSQL/Drizzle under Database ADR-0001. Do not add MongoDB to the starter; use it only after an accepted project election ADR under Database ADR-0002. Keep database schema/client code in src/db/ and feature repositories in their owning infrastructure layers.
+- Persist starter users, sessions, audit events and tasks through PostgreSQL/Drizzle under Database ADR-0006. Do not add MongoDB to the starter; use it only after an accepted project election ADR under Database ADR-0007. Keep database schema/client code in src/db/ and feature repositories in their owning infrastructure layers.
 - Keep process startup, application construction, feature logic and transport routes separate; validate request/response schemas at untrusted HTTP boundaries.
 - Do not edit frontend ADR-0002/0003 or frontend starter files during backend implementation.
 - Run the backend-specific workflow and inspect its actual result before claiming verification.
 
 ## Database source of truth
 
-- PostgreSQL 18.x is the default engine under `08-future-domains/database/decisions/0001-database-default-postgresql.md`.
-- MongoDB is documentation-only in the canonical starter; projects may elect it only under `0002-mongodb-alternative.md`.
+- PostgreSQL 18.x is the default engine under `03-architecture-decisions/0006-database-default-postgresql.md`.
+- MongoDB is documentation-only in the canonical starter; projects may elect it only under `03-architecture-decisions/0007-database-mongodb-alternative.md`.
 - Drizzle Kit migrations are committed. Do not use `db:push` in shared/production environments.
 - Keep src/db/ independent of backend features; keep Drizzle repository adapters in feature infrastructure; preserve the auth wire contract.
 - Local database tests use Testcontainers and require Docker.
+- ADR numbers are global across domains; see `03-architecture-decisions/README.md` for the next number and the renumbering table.
 
 ## Mandatory content and code rules
 
@@ -96,6 +98,8 @@ From the repository root:
 node scripts/check-links.mjs
 node scripts/sync-website-content.mjs
 ```
+
+`node scripts/verify.mjs` runs the same gates as CI locally, in parallel. Run it before pushing so that CI runs once; pass area names (`docs website frontend backend labs`) to narrow it.
 
 When dependencies are installed, run the exact React + Vite checks listed in ADR-0002 and the starter README. Use frozen installs in CI. The backend starter has its own independent verification commands and lockfile.
 

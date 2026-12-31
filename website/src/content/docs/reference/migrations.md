@@ -17,4 +17,4 @@ Migration guides are written only after checking official release notes and test
 
 ## Current rule
 
-Do not treat the version snapshot in a cookbook as a permanent pin. Before a real upgrade, verify current upstream guidance and the project's compatibility matrix. See the [current architecture guide](/source/01-cookbooks/frontend/react-vite/Production-Ready%20React%20%2B%20Vite%20%2B%20TypeScript%20Architecture%20Guide.md).
+Do not treat the version snapshot in a cookbook as a permanent pin. Before a real upgrade, verify current upstream guidance and the project's compatibility matrix. See the [current architecture guide](/source/01-cookbooks/frontend/react-vite/).

@@ -6,8 +6,12 @@ This section is the quick-access companion to approved standards and architectur
 
 - [Frontend/API boundary](frontend-api-boundary.md) — pointer to the binding frontend API and authentication contract.
 - [Frontend release checklist](checklists/frontend-release.md) — pre-merge and release gate.
+- [Backend API contract](backend-api-contract.md) — pointer to the server side of the same contract.
+- [Backend release checklist](checklists/backend-release.md) — kickoff, endpoint and production readiness.
 - [PR review checklist](checklists/pull-request-review.md) — review quality and scope.
 - [React + Vite troubleshooting](troubleshooting/react-vite.md) — pointers to normative troubleshooting guidance.
+- [Node + Fastify troubleshooting](troubleshooting/node-fastify.md) — first-response backend diagnostics.
+- [Node + Fastify upgrade routine](migrations/node-fastify-upgrades.md) — runtime, framework and plugin upgrades.
 - [Vite upgrade guide](migrations/vite-upgrades.md) — safe, version-aware upgrade routine.
 
 ## Frontend authority

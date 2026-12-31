@@ -1,9 +1,9 @@
-# Database ADR-0002: MongoDB Alternative
+# Database ADR-0007: MongoDB Alternative
 
 **Status:** Accepted as a documented alternative path — not a competing default  
 **Decision date:** 1 January 2027  
 **Scope:** Projects that demonstrate the criteria below and elect MongoDB through a project ADR  
-**Default relationship:** PostgreSQL remains the default under [Database ADR-0001](0001-database-default-postgresql.md)
+**Default relationship:** PostgreSQL remains the default under [Database ADR-0006](0006-database-default-postgresql.md)
 
 ## Purpose and current support note
 
@@ -33,7 +33,7 @@ MongoDB supports multi-document ACID transactions, but transaction design, shard
 
 ## MongoDB stack
 
-The stack deltas from PostgreSQL ADR-0001 are:
+The stack deltas from PostgreSQL ADR-0006 are:
 
 | Concern | MongoDB alternative |
 |---|---|
@@ -71,17 +71,17 @@ src/
 - src/db/ never imports src/features/.
 - Same-feature references/aggregation lookups are allowed when they express one feature's query model; cross-feature lookups are forbidden by default.
 - Repository ports remain in backend domain/application code.
-- Enforce the same ESLint import/no-restricted-paths and import/no-cycle boundaries as PostgreSQL ADR-0001.
+- Enforce the same ESLint import/no-restricted-paths and import/no-cycle boundaries as PostgreSQL ADR-0006.
 
 ## Election mechanism
 
 A project may use MongoDB only after creating and accepting an election ADR at:
 
-**08-future-domains/database/decisions/000N-mongodb-election-<project>.md**
+**03-architecture-decisions/NNNN-mongodb-election-<project>.md**
 
 That project ADR must:
 
-1. Cite this ADR-0002 and Database ADR-0001.
+1. Cite this ADR-0007 and Database ADR-0006.
 2. State which specific strengths from the When MongoDB applies list justify the election; include workload evidence, read/write patterns and expected scale.
 3. Record accepted trade-offs: no native foreign keys, application-managed reference integrity, transaction overhead, cross-collection query limitations, schema evolution and operational complexity.
 4. Confirm the frozen frontend/backend authentication contract is preserved, or document a separately proposed contract change. A database election does not itself authorise an auth API change.
@@ -89,7 +89,7 @@ That project ADR must:
 6. State MongoDB server and Mongoose/driver versions, indexes, shard/replica assumptions, migration and backup/restore strategy, access controls and Testcontainers test approach.
 7. Be reviewed and explicitly accepted before implementation.
 
-Once accepted, the project ADR supersedes ADR-0001 for that project or the specified domain/features in a polyglot design. It does not change the company default for other projects.
+Once accepted, the project ADR supersedes ADR-0006 for that project or the specified domain/features in a polyglot design. It does not change the company default for other projects.
 
 ### Polyglot database rule
 
@@ -97,13 +97,13 @@ A project may use PostgreSQL for relational/authentication core data and MongoDB
 
 ## Rejected alternatives for the transactional core
 
-MongoDB is not the default for the transactional auth core described in ADR-0001. The relational constraints, joins and simple atomic session/audit writes fit PostgreSQL better. This is a workload decision, not a claim that MongoDB cannot run transactions.
+MongoDB is not the default for the transactional auth core described in ADR-0006. The relational constraints, joins and simple atomic session/audit writes fit PostgreSQL better. This is a workload decision, not a claim that MongoDB cannot run transactions.
 
 ## Consequences
 
 - MongoDB is documented and available to project teams through a reviewed ADR election.
 - No MongoDB dependency, driver, server configuration, starter code or CI workflow is added to the canonical backend starter.
-- PostgreSQL ADR-0001 remains the default.
+- PostgreSQL ADR-0006 remains the default.
 - The alternative guide is maintained now, rather than deferred until a project asks for it.
 
 ## Official references

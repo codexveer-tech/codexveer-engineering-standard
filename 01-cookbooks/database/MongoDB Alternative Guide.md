@@ -1,10 +1,10 @@
 # MongoDB Alternative Guide
 
-<badge>ALTERNATIVE — ELECT PER ADR-0002</badge>
+<badge>ALTERNATIVE — ELECT PER ADR-0007</badge>
 
-**Use only after a project ADR cites and is accepted under [Database ADR-0002](../decisions/0002-mongodb-alternative.md).** See [Database cookbook README](README.md) for shared rules that still apply.
+**Use only after a project ADR cites and is accepted under [Database ADR-0007](../../03-architecture-decisions/0007-database-mongodb-alternative.md).** See [Database cookbook README](README.md) for shared rules that still apply.
 
-**Precedence:** Database ADR-0001 (default) > shared cookbook README > this engine guide. ADR-0002 defines when the MongoDB alternative may be elected. This guide does not itself elect MongoDB or change the starter.
+**Precedence:** Database ADR-0006 (default) > shared cookbook README > this engine guide. ADR-0007 defines when the MongoDB alternative may be elected. This guide does not itself elect MongoDB or change the starter.
 
 ## 1. Purpose and bounded baseline
 
@@ -207,7 +207,7 @@ See [Production-Ready PostgreSQL + Drizzle Guide](Production-Ready%20PostgreSQL%
 
 ## 17. Operational and release checklist
 
-- [ ] Accepted project election ADR cites Database ADR-0002.
+- [ ] Accepted project election ADR cites Database ADR-0007.
 - [ ] Workload evidence identifies the exact MongoDB strength being used.
 - [ ] Trade-offs and no-FK integrity work are assigned to owners.
 - [ ] Authentication contract is preserved or separately proposed.
@@ -219,7 +219,7 @@ See [Production-Ready PostgreSQL + Drizzle Guide](Production-Ready%20PostgreSQL%
 
 ## 18. Related default and election decisions
 
-PostgreSQL remains the company default under [Database ADR-0001](../decisions/0001-database-default-postgresql.md). This alternative is not a second default. Use it only where the accepted project election ADR makes the MongoDB path normative for that project or specified feature set.
+PostgreSQL remains the company default under [Database ADR-0006](../../03-architecture-decisions/0006-database-default-postgresql.md). This alternative is not a second default. Use it only where the accepted project election ADR makes the MongoDB path normative for that project or specified feature set.
 
 ## 19. Decisions log
 

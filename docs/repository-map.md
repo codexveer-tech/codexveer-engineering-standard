@@ -20,6 +20,7 @@ The repository has three connected layers:
 | `07-reference/` | Pointers, checklists, troubleshooting and migrations |
 | `08-future-domains/` | Reserved, not-yet-approved engineering domains |
 | `starters/react-vite/` | React + Vite starter source |
+| `starters/node-fastify/` | Node + Fastify + PostgreSQL starter source |
 | `website/` | Astro + Starlight documentation website source |
 | `docs/` | Repository instructions, diagrams and navigation |
 | `scripts/` | Quality checks and canonical-content sync |
@@ -36,6 +37,10 @@ The repository has three connected layers:
 | Reference | `website/src/content/docs/reference/`, `07-reference/` |
 
 The generated `website/src/content/docs/source/` directory is a read-only mirror created by `scripts/sync-website-content.mjs`. Do not edit it directly. The website build command runs the sync before building.
+
+## Backend and database source of truth
+
+[ADR-0005](../03-architecture-decisions/0005-backend-architecture.md) controls the backend baseline, [ADR-0006](../03-architecture-decisions/0006-database-default-postgresql.md) the PostgreSQL default and [ADR-0007](../03-architecture-decisions/0007-database-mongodb-alternative.md) the MongoDB election path. Their guides are in [01-cookbooks/backend/node-fastify](../01-cookbooks/backend/node-fastify/README.md) and [01-cookbooks/database](../01-cookbooks/database/README.md).
 
 ## React + Vite source of truth
 

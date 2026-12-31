@@ -9,6 +9,12 @@ Use official documentation for current behavior and the two approved React + Vit
 - [Runtime and Distributed Front-End Engineering Practices](../01-cookbooks/frontend/react-vite/Runtime%20and%20Distributed%20Front-End%20Engineering%20Practices.md) — educational companion only.
 - [React + Vite professional learning path](learning-paths/react-vite-professional.md) — sequence and assessment.
 
+## Backend and database learning
+
+- [Backend engineering learning path](learning-paths/backend-engineering.md) and [exercises](learning-paths/backend-exercises.md).
+- [Backend cookbook](../01-cookbooks/backend/node-fastify/README.md) — normative guide and educational companion.
+- [Database cookbook](../01-cookbooks/database/README.md) — shared rules, PostgreSQL guide and MongoDB election guide.
+
 ## Learning pack policy
 
 For each major topic, add official documentation, a version-aware migration source where relevant, a conceptual explanation, a practical exercise, expected outcomes and an assessment. Verify publication dates and links. Learning material must not create frontend implementation rules that contradict ADR-0002 or the Architecture Guide.

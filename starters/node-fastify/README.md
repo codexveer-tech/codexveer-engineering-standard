@@ -1,6 +1,6 @@
 # Codexveer Node.js + Fastify Starter
 
-**Status:** Backend ADR-0002 + Database ADR-0001 reference implementation · **Database:** PostgreSQL 18.x · **Not a production deployment**
+**Status:** Backend ADR-0005 + Database ADR-0006 reference implementation · **Database:** PostgreSQL 18.x · **Not a production deployment**
 
 This is the existing Codexveer backend starter, extended in place. It demonstrates Node.js 26, TypeScript strict mode, Fastify 5.12.10, TypeBox route schemas, Pino, cookie-first/bearer-fallback authentication, CSRF, credentialed CORS and PostgreSQL 18 persistence through Drizzle ORM and the shared @fastify/postgres pool. MongoDB is documented as an elected alternative but is not installed or shipped here.
 
@@ -128,7 +128,7 @@ The auth feature uses repository ports with Drizzle/PostgreSQL user and session 
 
 ## Persistence and production limitations
 
-PostgreSQL 18.x is the only database engine shipped by this starter, under Database ADR-0001. Drizzle Kit configuration lives at the starter root; schemas are in `src/db/schema/`, migrations in `src/db/migrations/`, and the shared client in `src/db/client.ts`. Do not use MongoDB in this starter; projects must first elect it through a reviewed ADR under Database ADR-0002. Production still requires separate least-privilege runtime/migration roles, TLS, secret delivery, backup/restore drills, retention and RPO/RTO ownership.
+PostgreSQL 18.x is the only database engine shipped by this starter, under Database ADR-0006. Drizzle Kit configuration lives at the starter root; schemas are in `src/db/schema/`, migrations in `src/db/migrations/`, and the shared client in `src/db/client.ts`. Do not use MongoDB in this starter; projects must first elect it through a reviewed ADR under Database ADR-0007. Production still requires separate least-privilege runtime/migration roles, TLS, secret delivery, backup/restore drills, retention and RPO/RTO ownership.
 
 The demo uses a minimal cookie parser/serializer and CORS hook to keep the starter's dependency graph small. Production services should prefer the official Fastify cookie/CORS plugins where their full capabilities are needed, and the Swagger plugin for the complete API spec. The starter's native Argon2id password hashing requires Node 26; do not downgrade the runtime.
 
@@ -145,9 +145,9 @@ Do not use `db:push` in staging or production. PostgreSQL migrations follow expa
 
 ## Governing documents
 
-- [Backend ADR-0002](../../decisions/0002-backend-architecture.md)
-- [Database ADR-0001 — PostgreSQL default](../../../database/decisions/0001-database-default-postgresql.md)
-- [Normative PostgreSQL + Drizzle guide](../../../database/cookbook/Production-Ready%20PostgreSQL%20%2B%20Drizzle%20Guide.md)
-- [Database ADR-0002 — MongoDB alternative](../../../database/decisions/0002-mongodb-alternative.md)
-- [Normative Node.js + Fastify architecture guide](../../cookbook/Production-Ready%20Node.js%20%2B%20Fastify%20%2B%20TypeScript%20Architecture%20Guide.md)
-- [Educational distributed-runtime companion](../../cookbook/Distributed%20Backend%20%26%20Runtime%20Engineering%20Practices.md)
+- [Backend ADR-0005](../../03-architecture-decisions/0005-backend-architecture.md)
+- [Database ADR-0006 — PostgreSQL default](../../03-architecture-decisions/0006-database-default-postgresql.md)
+- [Normative PostgreSQL + Drizzle guide](../../01-cookbooks/database/Production-Ready%20PostgreSQL%20%2B%20Drizzle%20Guide.md)
+- [Database ADR-0007 — MongoDB alternative](../../03-architecture-decisions/0007-database-mongodb-alternative.md)
+- [Normative Node.js + Fastify architecture guide](../../01-cookbooks/backend/node-fastify/Production-Ready%20Node.js%20%2B%20Fastify%20%2B%20TypeScript%20Architecture%20Guide.md)
+- [Educational distributed-runtime companion](../../01-cookbooks/backend/node-fastify/Distributed%20Backend%20%26%20Runtime%20Engineering%20Practices.md)

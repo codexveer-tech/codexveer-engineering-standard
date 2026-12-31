@@ -1,6 +1,6 @@
 # Database Standard
 
-**Status:** Accepted default for Database Engineering · **Decision:** [Database ADR-0001](../08-future-domains/database/decisions/0001-database-default-postgresql.md)
+**Status:** Accepted default for Database Engineering · **Decision:** [Database ADR-0006](../03-architecture-decisions/0006-database-default-postgresql.md)
 
 ## Default
 
@@ -18,11 +18,10 @@
 
 ## Alternative
 
-MongoDB 8.x is a documented alternative, not a second default. It may be elected only through an accepted project ADR citing [Database ADR-0002](../08-future-domains/database/decisions/0002-mongodb-alternative.md), justifying its workload criteria and documenting trade-offs. The canonical starter ships PostgreSQL only.
+MongoDB 8.x is a documented alternative, not a second default. It may be elected only through an accepted project ADR citing [Database ADR-0007](../03-architecture-decisions/0007-database-mongodb-alternative.md), justifying its workload criteria and documenting trade-offs. The canonical starter ships PostgreSQL only.
 
 ## Source of truth
 
-1. [Database ADR-0001 — PostgreSQL default](../08-future-domains/database/decisions/0001-database-default-postgresql.md) controls the default.
-2. [Database ADR-0002 — MongoDB alternative](../08-future-domains/database/decisions/0002-mongodb-alternative.md) defines the election mechanism.
-3. [Database Engineering README](../08-future-domains/database/README.md) navigates the domain.
-4. [Database cookbook](../08-future-domains/database/cookbook/README.md) defines shared rules and guide precedence.
+1. [Database ADR-0006 — PostgreSQL default](../03-architecture-decisions/0006-database-default-postgresql.md) controls the default.
+2. [Database ADR-0007 — MongoDB alternative](../03-architecture-decisions/0007-database-mongodb-alternative.md) defines the election mechanism.
+3. [Database Engineering README and shared rules](../01-cookbooks/database/README.md) navigates the domain.

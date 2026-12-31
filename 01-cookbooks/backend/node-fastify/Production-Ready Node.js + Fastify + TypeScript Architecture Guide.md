@@ -1,12 +1,12 @@
 # Production-Ready Node.js + Fastify + TypeScript Architecture Guide
 
 **Status:** Normative implementation guide  
-**Authority:** Backend ADR-0002 is the accepted decision record. This guide defines how to implement it. Where a sentence conflicts with ADR-0002, ADR-0002 wins.  
+**Authority:** Backend ADR-0005 is the accepted decision record. This guide defines how to implement it. Where a sentence conflicts with ADR-0005, ADR-0005 wins.  
 **Companion:** [Distributed Backend & Runtime Engineering Practices](Distributed%20Backend%20%26%20Runtime%20Engineering%20Practices.md) is educational only and does not add mandatory defaults.
 
 ## 1. Purpose and decision hierarchy
 
-This is the implementation source of truth for Codexveer Node.js backend services covered by Backend ADR-0002. It turns the accepted runtime, framework, feature boundaries, contracts, security requirements and quality gates into a repeatable implementation approach.
+This is the implementation source of truth for Codexveer Node.js backend services covered by Backend ADR-0005. It turns the accepted runtime, framework, feature boundaries, contracts, security requirements and quality gates into a repeatable implementation approach.
 
 Use the following hierarchy:
 
@@ -159,7 +159,7 @@ Frontend runtime validation remains Zod. The backend owns TypeBox/JSON Schema; t
 
 ## 7. Success and error responses
 
-All four authentication endpoints keep the exact flat shapes defined by the frontend ADRs and Backend ADR-0002. Do not wrap auth success responses in `ApiResponse<T>`.
+All four authentication endpoints keep the exact flat shapes defined by the frontend ADRs and Backend ADR-0005. Do not wrap auth success responses in `ApiResponse<T>`.
 
 Use the shared error type:
 
@@ -237,7 +237,7 @@ For Next.js Server Components, the frontend's authenticated server-side fetch pa
 
 ### Persistence decision and boundary
 
-Database persistence is governed by [Database ADR-0001 — PostgreSQL default](../../database/decisions/0001-database-default-postgresql.md). The existing Node + Fastify starter ships the PostgreSQL 18.x path using Drizzle, pg through @fastify/postgres, Drizzle Kit migrations and Testcontainers. MongoDB is documentation-only until an accepted project election ADR under [Database ADR-0002](../../database/decisions/0002-mongodb-alternative.md). The backend owns repository ports; engine-specific implementations remain in the owning feature infrastructure folder. The DB client/schema layer never imports feature modules.
+Database persistence is governed by [Database ADR-0006 — PostgreSQL default](../../../03-architecture-decisions/0006-database-default-postgresql.md). The existing Node + Fastify starter ships the PostgreSQL 18.x path using Drizzle, pg through @fastify/postgres, Drizzle Kit migrations and Testcontainers. MongoDB is documentation-only until an accepted project election ADR under [Database ADR-0007](../../../03-architecture-decisions/0007-database-mongodb-alternative.md). The backend owns repository ports; engine-specific implementations remain in the owning feature infrastructure folder. The DB client/schema layer never imports feature modules.
 
 ### Authorization rules
 

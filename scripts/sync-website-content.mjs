@@ -19,13 +19,19 @@ const sourceDirectories = [
   'labs',
 ];
 
+const ignored = new Set(['node_modules', 'dist', 'coverage', 'playwright-report', 'test-results']);
+
 fs.rmSync(generatedRoot, { recursive: true, force: true });
 fs.mkdirSync(generatedRoot, { recursive: true });
 
 for (const directory of sourceDirectories) {
   const source = path.join(root, directory);
   if (!fs.existsSync(source)) continue;
-  fs.cpSync(source, path.join(generatedRoot, directory), { recursive: true });
+  // Local installs and build output must not end up in the published mirror.
+  fs.cpSync(source, path.join(generatedRoot, directory), {
+    recursive: true,
+    filter: (file) => !ignored.has(path.basename(file)),
+  });
 }
 
 function prettifySlug(value) {

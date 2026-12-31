@@ -1,7 +1,7 @@
 # Distributed Data & High-Scale Practices
 
 **Status:** Educational companion — engine-agnostic  
-**Precedence:** Database ADR-0001 > [Database cookbook shared rules](README.md) > engine-specific implementation guides. This document explains patterns and trade-offs; it does not add mandatory infrastructure or change the PostgreSQL default.
+**Precedence:** Database ADR-0006 > [Database cookbook shared rules](README.md) > engine-specific implementation guides. This document explains patterns and trade-offs; it does not add mandatory infrastructure or change the PostgreSQL default.
 
 ## Tier labels
 

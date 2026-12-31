@@ -109,18 +109,19 @@ Use reference projects to validate standards, not to copy optional backend/datab
 
 ## P9 — Backend Engineering foundation
 
-- [x] Accept Backend ADR-0002 for the backend-domain runtime, framework, modular-monolith structure and frozen frontend auth contract.
+- [x] Accept Backend ADR-0005 for the backend-domain runtime, framework, modular-monolith structure and frozen frontend auth contract.
 - [x] Consolidate the former seven-chapter cookbook into a normative architecture guide and an educational distributed-runtime companion.
 - [x] Extend the existing Node + Fastify starter in place with cookie/bearer auth, opaque in-memory sessions, Argon2id, CSRF, allowlisted credentialed CORS, protected routes and HTTP integration tests.
 - [x] Raise Fastify to the accepted 5.12.10 security floor and enable V8 coverage with the 70% statements gate.
 - [x] Align AGENTS, handoff, project context, standards index, root README, backend navigation and website-generated source process.
+- [x] Promote backend and database out of `08-future-domains/` into the top-level folders with global ADR numbers.
 - [ ] Confirm backend checks, documentation checks and Astro site build pass on the current pull request before merge.
 
 The accepted Node 26 + Fastify 5.12.x baseline applies to the backend domain, not every company service. The existing starter remains an in-memory demo, not a production deployment. Database, ORM, external identity, hosting and platform choices remain separate. Do not change frontend ADR-0002/0003 or database-domain files as part of backend adoption.
 
 ## P10 — Other future engineering domains (reserved)
 
-Database, API architecture, DevOps/cloud, AI engineering, system design, security/observability and mobile/desktop remain reserved. Use the domain-pack template when a domain is formally opened. Do not select technologies in placeholders.
+API architecture, DevOps/cloud, AI engineering, system design, security/observability and mobile/desktop remain reserved. Use the domain-pack template when a domain is formally opened. Do not select technologies in placeholders.
 
 ## Execution rules
 

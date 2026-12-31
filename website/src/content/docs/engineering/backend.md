@@ -1,33 +1,29 @@
 ---
 title: Backend Engineering
-description: Service architecture, Node runtime evaluation, API implementation, security, reliability and learning resources.
+description: Accepted Node.js + Fastify baseline, guides, starter, learning and reference material.
 ---
 
-Backend Engineering is the next active engineering workstream. It is being developed as a separate domain so frontend, backend, database, API, DevOps and security standards can evolve without silently choosing technologies for one another.
+Backend Engineering has an accepted domain baseline. It is not a company-wide framework mandate for every service.
 
-## Start with the principles
+## Decide and implement
 
-- [Backend engineering principles](/source/08-future-domains/backend/00-backend-engineering-principles/)
-- [Technology selection and framework comparison](/source/08-future-domains/backend/01-technology-selection/)
-- [Backend cookbook](/source/08-future-domains/backend/cookbook/)
+- [ADR-0005 — Backend architecture](/source/03-architecture-decisions/0005-backend-architecture/)
+- [Backend cookbook](/source/01-cookbooks/backend/node-fastify/)
+- [Technology selection and framework comparison](/source/00-approved-standards/backend-technology-selection/)
+- [Engineering principles (proposed foundation)](/source/01-cookbooks/backend/node-fastify/backend-engineering-principles/)
+- [Service blueprints](/source/02-project-blueprints/backend/)
 
-## Proposed starter
+## Starter
 
-The first proof of concept evaluates Node.js 26 LTS + TypeScript + Fastify 5, JSON Schema/TypeBox, Pino logging and Fastify HTTP injection tests.
-
-**Proposed technology choice — owner review required.**
-
-[Open the Node + Fastify starter](/source/08-future-domains/backend/starters/node-fastify/)
-
-The starter uses in-memory data only. No production database, identity provider, cloud, broker or hosting platform is selected.
+The [Node + Fastify starter](https://github.com/codexveer-tech/codexveer-engineering-standard/tree/main/starters/node-fastify) persists users, sessions, audit events and tasks in PostgreSQL. It is a reference implementation, not a production deployment.
 
 ## Learning and reference
 
-- [Backend learning path](/source/08-future-domains/backend/learning/learning-path/)
-- [Practical exercises](/source/08-future-domains/backend/learning/exercises/)
-- [Backend checklists](/source/08-future-domains/backend/reference/checklists/)
-- [Troubleshooting](/source/08-future-domains/backend/reference/troubleshooting/)
+- [Backend learning path](/source/04-learning-resources/learning-paths/backend-engineering/)
+- [Practical exercises](/source/04-learning-resources/learning-paths/backend-exercises/)
+- [Backend checklists](/source/07-reference/checklists/backend-release/)
+- [Troubleshooting](/source/07-reference/troubleshooting/node-fastify/)
 
 ## Decision boundary
 
-The database, API governance, cloud/DevOps, identity and observability platforms remain separate domains. A project should record its own choices in an ADR and must not treat this proposal as an approved company default.
+Persistence is decided separately in [Database Engineering](/engineering/database/). API governance, cloud/DevOps, identity and observability platforms are not yet standardised.

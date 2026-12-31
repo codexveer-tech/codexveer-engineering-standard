@@ -1,7 +1,7 @@
 # Distributed Backend & Runtime Engineering Practices
 
 **Status:** Educational companion — non-normative  
-**Authority:** [Backend ADR-0002](../decisions/0002-backend-architecture.md) and the [Production-Ready Node.js + Fastify + TypeScript Architecture Guide](Production-Ready%20Node.js%20%2B%20Fastify%20%2B%20TypeScript%20Architecture%20Guide.md) control implementation. This document explains concepts, trade-offs and failure modes; it does not mandate additional infrastructure.
+**Authority:** [Backend ADR-0005](../../../03-architecture-decisions/0005-backend-architecture.md) and the [Production-Ready Node.js + Fastify + TypeScript Architecture Guide](Production-Ready%20Node.js%20%2B%20Fastify%20%2B%20TypeScript%20Architecture%20Guide.md) control implementation. This document explains concepts, trade-offs and failure modes; it does not mandate additional infrastructure.
 
 This companion focuses on systems behaviour that becomes relevant as a backend grows. It deliberately does not repeat frontend rendering, browser state or client architecture from the frontend guides.
 

@@ -27,4 +27,4 @@ Check Node and package-manager versions, committed lockfile, frozen install, env
 
 Prefer semantic HTML and native controls. Verify tab order, focus visibility, keyboard activation and accessible names; do not fix only the automated score.
 
-For wider failure modes, consult the [React + Vite architecture guide](/source/01-cookbooks/frontend/react-vite/Production-Ready%20React%20%2B%20Vite%20%2B%20TypeScript%20Architecture%20Guide.md).
+For wider failure modes, consult the [React + Vite architecture guide](/source/01-cookbooks/frontend/react-vite/).
