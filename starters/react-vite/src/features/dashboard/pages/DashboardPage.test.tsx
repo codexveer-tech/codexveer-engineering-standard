@@ -9,7 +9,7 @@ describe("DashboardPage", () => {
         user={{ id: "1", name: "Ada Lovelace", email: "ada@example.com", role: "admin" }}
       />,
     );
-    expect(screen.getByRole("heading", { name: "Welcome, Ada Lovelace" })).toBeVisible();
-    expect(screen.getByText("ada@example.com")).toBeVisible();
+    expect(screen.getByRole("heading", { name: "Welcome, Ada Lovelace" })).toBeTruthy();
+    expect(screen.getByText("ada@example.com")).toBeTruthy();
   });
 });

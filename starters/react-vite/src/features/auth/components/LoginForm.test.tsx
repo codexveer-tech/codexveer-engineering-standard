@@ -28,8 +28,8 @@ describe("LoginForm", () => {
 
     await user.click(screen.getByRole("button", { name: "Sign in" }));
 
-    expect(await screen.findByText("Enter a valid email address.")).toBeInTheDocument();
-    expect(screen.getByText("Password must contain at least 8 characters.")).toBeInTheDocument();
+    expect(await screen.findByText("Enter a valid email address.")).toBeTruthy();
+    expect(screen.getByText("Password must contain at least 8 characters.")).toBeTruthy();
     expect(loginState.mutate).not.toHaveBeenCalled();
   });
 
@@ -52,12 +52,12 @@ describe("LoginForm", () => {
   it("shows pending and error states", () => {
     loginState.isPending = true;
     const { rerender } = render(<LoginForm />);
-    expect(screen.getByRole("button", { name: "Signing in…" })).toBeDisabled();
+    expect((screen.getByRole("button", { name: "Signing in…" }) as HTMLButtonElement).disabled).toBe(true);
 
     loginState.isPending = false;
     loginState.isError = true;
     loginState.error = new Error("Incorrect password.");
     rerender(<LoginForm />);
-    expect(screen.getByRole("alert")).toHaveTextContent("Incorrect password.");
+    expect(screen.getByRole("alert").textContent).toContain("Incorrect password.");
   });
 });

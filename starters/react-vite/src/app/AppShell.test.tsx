@@ -20,8 +20,8 @@ describe("AppShell", () => {
   it("renders its workspace content and triggers logout", () => {
     render(<AppShell><p>Protected content</p></AppShell>);
 
-    expect(screen.getByText("Codexveer workspace")).toBeInTheDocument();
-    expect(screen.getByText("Protected content")).toBeInTheDocument();
+    expect(screen.getByText("Codexveer workspace")).toBeTruthy();
+    expect(screen.getByText("Protected content")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
     expect(logoutState.mutate).toHaveBeenCalledOnce();
   });
@@ -29,6 +29,6 @@ describe("AppShell", () => {
   it("disables sign out while logout is pending", () => {
     logoutState.isPending = true;
     render(<AppShell><p>Protected content</p></AppShell>);
-    expect(screen.getByRole("button", { name: "Sign out" })).toBeDisabled();
+    expect((screen.getByRole("button", { name: "Sign out" }) as HTMLButtonElement).disabled).toBe(true);
   });
 });
