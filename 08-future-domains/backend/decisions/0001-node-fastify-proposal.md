@@ -1,6 +1,6 @@
 # 0001 — Node.js + Fastify Backend Starter Proposal
 
-- **Status:** Proposed — not approved as a company-wide default
+- **Status:** Superseded by ADR-0002 — Backend Architecture
 - **Date:** 31 December 2026
 - **Scope:** Initial backend learning/reference starter only
 - **Review trigger:** First real backend project or material framework/runtime support change
