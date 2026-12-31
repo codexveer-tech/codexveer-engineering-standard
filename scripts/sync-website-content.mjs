@@ -16,6 +16,7 @@ const sourceDirectories = [
   '06-examples-and-starters',
   '07-reference',
   '08-future-domains',
+  'labs',
 ];
 
 fs.rmSync(generatedRoot, { recursive: true, force: true });
