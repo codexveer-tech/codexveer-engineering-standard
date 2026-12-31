@@ -150,7 +150,7 @@ The sample task feature uses an in-memory adapter deliberately. No backend or da
 | Astro + Starlight documentation portal | Source, committed lockfile and static build verified in CI; accessibility review and production deployment pending |
 | Canonical React + Vite starter | Source, committed lockfile and CI verification complete (typecheck, lint, tests, build and Playwright); product-specific adaptation remains |
 | Learning paths and practical reference pages | Frontend library published; backend learning and reference foundations started |
-| Backend Engineering | Initial principles, cookbook, blueprints, learning/reference and Fastify proof of concept; framework approval pending |
+| Backend Engineering | Principles, cookbook, blueprints, learning/reference and Node + Fastify starter; CI verified with committed lockfile, framework approval pending |
 | Other future domains | Structure reserved; technologies and standards not selected |
 | Production website hosting/deployment | Not configured |
 
