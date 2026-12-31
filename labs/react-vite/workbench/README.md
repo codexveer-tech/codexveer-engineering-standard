@@ -121,10 +121,10 @@ For a production app, use the [optional Workbox integration extension](OPTIONAL-
 
 ## Masterbook chapter links
 
-- [Vite 8 internals — Chapter 5](../../../../01-cookbooks/frontend/react-vite/MASTERBOOK.md#56-vite-8-under-the-hood-development-and-production-are-different-jobs)
-- [Feature architecture — Chapter 7](../../../../01-cookbooks/frontend/react-vite/MASTERBOOK.md#79-build-a-feature-from-the-route-down-codexveers-reference-walkthrough)
-- [Advanced React — Chapter 8](../../../../01-cookbooks/frontend/react-vite/MASTERBOOK.md#87-advanced-react-identity-snapshots-effects-and-composition)
-- [Cross-tab protocol — Chapter 10](../../../../01-cookbooks/frontend/react-vite/MASTERBOOK.md#106-production-grade-cross-tab-message-contract)
-- [Tree shaking and memory — Chapter 12](../../../../01-cookbooks/frontend/react-vite/MASTERBOOK.md#128-tree-shaking-understand-the-module-graph)
-- [Error Boundaries — Chapter 14](../../../../01-cookbooks/frontend/react-vite/MASTERBOOK.md#142-error-boundaries-and-recovery)
-- [IndexedDB and PWA — Chapter 22](../../../../01-cookbooks/frontend/react-vite/MASTERBOOK.md#221-indexeddb-structured-durable-browser-side-data)
+- [Vite 8 internals — Chapter 5](../../../01-cookbooks/frontend/react-vite/MASTERBOOK.md#ch-05)
+- [Feature architecture — Chapter 7](../../../01-cookbooks/frontend/react-vite/MASTERBOOK.md#ch-07)
+- [Advanced React — Chapter 8](../../../01-cookbooks/frontend/react-vite/MASTERBOOK.md#ch-08)
+- [Cross-tab protocol — Chapter 10](../../../01-cookbooks/frontend/react-vite/MASTERBOOK.md#ch-10)
+- [Tree shaking and memory — Chapter 12](../../../01-cookbooks/frontend/react-vite/MASTERBOOK.md#ch-12)
+- [Error Boundaries — Chapter 14](../../../01-cookbooks/frontend/react-vite/MASTERBOOK.md#ch-14)
+- [IndexedDB and PWA — Chapter 22](../../../01-cookbooks/frontend/react-vite/MASTERBOOK.md#ch-22)

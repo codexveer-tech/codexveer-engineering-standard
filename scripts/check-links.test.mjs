@@ -32,7 +32,7 @@ test('collects explicit IDs, generated slugs, duplicate headings and Setext head
   ].join('\n'));
   assert.deepEqual(
     [...anchors].sort(),
-    ['custom-id', 'main-title', 'repeat', 'repeat-1', 'setext-title'].sort(),
+    ['custom-id', 'explicit-title', 'main-title', 'repeat', 'repeat-1', 'setext-title'].sort(),
   );
 });
 

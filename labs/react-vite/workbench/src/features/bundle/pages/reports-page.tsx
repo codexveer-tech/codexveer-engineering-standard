@@ -1,6 +1,9 @@
 import { Suspense, lazy } from 'react';
 
-const HeavyReport = lazy(() => import('../components/heavy-report'));
+const HeavyReport = lazy(async () => {
+  const module = await import('../components/heavy-report');
+  return { default: module.HeavyReport };
+});
 
 export function ReportsPage() {
   return (

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { listDrafts, saveDraft, type OfflineDraft } from '../storage/drafts-db';
 
 export function OfflinePage() {
@@ -6,7 +6,7 @@ export function OfflinePage() {
   const [title, setTitle] = useState('');
   const [message, setMessage] = useState('Loading local drafts…');
 
-  async function refresh() {
+  const refresh = useCallback(async () => {
     try {
       const records = await listDrafts();
       setDrafts(records);
@@ -14,9 +14,11 @@ export function OfflinePage() {
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'Could not read local data.');
     }
-  }
+  }, []);
 
-  useEffect(() => { void refresh(); }, []);
+  useEffect(() => {
+    void refresh();
+  }, [refresh]);
 
   async function handleSave() {
     const cleanTitle = title.trim();
