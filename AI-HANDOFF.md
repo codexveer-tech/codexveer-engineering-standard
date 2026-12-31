@@ -19,7 +19,7 @@ Before editing, inspect current main, file tree, commits, issues/PRs and the lat
 - Branch: `main`
 - Owner: `@codexveer-tech`
 - Mission: public non-confidential engineering standards and learning system.
-- Current technical domain: frontend engineering, React + Vite primary and Next.js secondary where justified.
+- Current technical domains: frontend baseline (React + Vite primary; Next.js secondary where justified) and Backend Engineering foundation (proposed Node + Fastify proof of concept; owner approval pending).
 - Documentation website paths: Explore, Learn, Engineering, Reference.
 
 ## Owner-approved technical decisions
@@ -38,7 +38,8 @@ Do not ask the owner to repeat these decisions. Do not silently change them. Com
 - `05-templates/`: ADR, kickoff, review, handover and domain-pack template.
 - `06-examples-and-starters/`: navigation to examples and starter.
 - `07-reference/`: API boundary, checklists, troubleshooting and migration guides.
-- `08-future-domains/`: reserved backend/database/API/DevOps/AI/system-design/security/mobile packs; no technology approvals implied.
+- `08-future-domains/backend/`: active backend foundation with principles, cookbook, blueprints, learning/reference material and proposed Fastify starter; Fastify is not approved as a company-wide default.
+- Other `08-future-domains/` packs: database/API/DevOps/AI/system-design/security/mobile remain reserved; no technology choices approved.
 - `starters/react-vite/`: frontend-only starter with task demo and in-memory adapter.
 - `website/`: Astro + Starlight documentation website source with four-path navigation.
 - `docs/`: repository navigation and portal information-architecture diagram.
@@ -52,20 +53,24 @@ Do not ask the owner to repeat these decisions. Do not silently change them. Com
 - The portal source is committed, but static build/deployment must be independently verified.
 - The starter source is committed, but lockfile/install/tests/build/browser verification remain required.
 
-## Future domains
+## Backend and future domains
 
-Do not select frameworks, vendors or services for backend, databases, API servers, DevOps/cloud, AI engineering, system design, security/observability or mobile/desktop until the domain is deliberately opened. Start from `05-templates/domain-pack/`, collect requirements and alternatives, verify official sources and record approvals/ADRs.
+Backend Engineering has been opened. Read `08-future-domains/backend/README.md`, its technology-selection page and proposed decision before changing the starter. Node 26 + Fastify 5 is a proposed candidate only. Do not present it as an approved company standard until the owner has reviewed the actual use case and approved the decision.
+
+The backend starter is in-memory and has no auth, database or deployment platform. Database, API governance, DevOps/cloud, identity/security platform, observability, AI, system design and mobile/desktop remain separate domains. Use `05-templates/domain-pack/` when one is formally opened.
 
 ## Next actions in priority order
 
-1. Keep the docs-link and product-check workflows green with frozen installs on every material change.
-2. Complete manual keyboard-only, screen-reader and responsive review of the four portal paths and starter UI.
-3. Enrich learning paths with named, verified official resources, exercises, expected outcomes and review dates.
-4. Continue technical review of Masterbook examples and dated version claims.
-5. Configure hosting, DNS and production deployment only after infrastructure choices and ownership are approved.
-6. Validate the starter against a real project and record project-specific security/API decisions.
-7. Enrich product blueprints, troubleshooting guides and migration docs from real engineering evidence.
-8. Open future engineering domains only when justified by project needs.
+1. Keep the docs-link, product-check and backend-check workflows green with frozen installs on every material change.
+2. Review the proposed Node + Fastify backend path against the first real service use case; explicitly accept, change or reject the proposal.
+3. Complete backend starter checks and commit the generated pnpm lockfile after a successful run.
+4. Add a database adapter only after Database Engineering makes its own technology decision.
+5. Add authentication/authorization integration only after the project's identity and permission model is approved.
+6. Complete manual keyboard-only, screen-reader and responsive review of the four portal paths and frontend starter.
+7. Enrich learning paths with named, verified official resources, exercises, expected outcomes and review dates.
+8. Continue technical review of Masterbook examples and dated version claims.
+9. Configure hosting, DNS and production deployment only after infrastructure choices and ownership are approved.
+10. Enrich product blueprints, troubleshooting guides and migration docs from real engineering evidence; open other domains only when justified.
 
 ## Working and verification rules
 
