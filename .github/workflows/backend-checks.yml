@@ -4,11 +4,13 @@ on:
   pull_request:
     paths:
       - "08-future-domains/backend/**"
+      - "08-future-domains/database/**"
       - ".github/workflows/backend-checks.yml"
   push:
     branches: [main]
     paths:
       - "08-future-domains/backend/**"
+      - "08-future-domains/database/**"
       - ".github/workflows/backend-checks.yml"
   workflow_dispatch:
 
@@ -48,42 +50,3 @@ jobs:
         run: pnpm build
       - name: Markdown link validation
         run: node scripts/check-links.mjs
-      - name: Preserve generated lockfile
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: backend-pnpm-lock
-          path: 08-future-domains/backend/starters/node-fastify/pnpm-lock.yaml
-          if-no-files-found: ignore
-          retention-days: 7
-
-  commit-verified-lockfile:
-    name: Commit backend lockfile after successful verification
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [node-fastify-starter]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - name: Checkout main
-        uses: actions/checkout@v4
-        with:
-          ref: main
-      - name: Download verified lockfile
-        uses: actions/download-artifact@v4
-        with:
-          name: backend-pnpm-lock
-          path: .artifacts/backend
-      - name: Commit lockfile when changed
-        run: |
-          set -euo pipefail
-          cp .artifacts/backend/pnpm-lock.yaml 08-future-domains/backend/starters/node-fastify/pnpm-lock.yaml
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add 08-future-domains/backend/starters/node-fastify/pnpm-lock.yaml
-          if git diff --cached --quiet; then
-            echo "Backend lockfile already matches the verified dependency graph."
-          else
-            git commit -m "chore: commit verified backend starter lockfile [skip ci]"
-            git push origin main
-          fi

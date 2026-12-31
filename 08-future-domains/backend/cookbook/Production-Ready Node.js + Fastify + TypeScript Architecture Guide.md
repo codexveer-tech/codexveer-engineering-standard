@@ -235,6 +235,10 @@ Cookie mode is the default. Bearer mode is a fallback selected as a deployment/c
 
 For Next.js Server Components, the frontend's authenticated server-side fetch path forwards incoming cookies to the backend. Vite and Next.js Client Components use credentialed browser requests with the allowlisted origins. Do not alter frontend ADR-0002 or ADR-0003 to implement the backend.
 
+### Persistence decision and boundary
+
+Database persistence is governed by [Database ADR-0001 — PostgreSQL default](../../database/decisions/0001-database-default-postgresql.md). The existing Node + Fastify starter ships the PostgreSQL 18.x path using Drizzle, pg through @fastify/postgres, Drizzle Kit migrations and Testcontainers. MongoDB is documentation-only until an accepted project election ADR under [Database ADR-0002](../../database/decisions/0002-mongodb-alternative.md). The backend owns repository ports; engine-specific implementations remain in the owning feature infrastructure folder. The DB client/schema layer never imports feature modules.
+
 ### Authorization rules
 
 - Authorize every protected action on the server.

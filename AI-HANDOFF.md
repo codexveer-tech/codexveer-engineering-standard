@@ -40,8 +40,9 @@ Next.js is the secondary React framework, selected only when the product needs s
 - `05-templates/`: ADR, kickoff, review, handover and domain-pack template.
 - `06-examples-and-starters/`: navigation to examples and starter.
 - `07-reference/`: API boundary, checklists, troubleshooting and migration guides.
-- `08-future-domains/backend/`: active Backend ADR-0002 baseline, two canonical cookbook guides (one normative and one educational), blueprints, learning/reference material and the existing Fastify starter with demo auth. The starter remains in-memory and is not a production deployment.
-- Other `08-future-domains/` packs: database/API/DevOps/AI/system-design/security/mobile remain reserved; no technology choices approved.
+- `08-future-domains/backend/`: active Backend ADR-0002 baseline, two canonical cookbook guides and the existing Fastify starter.
+- `08-future-domains/database/`: active Database ADR-0001 PostgreSQL 18.x default, Database ADR-0002 MongoDB alternative election, shared cookbook rules, both engine guides and distributed-data companion.
+- Other `08-future-domains/` packs: API/DevOps/AI/system-design/security/mobile remain reserved; no technology choices approved.
 - `starters/react-vite/`: canonical auth/dashboard starter on `main`; PR #6 merged after product, documentation and advanced-workbench checks passed. No Next.js starter exists yet.
 - `website/`: Astro + Starlight documentation website source with four-path navigation.
 - `docs/`: repository navigation and portal information-architecture diagram.
@@ -59,15 +60,22 @@ Next.js is the secondary React framework, selected only when the product needs s
 
 Backend Engineering is governed by accepted [Backend ADR-0002](08-future-domains/backend/decisions/0002-backend-architecture.md). Follow its [normative Node.js + Fastify guide](08-future-domains/backend/cookbook/Production-Ready%20Node.js%20%2B%20Fastify%20%2B%20TypeScript%20Architecture%20Guide.md); the [distributed-runtime companion](08-future-domains/backend/cookbook/Distributed%20Backend%20%26%20Runtime%20Engineering%20Practices.md) is educational only. The accepted backend-domain baseline is Node.js 26, Fastify 5.12.x (minimum patched 5.12.10), TypeScript strict mode, TypeBox, Pino and Vitest. It is not a company-wide framework mandate.
 
-The existing backend starter now demonstrates cookie-default and bearer-fallback auth, opaque server-side sessions, Argon2id password hashing, CSRF, credentialed allowlisted CORS, protected routes and HTTP tests. Users, tasks and sessions remain in memory; there is no durable database or selected identity/hosting provider. Extend this starter in place. Do not create a second starter, edit frontend ADR-0002/0003, or change the Database Engineering domain. API governance, DevOps/cloud, enterprise identity, observability, AI, system design and mobile/desktop remain separate domains.
+The existing backend starter now uses PostgreSQL/Drizzle for users, sessions, audit events and tasks while preserving cookie-default/bearer-fallback auth, opaque server-side sessions, Argon2id hashing, CSRF and allowlisted credentialed CORS. Follow Database ADR-0001 for the PostgreSQL path; do not ship MongoDB in the starter. MongoDB requires a project-specific election ADR under Database ADR-0002. Extend the existing starter in place. Do not create a second starter or edit frontend ADR-0002/0003. API governance, DevOps/cloud, enterprise identity, observability, AI, system design and mobile/desktop remain separate domains.
+
+## Database Engineering source of truth
+
+- PostgreSQL 18.x is the database default under [Database ADR-0001](08-future-domains/database/decisions/0001-database-default-postgresql.md).
+- MongoDB 8.x is a documented alternative elected only through a reviewed project ADR under [Database ADR-0002](08-future-domains/database/decisions/0002-mongodb-alternative.md).
+- The canonical starter ships only PostgreSQL + Drizzle; Testcontainers tests require Docker locally.
+- See the [database-standard pointer](00-approved-standards/database-standard.md) and [database cookbook](08-future-domains/database/cookbook/README.md).
 
 ## Next actions in priority order
 
 1. Keep docs-link, product-check and backend-check workflows green with frozen installs on every material change.
 2. Review the accepted backend baseline against the first real service use case; use a separate ADR to change material decisions.
 3. Confirm backend auth, coverage, website sync and all CI checks pass using the committed frozen lockfile.
-4. Add durable persistence only after Database Engineering makes its own technology decision.
-5. Replace the demo identity/session source with project-approved user and persistent session adapters only after separate identity and Database Engineering decisions.
+4. Maintain PostgreSQL migrations, Testcontainers integration coverage, role boundaries and backup/restore notes under Database ADR-0001.
+5. Replace the local demo bootstrap account with the project's approved identity/provisioning flow; do not change the frozen auth contract without a separate ADR.
 6. Complete manual keyboard-only, screen-reader and responsive review of the four portal paths and frontend starter.
 7. Enrich learning paths with named, verified official resources, exercises, expected outcomes and review dates.
 8. Continue technical review of the normative guide examples and dated version claims.
