@@ -1,17 +1,18 @@
 # Codexveer Node.js + Fastify Starter
 
-**Status:** Backend ADR-0002 reference implementation · **Mode:** in-memory demo · **Not a production deployment**
+**Status:** Backend ADR-0002 + Database ADR-0001 reference implementation · **Database:** PostgreSQL 18.x · **Not a production deployment**
 
-This is the existing Codexveer backend starter, extended in place. It demonstrates Node.js 26, TypeScript strict mode, Fastify 5.12.10, a feature-oriented modular monolith, TypeBox route schemas, Pino, security headers, rate limiting, cookie-first authentication, bearer fallback, CSRF protection, credentialed CORS and Fastify injection tests.
+This is the existing Codexveer backend starter, extended in place. It demonstrates Node.js 26, TypeScript strict mode, Fastify 5.12.10, TypeBox route schemas, Pino, cookie-first/bearer-fallback authentication, CSRF, credentialed CORS and PostgreSQL 18 persistence through Drizzle ORM and the shared @fastify/postgres pool. MongoDB is documented as an elected alternative but is not installed or shipped here.
 
 ## Requirements and start
 
-Requirements: Node.js 26 LTS and pnpm 10. Use pnpm only.
+Requirements: Node.js 26 LTS, pnpm 10 and PostgreSQL 18.x. Use pnpm only. Create a local PostgreSQL database and runtime user before starting.
 
 ```bash
 corepack enable
 pnpm install --frozen-lockfile
 cp .env.example .env
+pnpm db:migrate
 pnpm dev
 ```
 
@@ -22,7 +23,7 @@ Local-only demo credentials are set in `.env.example`:
 - Email: `demo@codexveer.dev`
 - Password: `ChangeMe123!`
 
-Change both before any shared environment. The in-memory demo user, task and session repositories reset when the process restarts.
+Change both before any shared environment. The PostgreSQL-backed users, sessions, audit records and tasks persist across process restarts. The starter creates a local demo administrator on first startup if the configured email is absent.
 
 ## Verify
 
@@ -33,7 +34,7 @@ pnpm test
 pnpm build
 ```
 
-`pnpm test` runs Vitest once with V8 coverage and a 70% statement threshold. CI installs with `pnpm install --frozen-lockfile`.
+`pnpm test` runs Vitest once with V8 coverage and a 70% statement threshold. The database integration tests use Testcontainers and require Docker locally (Docker Desktop or an equivalent daemon). GitHub Actions Ubuntu runners provide Docker. CI installs with `pnpm install --frozen-lockfile`.
 
 ## Select one auth mode
 
@@ -70,7 +71,7 @@ Both modes use opaque server-side credentials, not JWT. Access tokens expire aft
 | POST | `/dashboard/echo` | Protected JSON POST for refresh/replay integration tests |
 | GET | `/openapi.json` | Minimal OpenAPI contract for the auth endpoints |
 | GET | `/health/live` | Process liveness |
-| GET | `/health/ready` | Readiness for this dependency-free demo |
+| GET | `/health/ready` | Database-backed readiness check |
 | GET | `/api/v1/tasks` | List demo tasks |
 | GET | `/api/v1/tasks/:id` | Find a task |
 | POST | `/api/v1/tasks` | Create a demo task (cookie mode requires CSRF) |
@@ -83,8 +84,12 @@ The starter's `/openapi.json` is a deliberately small schema-backed demonstratio
 
 See `.env.example`.
 
+- `DATABASE_URL`: PostgreSQL URL; required in production.
+- `DB_POOL_MAX`, `DB_IDLE_TIMEOUT_MS`, `DB_CONNECTION_TIMEOUT_MS`: bounded pool configuration.
 - `AUTH_MODE`: `cookie` or `bearer`.
 - `AUTH_DEMO_EMAIL` / `AUTH_DEMO_PASSWORD`: local demo account. The default password is rejected in production.
+- `SEED_DEMO_USER`: defaults true outside production; production must keep it false.
+- `SEED_DEMO_USER`: defaults true outside production and false in production.
 - `CORS_ORIGINS`: comma-separated exact origins; wildcard is rejected.
 - `COOKIE_SECURE`: set true for HTTPS deployments; defaults to true in production.
 - `CSRF_SECRET`: stable random secret of at least 32 characters; mandatory in production. Local development gets an ephemeral secret if omitted.
@@ -119,18 +124,30 @@ src/
   server.ts
 ```
 
-The auth feature uses repository ports and in-memory user/session implementations. The existing tasks feature remains; there is no replacement starter or new framework module system.
+The auth feature uses repository ports with Drizzle/PostgreSQL user and session repositories; the tasks feature uses a Drizzle/PostgreSQL repository. Audit events for session creation, refresh and revocation are written in the same transaction as the corresponding session operation.
 
 ## Persistence and production limitations
 
-No database engine, ORM or driver is included. Demo users, tasks and sessions are in memory and reset on restart. Do not use the starter for production accounts or durable session storage. Database Engineering owns the choice of durable persistence, migrations, backups and recovery.
+PostgreSQL 18.x is the only database engine shipped by this starter, under Database ADR-0001. Drizzle Kit configuration lives at the starter root; schemas are in `src/db/schema/`, migrations in `src/db/migrations/`, and the shared client in `src/db/client.ts`. Do not use MongoDB in this starter; projects must first elect it through a reviewed ADR under Database ADR-0002. Production still requires separate least-privilege runtime/migration roles, TLS, secret delivery, backup/restore drills, retention and RPO/RTO ownership.
 
 The demo uses a minimal cookie parser/serializer and CORS hook to keep the starter's dependency graph small. Production services should prefer the official Fastify cookie/CORS plugins where their full capabilities are needed, and the Swagger plugin for the complete API spec. The starter's native Argon2id password hashing requires Node 26; do not downgrade the runtime.
 
-Before real deployment, replace demo users and in-memory repositories with project-approved identity and persistence adapters; provide stable secrets; verify HTTPS, cookie domain and SameSite settings for actual frontend origins; decide multi-instance rate-limit storage; finish resource-level authorization and tenant isolation; configure monitoring, privacy/retention, deployment, rollback and operations. This starter selects no identity provider, database, cloud host or observability vendor.
+Before real deployment, replace the local demo bootstrap account with the project's approved identity/provisioning flow; provide stable secrets; verify HTTPS, cookie domain and SameSite settings for actual frontend origins; use separate least-privilege runtime and migration roles; verify backup/restore and retention; decide multi-instance rate-limit storage; finish resource-level authorization and tenant isolation; configure monitoring, privacy/retention, deployment, rollback and operations. This starter selects no external identity provider, cloud host or observability vendor.
+
+## Database commands
+
+```bash
+pnpm db:generate
+pnpm db:migrate
+```
+
+Do not use `db:push` in staging or production. PostgreSQL migrations follow expand → migrate → contract, and applied migrations remain immutable.
 
 ## Governing documents
 
 - [Backend ADR-0002](../../decisions/0002-backend-architecture.md)
+- [Database ADR-0001 — PostgreSQL default](../../../database/decisions/0001-database-default-postgresql.md)
+- [Normative PostgreSQL + Drizzle guide](../../../database/cookbook/Production-Ready%20PostgreSQL%20%2B%20Drizzle%20Guide.md)
+- [Database ADR-0002 — MongoDB alternative](../../../database/decisions/0002-mongodb-alternative.md)
 - [Normative Node.js + Fastify architecture guide](../../cookbook/Production-Ready%20Node.js%20%2B%20Fastify%20%2B%20TypeScript%20Architecture%20Guide.md)
 - [Educational distributed-runtime companion](../../cookbook/Distributed%20Backend%20%26%20Runtime%20Engineering%20Practices.md)

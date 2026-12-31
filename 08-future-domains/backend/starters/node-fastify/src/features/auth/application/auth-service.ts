@@ -1,14 +1,16 @@
-
-import { createHash, randomBytes, randomUUID } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { AppError } from '../../../shared/errors/app-error.js';
-import type { SessionRepository, UserRepository } from '../domain/auth-types.js';
-import type { AuthMode, AuthSession, PublicUser } from '../domain/auth-types.js';
+import type { AuthAuditEvent, AuthMode, AuthSession, PublicUser, SessionRepository, UserRepository } from '../domain/auth-types.js';
 import { ACCESS_TOKEN_TTL_MS, SESSION_TTL_MS } from '../domain/auth-types.js';
 import { verifyPassword } from '../infrastructure/password-hasher.js';
 
 const digest = (value: string) => createHash('sha256').update(value, 'utf8').digest('hex');
 const opaque = () => randomBytes(32).toString('base64url');
 const toPublicUser = (user: PublicUser): PublicUser => ({ id: user.id, email: user.email, name: user.name, role: user.role });
+
+function audit(event: string, userId: string, sessionIdHash: string, metadata: Record<string, unknown> = {}): AuthAuditEvent {
+  return { event, actorUserId: userId, sessionIdHash, metadata };
+}
 
 export class AuthService {
   constructor(private readonly users: UserRepository, private readonly sessions: SessionRepository, private readonly now: () => number = Date.now) {}
@@ -21,13 +23,18 @@ export class AuthService {
     const credential = opaque();
     const refreshToken = mode === 'bearer' ? opaque() : null;
     const now = this.now();
+    // The stable session primary key is itself a digest of a separate opaque random identifier.
+    const sessionIdHash = digest(opaque());
     const session: AuthSession = {
-      id: randomUUID(), userId: account.id, mode, credentialHash: digest(credential),
+      id: sessionIdHash,
+      userId: account.id,
+      mode,
+      credentialHash: digest(credential),
       refreshTokenHash: refreshToken ? digest(refreshToken) : null,
       expiresAt: now + (mode === 'cookie' ? SESSION_TTL_MS : ACCESS_TOKEN_TTL_MS),
       refreshExpiresAt: now + SESSION_TTL_MS,
     };
-    await this.sessions.save(session);
+    await this.sessions.save(session, audit('auth.session.created', account.id, session.id, { mode }));
     return { user: toPublicUser(account), credential, refreshToken };
   }
 
@@ -50,7 +57,7 @@ export class AuthService {
     session.credentialHash = digest(credential);
     session.expiresAt = now + SESSION_TTL_MS;
     session.refreshExpiresAt = now + SESSION_TTL_MS;
-    await this.sessions.save(session);
+    await this.sessions.save(session, audit('auth.session.refreshed', session.userId, session.id, { mode: 'cookie' }));
     return { credential };
   }
 
@@ -64,13 +71,18 @@ export class AuthService {
     const accessToken = opaque();
     session.credentialHash = digest(accessToken);
     session.expiresAt = now + ACCESS_TOKEN_TTL_MS;
-    await this.sessions.save(session);
+    await this.sessions.save(session, audit('auth.session.refreshed', session.userId, session.id, { mode: 'bearer' }));
     return { accessToken };
   }
 
   async logout(credential: string | undefined, mode: AuthMode): Promise<void> {
     if (!credential) return;
     const session = await this.sessions.findByCredentialHash(digest(credential));
-    if (session?.mode === mode) await this.sessions.deleteById(session.id);
+    if (session?.mode === mode) {
+      await this.sessions.deleteById(
+        session.id,
+        audit('auth.session.revoked', session.userId, session.id, { mode }),
+      );
+    }
   }
 }

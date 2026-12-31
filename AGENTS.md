@@ -54,7 +54,7 @@ Keep each path purposeful. Stakeholder copy belongs in Explore; instruction and 
 
 `08-future-domains/backend/` is an active backend domain governed by accepted Backend ADR-0002. Its accepted domain baseline is Node.js 26 + TypeScript strict mode + Fastify 5.12.x (security floor 5.12.10+), TypeBox, Pino and Vitest. This is a backend-domain decision, not a company-wide mandate for every service.
 
-Read the ADR and the two canonical cookbook guides before changing the starter. The Production-Ready Node.js + Fastify + TypeScript Architecture Guide is normative; Distributed Backend & Runtime Engineering Practices is educational only. Database, API governance, DevOps/cloud, identity/security platform, observability, AI, system design and mobile/desktop remain separate domains. Use `05-templates/domain-pack/` when opening one.
+Read the ADR and the two canonical cookbook guides before changing the starter. The Production-Ready Node.js + Fastify + TypeScript Architecture Guide is normative; Distributed Backend & Runtime Engineering Practices is educational only. Database Engineering is active under [Database ADR-0001](08-future-domains/database/decisions/0001-database-default-postgresql.md) (PostgreSQL default) and [Database ADR-0002](08-future-domains/database/decisions/0002-mongodb-alternative.md) (MongoDB project-election alternative). API governance, DevOps/cloud, enterprise identity/security platform, observability, AI, system design and mobile/desktop remain separate domains. Use `05-templates/domain-pack/` when opening one.
 
 ## React + Vite starter
 
@@ -65,10 +65,18 @@ The canonical starter is `starters/react-vite/`. Its complete architecture and i
 - The single existing backend starter lives in `08-future-domains/backend/starters/node-fastify/`; extend it in place. Do not create a second starter or rebuild the current one.
 - Follow Backend ADR-0002 and the normative backend guide; the distributed-runtime companion is educational only.
 - Preserve the frozen frontend auth wire contract. The starter demonstrates cookie-default and bearer-fallback auth, opaque sessions, CSRF protection and allowlisted credentialed CORS.
-- Keep users, tasks and sessions in memory until Database Engineering selects durable persistence. Do not add a DB/ORM/driver or edit the database domain as part of backend work.
+- Persist starter users, sessions, audit events and tasks through PostgreSQL/Drizzle under Database ADR-0001. Do not add MongoDB to the starter; use it only after an accepted project election ADR under Database ADR-0002. Keep database schema/client code in src/db/ and feature repositories in their owning infrastructure layers.
 - Keep process startup, application construction, feature logic and transport routes separate; validate request/response schemas at untrusted HTTP boundaries.
 - Do not edit frontend ADR-0002/0003 or frontend starter files during backend implementation.
 - Run the backend-specific workflow and inspect its actual result before claiming verification.
+
+## Database source of truth
+
+- PostgreSQL 18.x is the default engine under `08-future-domains/database/decisions/0001-database-default-postgresql.md`.
+- MongoDB is documentation-only in the canonical starter; projects may elect it only under `0002-mongodb-alternative.md`.
+- Drizzle Kit migrations are committed. Do not use `db:push` in shared/production environments.
+- Keep src/db/ independent of backend features; keep Drizzle repository adapters in feature infrastructure; preserve the auth wire contract.
+- Local database tests use Testcontainers and require Docker.
 
 ## Mandatory content and code rules
 

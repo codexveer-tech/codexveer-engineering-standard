@@ -5,18 +5,30 @@ export type UserRole = 'admin' | 'user' | 'manager';
 export type PublicUser = { id: string; email: string; name: string; role: UserRole };
 export type StoredUser = PublicUser & { passwordHash: string };
 export type AuthSession = {
-  id: string; userId: string; mode: AuthMode; credentialHash: string;
-  refreshTokenHash: string | null; expiresAt: number; refreshExpiresAt: number;
+  id: string;
+  userId: string;
+  mode: AuthMode;
+  credentialHash: string;
+  refreshTokenHash: string | null;
+  expiresAt: number;
+  refreshExpiresAt: number;
+};
+export type AuthAuditEvent = {
+  event: string;
+  actorUserId: string | null;
+  sessionIdHash: string;
+  metadata?: Record<string, unknown>;
 };
 export interface UserRepository {
   findByEmail(email: string): Promise<StoredUser | undefined>;
   findById(id: string): Promise<StoredUser | undefined>;
+  createIfAbsent(user: StoredUser): Promise<void>;
 }
 export interface SessionRepository {
-  save(session: AuthSession): Promise<void>;
+  save(session: AuthSession, auditEvent: AuthAuditEvent): Promise<void>;
   findByCredentialHash(hash: string): Promise<AuthSession | undefined>;
   findByRefreshTokenHash(hash: string): Promise<AuthSession | undefined>;
-  deleteById(id: string): Promise<void>;
+  deleteById(id: string, auditEvent: AuthAuditEvent): Promise<void>;
 }
 export const SESSION_COOKIE_NAME = 'cv_session';
 export const CSRF_COOKIE_NAME = 'csrf_token';

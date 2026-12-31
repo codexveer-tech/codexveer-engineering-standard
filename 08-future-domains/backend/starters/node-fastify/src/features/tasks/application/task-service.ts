@@ -1,5 +1,5 @@
-import { randomUUID } from 'node:crypto';
 import { AppError } from '../../../shared/errors/app-error.js';
+import { createUuidV7 } from '../../../lib/uuidv7.js';
 import type { TaskRepository } from '../domain/task-repository.js';
 import type { Task } from '../domain/task.js';
 
@@ -23,7 +23,7 @@ export class TaskService {
     }
 
     const task: Task = {
-      id: randomUUID(),
+      id: createUuidV7(),
       title: normalisedTitle,
       completed: false,
       createdAt: new Date().toISOString(),

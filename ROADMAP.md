@@ -16,8 +16,9 @@
 | P6 | Project blueprints and governance | Product-specific approaches and end-to-end delivery practice | Product-specific guidance exists; further evidence-based expansion planned |
 | P7 | Reference applications | Admin, CRM and AI products validate standards | Planned |
 | P8 | Developer onboarding and public knowledge | Practical assessments, articles, diagrams and case studies | Planned |
-| P9 | Backend Engineering | Server-side principles, framework evaluation, proposed starter and learning/reference material | Foundation and CI verified independently; framework approval pending |
-| P10 | Other engineering domains | Database/API/DevOps/AI/system-design/security/mobile packs | Reserved structure; no technical choices approved |
+| P9 | Backend Engineering | Accepted Node.js + Fastify backend domain and PostgreSQL-backed auth/task starter | ADR accepted; database integration implemented with this delivery |
+| P10 | Database Engineering | PostgreSQL 18 default, MongoDB alternative, database guides and PostgreSQL starter path | ADRs and cookbook accepted; starter integration implemented with this delivery |
+| P11 | Other engineering domains | API/DevOps/AI/system-design/security/mobile packs | Reserved structure; no technical choices approved |
 
 ## P0 — Repository foundation
 

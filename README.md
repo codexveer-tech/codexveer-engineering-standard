@@ -34,6 +34,7 @@ The repository and the planned public documentation website are organised around
 | Read the frontend architecture guides | [Normative Architecture Guide](01-cookbooks/frontend/react-vite/Production-Ready%20React%20%2B%20Vite%20%2B%20TypeScript%20Architecture%20Guide.md) and [Educational Companion](01-cookbooks/frontend/react-vite/Runtime%20and%20Distributed%20Front-End%20Engineering%20Practices.md) |
 | Start a React + Vite project | [Canonical starter](starters/react-vite/README.md) |
 | Check company frontend defaults | [Approved frontend standard](00-approved-standards/frontend-standard.md) |
+| Check database defaults | [Approved database standard](00-approved-standards/database-standard.md), [PostgreSQL ADR-0001](08-future-domains/database/decisions/0001-database-default-postgresql.md) and [MongoDB ADR-0002 alternative](08-future-domains/database/decisions/0002-mongodb-alternative.md) |
 | Choose React + Vite or Next.js | [Frontend technology selection](00-approved-standards/frontend-technology-selection.md) |
 | Follow the learning path | [Learning resources](04-learning-resources/README.md) |
 | Find implementation checklists | [Reference library](07-reference/README.md) |
@@ -53,11 +54,11 @@ The binding React + Vite frontend architecture is recorded in [ADR-0002](03-arch
 
 Backend Engineering is now an active domain governed by [Backend ADR-0002](08-future-domains/backend/decisions/0002-backend-architecture.md). Its accepted baseline is Node.js 26 LTS + TypeScript strict mode + Fastify 5.12.x (security floor 5.12.10+) + TypeBox + Pino + Vitest. This is a backend-domain decision, not a company-wide framework mandate.
 
-The backend cookbook has two canonical guides: the [normative Production-Ready Node.js + Fastify + TypeScript Architecture Guide](08-future-domains/backend/cookbook/Production-Ready%20Node.js%20%2B%20Fastify%20%2B%20TypeScript%20Architecture%20Guide.md) and the [educational Distributed Backend & Runtime Engineering Practices companion](08-future-domains/backend/cookbook/Distributed%20Backend%20%26%20Runtime%20Engineering%20Practices.md). The existing [Node + Fastify starter](08-future-domains/backend/starters/node-fastify/README.md) now demonstrates cookie-default/bearer-fallback auth, opaque stateful sessions, Argon2id, CSRF and allowlisted credentialed CORS. User/task/session data remains in memory. No database, ORM, identity provider, API gateway, message broker or hosting provider is selected.
+The backend cookbook has two canonical guides: the [normative Production-Ready Node.js + Fastify + TypeScript Architecture Guide](08-future-domains/backend/cookbook/Production-Ready%20Node.js%20%2B%20Fastify%20%2B%20TypeScript%20Architecture%20Guide.md) and the [educational Distributed Backend & Runtime Engineering Practices companion](08-future-domains/backend/cookbook/Distributed%20Backend%20%26%20Runtime%20Engineering%20Practices.md). The existing [Node + Fastify starter](08-future-domains/backend/starters/node-fastify/README.md) now persists users, sessions, audit records and tasks in PostgreSQL 18 through Drizzle, with cookie-default/bearer-fallback auth, Argon2id, CSRF and allowlisted credentialed CORS. Database ADR-0001 controls the PostgreSQL default; MongoDB is a documentation-only alternative requiring a project election ADR under Database ADR-0002.
 
 ### Separate engineering boundaries
 
-The frontend standard does not prescribe backend implementation. Backend Engineering defines server-side service patterns but does not choose database, API governance, cloud/hosting, identity or observability vendors. Those domains have their own packs in [08-future-domains](08-future-domains/README.md).
+The frontend standard does not prescribe backend implementation. Backend Engineering defines server-side service patterns but does not choose API governance, cloud/hosting, enterprise identity or observability vendors. Database Engineering is active under its own PostgreSQL ADR-0001; MongoDB remains an opt-in project alternative under ADR-0002. Other domains have their own packs in [08-future-domains](08-future-domains/README.md).
 
 ## Approved frontend baseline
 
@@ -80,7 +81,7 @@ Do not restate or independently reinterpret the stack here. ADR-0002's Decisions
 | [Domain pack template](05-templates/domain-pack/README.md) | Kickoff, ADR, review, handover and new-domain templates |
 | [`06-examples-and-starters/`](06-examples-and-starters/README.md) | Example/starter navigation |
 | [`07-reference/`](07-reference/README.md) | Checklists, API boundaries, troubleshooting and migrations |
-| [`08-future-domains/`](08-future-domains/README.md) | Backend foundation started; other domain packs reserved and technology decisions separate |
+| [`08-future-domains/`](08-future-domains/README.md) | Backend and Database Engineering active; other domain packs reserved and technology decisions separate |
 | [`starters/react-vite/`](starters/react-vite/README.md) | Canonical React + Vite application scaffold |
 | [`website/`](website/README.md) | Astro + Starlight documentation website source |
 | [`docs/`](docs/README.md) | Repository documentation and source map |
@@ -138,7 +139,8 @@ The starter is a clean auth/dashboard demonstration aligned to ADR-0002. Its sou
 | Astro + Starlight documentation portal | Source, committed lockfile and static build verified in CI; accessibility review and production deployment pending |
 | Canonical React + Vite starter | Reconstructed source on working branch; lockfile regeneration and all requested verification remain pending |
 | Learning paths and practical reference pages | Frontend library published; backend learning and reference foundations started |
-| Backend Engineering | Accepted Backend ADR-0002, two canonical guides, extended in-memory Node + Fastify auth starter; final backend/docs/product CI verification pending |
+| Backend Engineering | Accepted Backend ADR-0002, two canonical guides, PostgreSQL-backed Node + Fastify auth starter; implementation in this PR |
+| Database Engineering | PostgreSQL 18.x default accepted in Database ADR-0001; MongoDB 8.x alternative documented under ADR-0002; PostgreSQL starter integration in this delivery |
 | Other future domains | Structure reserved; technologies and standards not selected |
 | Production website hosting/deployment | Not configured |
 

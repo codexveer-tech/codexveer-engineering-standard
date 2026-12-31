@@ -15,6 +15,7 @@ It is separate from frontend, database, API architecture, DevOps/cloud, security
 | Study distributed-runtime patterns | [Distributed Backend & Runtime Engineering Practices](cookbook/Distributed%20Backend%20%26%20Runtime%20Engineering%20Practices.md) |
 | Compare framework alternatives and understand the selection | [Technology selection](01-technology-selection.md) |
 | Start from the existing runnable API | [Node + Fastify starter](starters/node-fastify/README.md) |
+| Understand persistent storage | [Database ADR-0001 — PostgreSQL default](../database/decisions/0001-database-default-postgresql.md) and [PostgreSQL + Drizzle guide](../database/cookbook/Production-Ready%20PostgreSQL%20%2B%20Drizzle%20Guide.md) |
 | Select a service shape | [Project blueprints](blueprints/README.md) |
 | Follow the learning sequence | [Backend learning path](learning/learning-path.md) |
 | Prepare a project/release review | [Backend checklists](reference/checklists.md) |
@@ -23,7 +24,7 @@ It is separate from frontend, database, API architecture, DevOps/cloud, security
 
 Backend ADR-0002 accepts Node.js 26 Active LTS, TypeScript strict mode, pnpm, Fastify 5.12.x (security floor 5.12.10+), TypeBox JSON Schema, Pino, Vitest/fastify.inject() and a feature-oriented modular monolith.
 
-The existing `starters/node-fastify/` project is the reference implementation and must be extended in place. It includes in-memory task, user and session repositories. In-memory state is a demo limitation, not a persistence decision. Do not add a database driver or ORM; Database Engineering owns that choice.
+The existing `starters/node-fastify/` project is the reference implementation and must be extended in place. It persists users, sessions, audit events and tasks in PostgreSQL 18.x through Drizzle ORM and the shared `@fastify/postgres` pool, following [Database ADR-0001](../database/decisions/0001-database-default-postgresql.md). MongoDB is documentation-only and may be used only after a project-specific election under [Database ADR-0002](../database/decisions/0002-mongodb-alternative.md).
 
 ## Domain boundaries
 
@@ -37,11 +38,12 @@ The existing `starters/node-fastify/` project is the reference implementation an
 
 ## Verification and status
 
-The starter is a demonstrator, not a production deployment. Run its exact frozen-install checks from the starter directory and inspect the current GitHub Actions run before describing a check as passed. It uses local in-memory data; production persistence, secret delivery, deployment, multi-instance rate limiting, platform observability and operational ownership must be selected separately for a real service.
+The starter is a demonstrator, not a production deployment. It now uses PostgreSQL persistence and committed migrations; local integration tests require Docker for Testcontainers. Run its frozen-install checks from the starter directory and inspect the actual GitHub Actions run before describing a check as passed. Production secret delivery, deployment, multi-instance rate limiting, backup/restore, observability and operational ownership must still be assigned for a real service.
 
 ## Publication and approval rules
 
 - Backend ADR-0002 is the accepted backend-domain decision.
+- Database ADR-0001 is the PostgreSQL default; Database ADR-0002 defines the project-election path for MongoDB.
 - The normative architecture guide is the implementation source of truth beneath the ADR.
 - The distributed runtime companion is educational only.
 - Project-specific exceptions require a recorded, reviewed decision.

@@ -95,12 +95,12 @@ Cookie mode is the default. Bearer mode is a fallback selected as one deployment
 Choose **Option A: stateful opaque server-side sessions**.
 
 - Cookie-mode login creates a server-side session record and sets an opaque HttpOnly session cookie.
-- The session repository is behind a port. The starter uses an in-memory implementation until Database Engineering makes a separate persistence decision.
+- The session repository is behind a backend feature port. The starter now uses a Drizzle/PostgreSQL implementation; [Database ADR-0001](../../database/decisions/0001-database-default-postgresql.md) owns the engine, schema and migration policy.
 - Revocation is immediate: deleting/revoking the session record invalidates that session.
 - Cookie-mode refresh rotates the opaque session cookie and returns `204 No Content`.
 - Logout deletes/revokes the session record and clears the cookie, returning `204 No Content`.
 - Bearer mode is a compatibility fallback. It uses short-lived access tokens, with the server-side session record as the refresh/revocation anchor; refresh returns only `{ accessToken }`.
-- Do not add a database driver or ORM to implement the session repository in this starter. Do not choose a token-signing algorithm or an external identity provider in this ADR.
+- Backend ADR-0002 does not select database technology. The existing starter's PostgreSQL implementation follows Database ADR-0001 and is maintained in the Database Engineering domain. Do not add MongoDB to the starter; MongoDB requires an accepted project election ADR under Database ADR-0002. Do not choose a token-signing algorithm or external identity provider in this ADR.
 
 **Rationale:** cookie-first is the frontend default; opaque sessions support immediate revocation without waiting for a stateless token to expire; each session is represented by an auditable server-side record; and a modular monolith does not currently require the extra machinery of stateless JWT sessions. The same session record can anchor the bearer fallback without changing the frontend wire contract.
 
@@ -177,16 +177,16 @@ This backend decision implements, and does not redesign, the frontend contracts:
 
 - Backend Engineering has an accepted baseline and a clear implementation target for the existing starter.
 - The current Node + Fastify starter is extended in place; no second starter is created.
-- The in-memory task, user and session repositories remain behind repository ports until Database Engineering selects persistence.
+- User, session and task repositories now persist through Drizzle/PostgreSQL in the existing starter. The backend feature ports remain the application boundary.
 - The starter Fastify pin is now `5.12.10`, meeting the accepted minimum patched version.
 - The starter error handler returns direct `ApiError` bodies, not nested `{ error: ... }` objects.
 - The starter Vitest configuration enables V8 coverage and enforces the 70% statement threshold.
 - The starter uses Node 26's native Argon2id API and narrowly scoped local cookie/CORS adapters. Production services should use the official Fastify cookie, CORS and Swagger plugins as appropriate; the starter's minimal OpenAPI document is not a full production specification.
-- No database, ORM, cloud/hosting, identity provider, broker, Redis cache, tracing platform or other future-domain technology is selected.
+- This ADR does not select additional database, ORM, cloud/hosting, identity provider, broker, Redis cache or tracing platform technology. PostgreSQL/Drizzle is selected separately by Database ADR-0001.
 
 ## Out of scope
 
-- Database engine, ORM, schema/migration strategy, durable session storage, indexes, backups and recovery. These belong to `08-future-domains/database/`. The starter remains in memory until that domain makes its decision.
+- Database engine, ORM, schema/migration strategy, durable session storage, indexes, backups and recovery remain owned by `08-future-domains/database/`; see Database ADR-0001 (PostgreSQL default) and ADR-0002 (MongoDB election alternative). The starter now implements the accepted PostgreSQL path.
 - Hosting, deployment, cloud account, infrastructure, gateway and organisation-wide CI/CD.
 - Queues, transactional outbox, Redis cache, OpenTelemetry, circuit breakers and other advanced distributed-runtime capabilities. These remain educational or project-specific practices, not default starter requirements.
 - External identity-provider/SSO selection and enterprise identity governance.
@@ -212,5 +212,6 @@ Review this ADR when a real backend project introduces requirements that materia
 ## Changelog
 
 - 2027-01-01: Accepted Node.js 26 + Fastify 5.12.x as the Codexveer backend-domain baseline; adopted Option A opaque server-side sessions and the frozen frontend auth/API contract; superseded backend proposal 0001.
-- 2027-01-01: Extended the existing starter in place with the agreed cookie/bearer auth contract, opaque in-memory sessions, native Argon2id hashing, CSRF validation, explicit credentialed CORS, protected dashboard routes, direct ApiError bodies, a minimal OpenAPI demonstration and a V8 coverage gate. Fastify was upgraded to 5.12.10. User, task and session data remain in memory; no database/ORM/identity/hosting decision was introduced.
+- 2027-01-01: Extended the existing starter in place with the agreed cookie/bearer auth contract, opaque stateful sessions, native Argon2id hashing, CSRF validation, explicit credentialed CORS, protected dashboard routes, direct ApiError bodies, a minimal OpenAPI demonstration and a V8 coverage gate. Fastify was upgraded to 5.12.10.
+- 2027-01-01: Replaced the starter's in-memory user, session and task repositories with Drizzle/PostgreSQL implementations under Database ADR-0001. The database ADR owns persistence, migrations and operational data policy; the backend auth wire contract remains unchanged.
 - 2027-01-01: Consolidated the former cookbook chapters `01-service-foundations.md`, `02-modular-monolith-and-feature-modules.md`, `03-http-apis-validation-and-errors.md`, `04-authentication-authorization-and-tenancy.md`, `05-security-privacy-and-abuse-controls.md`, `06-testing-and-quality.md` and `07-reliability-observability-and-delivery.md` into the normative Production-Ready Node.js + Fastify + TypeScript Architecture Guide and the educational Distributed Backend & Runtime Engineering Practices companion. The normative guide controls implementation detail; the companion is non-normative.

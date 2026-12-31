@@ -82,7 +82,15 @@ Backend Engineering is a separate active domain under `08-future-domains/backend
 
 The cookbook has two maintained guides: the normative Production-Ready Node.js + Fastify + TypeScript Architecture Guide and the educational Distributed Backend & Runtime Engineering Practices companion. The existing `starters/node-fastify/` is extended in place and demonstrates cookie-default/bearer-fallback auth, opaque stateful sessions, Argon2id hashing, CSRF, explicit credentialed CORS and protected dashboard routes.
 
-The starter's users, tasks and sessions remain in memory. No database, ORM, driver, external identity provider, API gateway, broker, cloud/hosting or observability vendor is selected. Database Engineering and the other related domains retain their own decision authority.
+The existing starter now persists users, sessions, audit events and tasks in PostgreSQL through Drizzle, following Database ADR-0001. MongoDB is documented as an opt-in alternative under Database ADR-0002 and is not shipped by the starter. External identity, API gateway, broker, cloud/hosting and observability choices remain separate.
+
+### 4.6 Database Engineering — accepted default and election path
+
+Database Engineering is an active domain under `08-future-domains/database/`. [Database ADR-0001](08-future-domains/database/decisions/0001-database-default-postgresql.md) accepts PostgreSQL 18.x as the default, with Drizzle ORM, pg through @fastify/postgres, Drizzle Kit migrations and Vitest/Testcontainers. The canonical backend starter ships only this PostgreSQL path.
+
+[Database ADR-0002](08-future-domains/database/decisions/0002-mongodb-alternative.md) documents MongoDB 8.x as an alternative, not a competing default. A project must make and obtain approval for an explicit election ADR citing ADR-0002 before introducing MongoDB. The cookbook contains shared rules, a normative PostgreSQL guide, a MongoDB election guide and an engine-agnostic distributed-data companion.
+
+Database code is bounded from backend business logic: repository ports remain in backend feature domain/application layers; engine adapters live in the matching feature infrastructure; `src/db/` contains only client/schema/migration concerns and never imports backend features. Frontend auth/API contracts are unchanged.
 
 ## 5. Frontend source of truth
 
@@ -158,7 +166,8 @@ Never commit API keys, tokens, credentials, private keys, client personal data, 
 - Repository foundation, governance, portal navigation and backend-domain foundation remain in place.
 - ADR-0002 is committed on `main` and controls the React + Vite architecture.
 - The React + Vite starter reconstruction and canonical guides are merged on `main`. PR #6 passed product checks, documentation checks and advanced-workbench checks before merge.
-- Backend Engineering has an accepted domain baseline in Backend ADR-0002, two canonical cookbook guides and the existing Node + Fastify starter extended with demo auth. This is a domain decision, not a company-wide framework mandate; persistence and enterprise identity remain undecided.
+- Backend Engineering has an accepted domain baseline in Backend ADR-0002 and the existing Node + Fastify starter.
+- Database Engineering has an accepted PostgreSQL 18.x default in Database ADR-0001, a MongoDB project-election alternative in ADR-0002 and the PostgreSQL-backed starter implementation.
 
 ### Current frontend boundary
 
@@ -168,4 +177,4 @@ Never commit API keys, tokens, credentials, private keys, client personal data, 
 
 ### Next workstream
 
-The frontend fast-path documentation closes after the ADR, short cookbook, pointer alignment and website source synchronization are verified. The backend foundation is now an active accepted domain under `08-future-domains/backend/`. Read Backend ADR-0002 and its normative guide before changing it; no database, identity provider, hosting or observability vendor is implied.
+The frontend fast-path documentation closes after the ADR, cookbook, pointer alignment and website content synchronization are verified. Backend Engineering is active under Backend ADR-0002. Database Engineering is active under Database ADR-0001 (PostgreSQL default) and ADR-0002 (MongoDB alternative election). Read the owning ADR and normative guide before changing either domain; no hosting, external identity or observability vendor is implied.

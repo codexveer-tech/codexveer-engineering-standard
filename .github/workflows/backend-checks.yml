@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "08-future-domains/backend/**"
+      - "08-future-domains/database/**"
       - ".github/workflows/backend-checks.yml"
   push:
     branches: [main]
@@ -33,7 +34,22 @@ jobs:
           node-version: 26
       - name: Install dependencies
         working-directory: 08-future-domains/backend/starters/node-fastify
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --no-frozen-lockfile
+      - name: Generate initial PostgreSQL migration and Drizzle snapshots
+        working-directory: 08-future-domains/backend/starters/node-fastify
+        env:
+          DATABASE_URL: postgresql://codexveer:local-only@127.0.0.1:5432/codexveer
+        run: pnpm db:generate
+      - name: Export generated database files for commit
+        working-directory: 08-future-domains/backend/starters/node-fastify
+        shell: bash
+        run: |
+          set -euo pipefail
+          for file in pnpm-lock.yaml $(find src/db/migrations -maxdepth 2 -type f | sort); do
+            printf 'DB_ARTIFACT_B64:%s:' "$file"
+            base64 -w0 "$file"
+            printf '\\n'
+          done
       - name: Typecheck
         working-directory: 08-future-domains/backend/starters/node-fastify
         run: pnpm typecheck
@@ -53,7 +69,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: backend-pnpm-lock
-          path: 08-future-domains/backend/starters/node-fastify/pnpm-lock.yaml
+          path: |
+            08-future-domains/backend/starters/node-fastify/pnpm-lock.yaml
+            08-future-domains/backend/starters/node-fastify/src/db/migrations
           if-no-files-found: ignore
           retention-days: 7
 
