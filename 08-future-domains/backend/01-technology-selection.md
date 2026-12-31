@@ -38,11 +38,11 @@ Use NestJS instead when the project genuinely benefits from framework-level modu
 
 Do not choose a framework based on a generic benchmark headline. Benchmark the real routes, schemas, payloads, database queries and deployment shape.
 
-## 4. Proposed TypeScript/schema approach
+## 4. Accepted TypeScript/schema approach
 
 - TypeScript strict mode for application code.
 - JSON Schema as the HTTP contract/validation model.
-- TypeBox as a typed way to author JSON Schema in the Fastify proof of concept.
+- TypeBox as the accepted typed way to author JSON Schema in this Fastify backend domain.
 - The Fastify Type Provider to infer request/response types from route schemas.
 - Runtime validation remains mandatory; TypeScript compile-time types do not validate incoming JSON.
 - Keep request and response schemas explicit and avoid exposing internal entities.

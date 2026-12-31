@@ -6,7 +6,7 @@
 
 **Repository:** [codexveer-tech/codexveer-engineering-standard](https://github.com/codexveer-tech/codexveer-engineering-standard)  
 **Owner:** [@codexveer-tech](https://github.com/codexveer-tech)  
-**Edition:** Foundation 0.3.x · **Context baseline:** 30 December 2026
+**Edition:** Foundation 0.4.x · **Context baseline:** 1 January 2027
 
 ---
 
@@ -49,11 +49,11 @@ The repository and the planned public documentation website are organised around
 
 The binding React + Vite frontend architecture is recorded in [ADR-0002](03-architecture-decisions/0002-frontend-architecture.md) and its two canonical guides. The companion is educational only; it does not add mandatory implementation requirements.
 
-### In progress: Backend Engineering
+### Active: Backend Engineering
 
-Backend Engineering has now started as a separate domain. Its initial principles, technology comparison, seven-chapter cookbook, blueprints, learning path, reference guides and proposed Node + Fastify API starter are in [08-future-domains/backend](08-future-domains/backend/README.md).
+Backend Engineering is now an active domain governed by [Backend ADR-0002](08-future-domains/backend/decisions/0002-backend-architecture.md). Its accepted baseline is Node.js 26 LTS + TypeScript strict mode + Fastify 5.12.x (security floor 5.12.10+) + TypeBox + Pino + Vitest. This is a backend-domain decision, not a company-wide framework mandate.
 
-The first starter evaluates Node.js 26 LTS + TypeScript + Fastify 5 + TypeBox. **This is a proposed proof of concept, not an approved company-wide stack.** No database, ORM, identity provider, API gateway, message broker or hosting provider is selected. See the [backend technology proposal](08-future-domains/backend/01-technology-selection.md) and [proposal record](08-future-domains/backend/decisions/0001-node-fastify-proposal.md).
+The backend cookbook has two canonical guides: the [normative Production-Ready Node.js + Fastify + TypeScript Architecture Guide](08-future-domains/backend/cookbook/Production-Ready%20Node.js%20%2B%20Fastify%20%2B%20TypeScript%20Architecture%20Guide.md) and the [educational Distributed Backend & Runtime Engineering Practices companion](08-future-domains/backend/cookbook/Distributed%20Backend%20%26%20Runtime%20Engineering%20Practices.md). The existing [Node + Fastify starter](08-future-domains/backend/starters/node-fastify/README.md) now demonstrates cookie-default/bearer-fallback auth, opaque stateful sessions, Argon2id, CSRF and allowlisted credentialed CORS. User/task/session data remains in memory. No database, ORM, identity provider, API gateway, message broker or hosting provider is selected.
 
 ### Separate engineering boundaries
 
@@ -138,7 +138,7 @@ The starter is a clean auth/dashboard demonstration aligned to ADR-0002. Its sou
 | Astro + Starlight documentation portal | Source, committed lockfile and static build verified in CI; accessibility review and production deployment pending |
 | Canonical React + Vite starter | Reconstructed source on working branch; lockfile regeneration and all requested verification remain pending |
 | Learning paths and practical reference pages | Frontend library published; backend learning and reference foundations started |
-| Backend Engineering | Principles, cookbook, blueprints, learning/reference and Node + Fastify starter; CI verified with committed lockfile, framework approval pending |
+| Backend Engineering | Accepted Backend ADR-0002, two canonical guides, extended in-memory Node + Fastify auth starter; final backend/docs/product CI verification pending |
 | Other future domains | Structure reserved; technologies and standards not selected |
 | Production website hosting/deployment | Not configured |
 

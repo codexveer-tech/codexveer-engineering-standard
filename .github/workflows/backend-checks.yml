@@ -40,9 +40,9 @@ jobs:
       - name: Lint
         working-directory: 08-future-domains/backend/starters/node-fastify
         run: pnpm lint
-      - name: Unit and HTTP integration tests
+      - name: Unit, HTTP integration tests and coverage gate
         working-directory: 08-future-domains/backend/starters/node-fastify
-        run: pnpm test:run
+        run: pnpm test
       - name: Production build
         working-directory: 08-future-domains/backend/starters/node-fastify
         run: pnpm build

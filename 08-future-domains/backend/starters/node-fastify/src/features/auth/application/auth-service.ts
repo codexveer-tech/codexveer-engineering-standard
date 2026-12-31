@@ -1,0 +1,76 @@
+
+import { createHash, randomBytes, randomUUID } from 'node:crypto';
+import { AppError } from '../../../shared/errors/app-error.js';
+import type { SessionRepository, UserRepository } from '../domain/auth-types.js';
+import type { AuthMode, AuthSession, PublicUser } from '../domain/auth-types.js';
+import { ACCESS_TOKEN_TTL_MS, SESSION_TTL_MS } from '../domain/auth-types.js';
+import { verifyPassword } from '../infrastructure/password-hasher.js';
+
+const digest = (value: string) => createHash('sha256').update(value, 'utf8').digest('hex');
+const opaque = () => randomBytes(32).toString('base64url');
+const toPublicUser = (user: PublicUser): PublicUser => ({ id: user.id, email: user.email, name: user.name, role: user.role });
+
+export class AuthService {
+  constructor(private readonly users: UserRepository, private readonly sessions: SessionRepository, private readonly now: () => number = Date.now) {}
+
+  async login(email: string, password: string, mode: AuthMode) {
+    const account = await this.users.findByEmail(email.trim().toLowerCase());
+    if (!account || !(await verifyPassword(password, account.passwordHash))) {
+      throw new AppError(401, 'INVALID_CREDENTIALS', 'The email address or password is incorrect.');
+    }
+    const credential = opaque();
+    const refreshToken = mode === 'bearer' ? opaque() : null;
+    const now = this.now();
+    const session: AuthSession = {
+      id: randomUUID(), userId: account.id, mode, credentialHash: digest(credential),
+      refreshTokenHash: refreshToken ? digest(refreshToken) : null,
+      expiresAt: now + (mode === 'cookie' ? SESSION_TTL_MS : ACCESS_TOKEN_TTL_MS),
+      refreshExpiresAt: now + SESSION_TTL_MS,
+    };
+    await this.sessions.save(session);
+    return { user: toPublicUser(account), credential, refreshToken };
+  }
+
+  async authenticate(credential: string | undefined, mode: AuthMode): Promise<PublicUser | undefined> {
+    if (!credential) return undefined;
+    const session = await this.sessions.findByCredentialHash(digest(credential));
+    if (!session || session.mode !== mode || session.expiresAt <= this.now()) return undefined;
+    const user = await this.users.findById(session.userId);
+    return user ? toPublicUser(user) : undefined;
+  }
+
+  async refreshCookie(current: string | undefined): Promise<{ credential: string }> {
+    if (!current) throw new AppError(401, 'SESSION_REQUIRED', 'A valid session is required.');
+    const session = await this.sessions.findByCredentialHash(digest(current));
+    const now = this.now();
+    if (!session || session.mode !== 'cookie' || session.refreshExpiresAt <= now) {
+      throw new AppError(401, 'SESSION_EXPIRED', 'The session has expired. Sign in again.');
+    }
+    const credential = opaque();
+    session.credentialHash = digest(credential);
+    session.expiresAt = now + SESSION_TTL_MS;
+    session.refreshExpiresAt = now + SESSION_TTL_MS;
+    await this.sessions.save(session);
+    return { credential };
+  }
+
+  async refreshBearer(refresh: string | undefined): Promise<{ accessToken: string }> {
+    if (!refresh) throw new AppError(401, 'REFRESH_TOKEN_REQUIRED', 'A refresh token is required.');
+    const session = await this.sessions.findByRefreshTokenHash(digest(refresh));
+    const now = this.now();
+    if (!session || session.mode !== 'bearer' || session.refreshExpiresAt <= now) {
+      throw new AppError(401, 'REFRESH_TOKEN_INVALID', 'The refresh token is invalid or expired.');
+    }
+    const accessToken = opaque();
+    session.credentialHash = digest(accessToken);
+    session.expiresAt = now + ACCESS_TOKEN_TTL_MS;
+    await this.sessions.save(session);
+    return { accessToken };
+  }
+
+  async logout(credential: string | undefined, mode: AuthMode): Promise<void> {
+    if (!credential) return;
+    const session = await this.sessions.findByCredentialHash(digest(credential));
+    if (session?.mode === mode) await this.sessions.deleteById(session.id);
+  }
+}

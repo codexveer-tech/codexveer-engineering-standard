@@ -9,6 +9,8 @@
 
 ## Context
 
+The backend cookbook is maintained as two guides: the normative Production-Ready Node.js + Fastify + TypeScript Architecture Guide and the non-normative Distributed Backend & Runtime Engineering Practices companion. The normative guide explains implementation beneath this ADR; the companion is educational and cannot add mandatory packages or platform decisions. The seven former cookbook chapters were consolidated and retired in the Step 2 documentation update.
+
 The Backend Engineering domain already contains principles, a technology comparison, a seven-chapter cookbook and a CI-verified Node + Fastify proof-of-concept starter. The starter demonstrates the HTTP lifecycle, health endpoints, a tasks feature, Helmet, rate limiting, Pino logging, TypeBox, Vitest injection tests and a frozen pnpm lockfile. It is the implementation to extend; this decision does not authorize a second starter or a rebuild.
 
 The React + Vite and Next.js frontend architectures are complete. Their authentication endpoints, success payloads, cookie/bearer modes, CSRF requirements and API access pattern are frozen. The backend must implement that wire contract verbatim. It must not redesign either frontend contract.
@@ -37,7 +39,7 @@ The repository's backend starter already pins Node 26 in `.nvmrc`, declares Node
 ### 2. Framework and service architecture
 
 - **Framework:** Fastify 5.12.x. Use Fastify's plugin encapsulation, built-in Pino integration, schema-driven validation/serialization and `fastify.inject()` for HTTP tests.
-- **Minimum patched version:** use **Fastify 5.12.10 or later** within the accepted 5.12.x line. The existing starter currently pins 5.12.7; that dependency must be upgraded before the starter is extended with authentication. Fastify 5.12.9 and 5.12.10 contain security fixes for high-severity advisories affecting earlier versions. Do not treat the existing 5.12.7 lockfile snapshot as the accepted security baseline.
+- **Minimum patched version:** use **Fastify 5.12.10 or later** within the accepted 5.12.x line. The starter must remain at 5.12.10 or later; 5.12.7 was the pre-auth baseline and is below the accepted security floor. Fastify 5.12.9 and 5.12.10 contain security fixes for high-severity advisories affecting earlier versions. Do not treat the existing 5.12.7 lockfile snapshot as the accepted security baseline.
 - **Architecture:** modular monolith, organised by business feature. Each feature owns its domain, application, infrastructure and HTTP adapter:
   ```text
   src/features/<feature>/
@@ -57,7 +59,7 @@ The repository's backend starter already pins Node 26 in `.nvmrc`, declares Node
 ### 3. Schemas and OpenAPI contract
 
 - **Backend schema authoring:** TypeBox, using JSON Schema and `@fastify/type-provider-typebox` for route request/response inference. Fastify validates requests and serializes responses from declared schemas.
-- **OpenAPI:** `@fastify/swagger` generates the OpenAPI specification from the TypeBox route schemas. That generated specification is the API contract consumed by the frontend contract workflow so frontend Zod schemas stay aligned with backend requests and responses.
+- **OpenAPI:** Production services use `@fastify/swagger` to generate the specification from the same TypeBox route schemas used for runtime validation. The starter exposes a deliberately minimal schema-backed demonstration at `/openapi.json`; it is not a substitute for the full production Swagger plugin integration.
 - **Frontend validation remains Zod.** Do not switch backend validation to Zod. Do not introduce a second backend schema-authoring library or independently hand-maintain a second API schema.
 - Runtime validation at HTTP trust boundaries is mandatory; TypeScript types alone do not validate incoming requests.
 - Publish response schemas as well as request schemas. Keep internal entities and password/session secrets out of public response schemas.
@@ -108,9 +110,9 @@ Choose **Option A: stateful opaque server-side sessions**.
 - The backend issues a JavaScript-readable, non-HttpOnly `csrf_token` cookie before the first login and refresh requests. It rotates the readable token on refresh.
 - Cookie-mode state-changing requests must include `X-CSRF-Token`; the backend validates it and rejects a missing or invalid token with `403`.
 - Session cookies are HttpOnly and are configured with `Secure` and `SameSite` attributes appropriate to the deployment. The CSRF cookie remains readable by the frontend; do not mark it HttpOnly.
-- Use `@fastify/cookie` for cookie parsing/setting and Argon2 for password hashing. Never store plaintext passwords.
+- Production services should use the official `@fastify/cookie` plugin for cookie handling. The minimal starter uses a small local parser/serializer to keep the demo dependency graph small. Use Argon2id for password hashing; the Node 26 starter uses the runtime's asynchronous native Argon2id API. Never store plaintext passwords.
 - Keep `@fastify/helmet` enabled. Keep `@fastify/rate-limit` enabled and apply suitable limits to authentication and other abuse-sensitive routes.
-- Use `@fastify/cors` with `credentials: true` and an explicit origin allowlist. Never use wildcard origin reflection with credentialed browser requests. The configured allowlist must be reflected correctly during preflight for state-changing methods.
+- Production services should use the official `@fastify/cors` plugin with `credentials: true` and an explicit origin allowlist. The minimal starter uses a narrowly scoped Fastify hook. Never use wildcard origin reflection with credentialed browser requests; preflight must reflect only allowed origins.
 - The browser path accepts credentialed requests from the Vite app and Next.js Client Components. The Next.js Server Component path also works server-to-server with the incoming session cookies forwarded by the frontend's authenticated server fetch helper. CORS is a browser policy, not an authorization mechanism.
 - The backend remains the authorization boundary for every request, regardless of frontend redirects or client-side state.
 
@@ -176,10 +178,10 @@ This backend decision implements, and does not redesign, the frontend contracts:
 - Backend Engineering has an accepted baseline and a clear implementation target for the existing starter.
 - The current Node + Fastify starter is extended in place; no second starter is created.
 - The in-memory task, user and session repositories remain behind repository ports until Database Engineering selects persistence.
-- The existing starter's Fastify pin (`5.12.7`) is below the accepted security floor and must be raised to `5.12.10` or later before auth expansion.
-- The current starter error handler sends a nested `{ error: ... }` response and must be aligned with the direct `ApiError` body before frontend integration.
-- The existing Vitest configuration does not yet enable coverage or the 70% statement threshold; that gate is part of the accepted baseline and must be implemented.
-- The starter does not yet include the CORS, cookie, Argon2 or Swagger plugins required by this decision. Add only those implementation dependencies when extending the existing starter.
+- The starter Fastify pin is now `5.12.10`, meeting the accepted minimum patched version.
+- The starter error handler returns direct `ApiError` bodies, not nested `{ error: ... }` objects.
+- The starter Vitest configuration enables V8 coverage and enforces the 70% statement threshold.
+- The starter uses Node 26's native Argon2id API and narrowly scoped local cookie/CORS adapters. Production services should use the official Fastify cookie, CORS and Swagger plugins as appropriate; the starter's minimal OpenAPI document is not a full production specification.
 - No database, ORM, cloud/hosting, identity provider, broker, Redis cache, tracing platform or other future-domain technology is selected.
 
 ## Out of scope
@@ -210,3 +212,5 @@ Review this ADR when a real backend project introduces requirements that materia
 ## Changelog
 
 - 2027-01-01: Accepted Node.js 26 + Fastify 5.12.x as the Codexveer backend-domain baseline; adopted Option A opaque server-side sessions and the frozen frontend auth/API contract; superseded backend proposal 0001.
+- 2027-01-01: Extended the existing starter in place with the agreed cookie/bearer auth contract, opaque in-memory sessions, native Argon2id hashing, CSRF validation, explicit credentialed CORS, protected dashboard routes, direct ApiError bodies, a minimal OpenAPI demonstration and a V8 coverage gate. Fastify was upgraded to 5.12.10. User, task and session data remain in memory; no database/ORM/identity/hosting decision was introduced.
+- 2027-01-01: Consolidated the former cookbook chapters `01-service-foundations.md`, `02-modular-monolith-and-feature-modules.md`, `03-http-apis-validation-and-errors.md`, `04-authentication-authorization-and-tenancy.md`, `05-security-privacy-and-abuse-controls.md`, `06-testing-and-quality.md` and `07-reliability-observability-and-delivery.md` into the normative Production-Ready Node.js + Fastify + TypeScript Architecture Guide and the educational Distributed Backend & Runtime Engineering Practices companion. The normative guide controls implementation detail; the companion is non-normative.

@@ -3,7 +3,7 @@
 **Repository:** `codexveer-tech/codexveer-engineering-standard`  
 **Default branch:** `main`  
 **Owner:** `@codexveer-tech`  
-**Context baseline:** 30 December 2026  
+**Context baseline:** 1 January 2027  
 **Purpose:** durable project charter. A new developer or AI agent must be able to continue without the original conversation.
 
 ## 1. Why this project exists
@@ -76,13 +76,13 @@ Create separate standards, cookbooks, starters/blueprints and learning paths for
 
 Backend Engineering has now been opened as the next active workstream. The remaining domains stay separate and reserved until requirements and owner approval justify them.
 
-### 4.5 Backend Engineering — foundation started
+### 4.5 Backend Engineering — accepted domain baseline
 
-Backend Engineering is a separate active workstream under 08-future-domains/backend/. It starts with technology-neutral service principles, framework evaluation, a backend cookbook, modular-monolith/worker blueprints, learning materials, references and a proposed Node API starter.
+Backend Engineering is a separate active domain under `08-future-domains/backend/`, governed by accepted Backend ADR-0002. Its accepted domain baseline is Node.js 26 Active LTS, TypeScript strict mode, Fastify 5.12.x (security floor 5.12.10+), TypeBox, Pino and Vitest with Fastify injection tests. This is an accepted backend-domain baseline, not a company-wide framework mandate for every service.
 
-The first proof of concept evaluates Node.js 26 Active LTS, TypeScript strict mode, Fastify 5, TypeBox JSON Schema, Pino and Fastify injection tests. This is **Proposed**, not an approved company-wide backend standard. The decision record is 08-future-domains/backend/decisions/0001-node-fastify-proposal.md.
+The cookbook has two maintained guides: the normative Production-Ready Node.js + Fastify + TypeScript Architecture Guide and the educational Distributed Backend & Runtime Engineering Practices companion. The existing `starters/node-fastify/` is extended in place and demonstrates cookie-default/bearer-fallback auth, opaque stateful sessions, Argon2id hashing, CSRF, explicit credentialed CORS and protected dashboard routes.
 
-The starter uses in-memory data and intentionally does not choose a database, ORM, identity provider, API gateway, broker, cloud/hosting or observability vendor. Database Engineering and the other related domains retain their own decision authority.
+The starter's users, tasks and sessions remain in memory. No database, ORM, driver, external identity provider, API gateway, broker, cloud/hosting or observability vendor is selected. Database Engineering and the other related domains retain their own decision authority.
 
 ## 5. Frontend source of truth
 
@@ -158,7 +158,7 @@ Never commit API keys, tokens, credentials, private keys, client personal data, 
 - Repository foundation, governance, portal navigation and backend-domain foundation remain in place.
 - ADR-0002 is committed on `main` and controls the React + Vite architecture.
 - The React + Vite starter reconstruction and canonical guides are merged on `main`. PR #6 passed product checks, documentation checks and advanced-workbench checks before merge.
-- Backend Engineering remains a separate active workstream. Node 26 + Fastify 5 is still a proposed proof of concept, not an approved company-wide backend stack.
+- Backend Engineering has an accepted domain baseline in Backend ADR-0002, two canonical cookbook guides and the existing Node + Fastify starter extended with demo auth. This is a domain decision, not a company-wide framework mandate; persistence and enterprise identity remain undecided.
 
 ### Current frontend boundary
 
@@ -168,4 +168,4 @@ Never commit API keys, tokens, credentials, private keys, client personal data, 
 
 ### Next workstream
 
-The frontend fast-path documentation closes after the ADR, short cookbook, pointer alignment and website source synchronization are verified. The next active workstream is the backend foundation under `08-future-domains/backend/`. Read its proposed technology comparison and ADR before changing it; no database, identity provider, hosting or observability vendor is implied.
+The frontend fast-path documentation closes after the ADR, short cookbook, pointer alignment and website source synchronization are verified. The backend foundation is now an active accepted domain under `08-future-domains/backend/`. Read Backend ADR-0002 and its normative guide before changing it; no database, identity provider, hosting or observability vendor is implied.
