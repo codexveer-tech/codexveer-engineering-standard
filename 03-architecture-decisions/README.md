@@ -9,6 +9,8 @@ This directory records material, owner-approved engineering decisions. Accepted 
 - [ADR-0005 — Backend architecture: Node.js + Fastify](0005-backend-architecture.md) — accepted baseline for the Backend Engineering domain.
 - [ADR-0006 — PostgreSQL default](0006-database-default-postgresql.md) — accepted default for Database Engineering.
 - [ADR-0007 — MongoDB alternative](0007-database-mongodb-alternative.md) — by project election only.
+- [ADR-0008 — API contract: REST and OpenAPI 3.1](0008-api-contract-openapi.md) — accepted default for API architecture.
+- [ADR-0009 — API protocol alternatives](0009-api-protocol-alternatives.md) — GraphQL, gRPC and WebSockets by project election only.
 
 ## Historical decisions
 
@@ -26,7 +28,7 @@ All domains share one global sequence. Backend and database records were renumbe
 | Database ADR-0001 | ADR-0006 |
 | Database ADR-0002 | ADR-0007 |
 
-The next record is ADR-0008.
+The next record is ADR-0010.
 
 ## Decision policy
 
