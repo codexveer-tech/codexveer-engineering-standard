@@ -26,3 +26,9 @@ Accessibility, performance, security, testing, CI/CD, release practices, observa
 Task specification, repository instructions, bounded agent work, diff review, tests, tool permissions and human approval.
 
 [Open the detailed React + Vite learning path](https://github.com/codexveer-tech/codexveer-engineering-standard/blob/main/04-learning-resources/learning-paths/react-vite-professional.md).
+
+## Backend engineering
+
+The Backend Engineering domain has started with a service fundamentals path, a proposed Node + Fastify proof of concept and practical exercises.
+
+[Open the backend learning path](https://github.com/codexveer-tech/codexveer-engineering-standard/blob/main/08-future-domains/backend/learning/learning-path.md).
