@@ -13,6 +13,7 @@ Codexveer's primary frontend implementation guide. The complete long-form refere
 - [React + Vite Frontend Engineering Masterbook](MASTERBOOK.md) — 28 chapters and five appendices covering product selection, setup, architecture, state/data, UI, accessibility, performance, security, reliability, testing, CI/CD, repositories, upgrades, specialised product capabilities, AI-assisted engineering, professional delivery and production readiness.
 - [How to use this cookbook](parts/00-how-to-use-this-cookbook.md)
 - [Editable architecture diagrams](assets/architecture-diagrams.md)
+- [Source coverage and reuse register](SOURCE-COVERAGE-AND-REUSE.md) — all 16 supplied resources, adoption decisions, licence boundaries, chapter mapping, gaps and practical lab plan.
 
 ## Focused companion pages
 
