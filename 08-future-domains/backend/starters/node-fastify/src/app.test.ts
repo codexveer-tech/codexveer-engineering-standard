@@ -1,14 +1,13 @@
-
 import { afterEach, describe, expect, it } from 'vitest';
 import { buildApp } from './app/build-app.js';
 import { readConfig } from './config/config.js';
 
 type TestApp = Awaited<ReturnType<typeof buildApp>>;
 const demo = { email: 'demo@codexveer.dev', password: 'ChangeMe123!' };
-function responseCookies(response: { headers: Record<string, string | string[] | undefined> }): string[] {
+function responseCookies(response: { headers: Record<string, unknown> }): string[] {
   const value = response.headers['set-cookie'];
-  if (!value) return [];
-  return Array.isArray(value) ? value : [value];
+  if (typeof value === 'string') return [value];
+  return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
 }
 function cookieValue(cookies: string[], name: string): string {
   const value = cookies.find((cookie) => cookie.startsWith(`${name}=`));

@@ -1,4 +1,3 @@
-
 import type { FastifyPluginAsync } from 'fastify';
 import { Type, type TypeBoxTypeProvider } from '@fastify/type-provider-typebox';
 import { AppError } from '../../../shared/errors/app-error.js';
@@ -48,6 +47,7 @@ export const authRoutes: FastifyPluginAsync<AuthRouteOptions> = async (fastify, 
       setCookies(reply, [sessionCookie(result.credential, options.cookieSecure), csrfCookie(options.csrfSecret, options.cookieSecure)]);
       return reply.code(200).send({ user: result.user });
     }
+    if (!result.refreshToken) throw new AppError(500, 'SESSION_CREATION_FAILED', 'The session could not be created.');
     return reply.code(200).send({ user: result.user, accessToken: result.credential, refreshToken: result.refreshToken });
   });
 
@@ -58,13 +58,13 @@ export const authRoutes: FastifyPluginAsync<AuthRouteOptions> = async (fastify, 
   });
 
   app.post('/auth/refresh', {
-    schema: { response: { 200: AccessResponseSchema, 400: ErrorSchema, 401: ErrorSchema } },
+    schema: { response: { 200: AccessResponseSchema, 204: Type.Null(), 400: ErrorSchema, 401: ErrorSchema } },
     config: { rateLimit: { max: 20, timeWindow: '1 minute' } },
   }, async (request, reply) => {
     if (options.mode === 'cookie') {
       const rotated = await options.service.refreshCookie(readCookie(request.headers.cookie, SESSION_COOKIE_NAME));
       setCookies(reply, [sessionCookie(rotated.credential, options.cookieSecure), csrfCookie(options.csrfSecret, options.cookieSecure)]);
-      return reply.code(204).send();
+      return reply.code(204).send(null);
     }
     const body = request.body as unknown;
     if (!body || typeof body !== 'object' || Array.isArray(body) || typeof (body as { refreshToken?: unknown }).refreshToken !== 'string') {
