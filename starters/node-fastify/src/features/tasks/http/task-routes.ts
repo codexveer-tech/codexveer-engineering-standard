@@ -1,5 +1,6 @@
 import type { FastifyPluginAsync } from 'fastify';
 import { Type, type TypeBoxTypeProvider } from '@fastify/type-provider-typebox';
+import { errorResponses } from '../../../shared/errors/error-schema.js';
 import type { TaskService } from '../application/task-service.js';
 
 const TaskResponseSchema = Type.Object({
@@ -25,28 +26,28 @@ export function taskRoutes(service: TaskService): FastifyPluginAsync {
     const app = fastify.withTypeProvider<TypeBoxTypeProvider>();
 
     app.get(
-      '/api/v1/tasks',
-      { schema: { response: { 200: Type.Array(TaskResponseSchema) } } },
+      '/tasks',
+      { schema: { response: { 200: Type.Array(TaskResponseSchema), ...errorResponses() } } },
       async () => service.list(),
     );
 
     app.get(
-      '/api/v1/tasks/:id',
+      '/tasks/:id',
       {
         schema: {
           params: TaskParamsSchema,
-          response: { 200: TaskResponseSchema },
+          response: { 200: TaskResponseSchema, ...errorResponses(400, 404) },
         },
       },
       async (request) => service.get(request.params.id),
     );
 
     app.post(
-      '/api/v1/tasks',
+      '/tasks',
       {
         schema: {
           body: CreateTaskBodySchema,
-          response: { 201: TaskResponseSchema },
+          response: { 201: TaskResponseSchema, ...errorResponses(400, 403) },
         },
       },
       async (request, reply) => {

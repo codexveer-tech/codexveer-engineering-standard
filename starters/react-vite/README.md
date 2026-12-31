@@ -35,7 +35,7 @@ The test command explicitly enables V8 coverage and enforces a 70% statement thr
 Copy `.env.example` to your local environment file and set:
 
 ```dotenv
-VITE_API_URL=http://localhost:3000/api/
+VITE_API_URL=http://localhost:3000/api/v1/
 VITE_AUTH_MODE=cookie
 ```
 

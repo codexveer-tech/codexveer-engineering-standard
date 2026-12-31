@@ -1,6 +1,7 @@
 import type { FastifyPluginAsync } from 'fastify';
 import { Type, type TypeBoxTypeProvider } from '@fastify/type-provider-typebox';
 import { AppError } from '../../../shared/errors/app-error.js';
+import { errorResponses } from '../../../shared/errors/error-schema.js';
 import type { AuthService } from '../application/auth-service.js';
 import type { AuthMode } from '../domain/auth-types.js';
 import { CSRF_COOKIE_NAME, SESSION_COOKIE_NAME, SESSION_TTL_MS } from '../domain/auth-types.js';
@@ -10,13 +11,15 @@ export const UserSchema = Type.Object({
   id: Type.String(), email: Type.String({ format: 'email' }), name: Type.String(),
   role: Type.Union([Type.Literal('admin'), Type.Literal('user'), Type.Literal('manager')]),
 });
-export const ErrorSchema = Type.Object({ message: Type.String(), code: Type.String(), details: Type.Optional(Type.Record(Type.String(), Type.Unknown())) });
 export const LoginSchema = Type.Object({ email: Type.String({ format: 'email', maxLength: 254 }), password: Type.String({ minLength: 1, maxLength: 256 }) }, { additionalProperties: false });
 export const RefreshSchema = Type.Object({ refreshToken: Type.String({ minLength: 32, maxLength: 256 }) }, { additionalProperties: false });
 export const UserResponseSchema = Type.Object({ user: UserSchema });
 export const BearerLoginResponseSchema = Type.Object({ user: UserSchema, accessToken: Type.String(), refreshToken: Type.String() });
 export const LoginResponseSchema = Type.Union([UserResponseSchema, BearerLoginResponseSchema]);
 export const AccessResponseSchema = Type.Object({ accessToken: Type.String() });
+
+const signedIn: { [name: string]: string[] }[] = [{ cookieSession: [] }, { bearerAuth: [] }];
+const NoContent = Type.Null({ description: 'No response body' });
 
 export type AuthRouteOptions = { service: AuthService; mode: AuthMode; csrfSecret: string; cookieSecure: boolean };
 
@@ -34,14 +37,17 @@ export function currentCredential(request: { headers: { cookie?: string; authori
 export const authRoutes: FastifyPluginAsync<AuthRouteOptions> = async (fastify, options) => {
   const app = fastify.withTypeProvider<TypeBoxTypeProvider>();
 
-  app.get('/auth/csrf', async (_request, reply) => {
+  app.get('/auth/csrf', { schema: { response: { 204: NoContent, ...errorResponses() } } }, async (_request, reply) => {
     if (options.mode === 'cookie') setCookies(reply, [csrfCookie(options.csrfSecret, options.cookieSecure)]);
-    return reply.code(204).send();
+    return reply.code(204).send(null);
   });
 
   app.post('/auth/login', {
-    schema: { body: LoginSchema, response: { 200: options.mode === 'cookie' ? UserResponseSchema : BearerLoginResponseSchema, 400: ErrorSchema, 401: ErrorSchema } },
-    config: { rateLimit: { max: 10, timeWindow: '1 minute' } },
+    schema: { body: LoginSchema, response: { 200: options.mode === 'cookie' ? UserResponseSchema : BearerLoginResponseSchema, ...errorResponses(400, 401, 403) } },
+    config: {
+      rateLimit: { max: 10, timeWindow: '1 minute' },
+      openapi: { body: LoginSchema, response: { 200: LoginResponseSchema, ...errorResponses(400, 401, 403) } },
+    },
   }, async (request, reply) => {
     const result = await options.service.login(request.body.email, request.body.password, options.mode);
     if (options.mode === 'cookie') {
@@ -52,15 +58,22 @@ export const authRoutes: FastifyPluginAsync<AuthRouteOptions> = async (fastify, 
     return reply.code(200).send({ user: result.user, accessToken: result.credential, refreshToken: result.refreshToken } as never);
   });
 
-  app.get('/auth/me', { schema: { response: { 200: UserResponseSchema, 401: ErrorSchema } } }, async (request, reply) => {
+  app.get('/auth/me', { schema: { security: signedIn, response: { 200: UserResponseSchema, ...errorResponses(401) } } }, async (request, reply) => {
     const user = await options.service.authenticate(currentCredential(request, options.mode), options.mode);
     if (!user) return reply.code(401).send({ message: 'Authentication is required.', code: 'AUTHENTICATION_REQUIRED' });
     return { user };
   });
 
   app.post('/auth/refresh', {
-    schema: { body: options.mode === 'bearer' ? RefreshSchema : Type.Any(), response: { 200: AccessResponseSchema, 204: Type.Null(), 400: ErrorSchema, 401: ErrorSchema } },
-    config: { rateLimit: { max: 20, timeWindow: '1 minute' } },
+    schema: { body: options.mode === 'bearer' ? RefreshSchema : Type.Any(), response: { 200: AccessResponseSchema, 204: NoContent, ...errorResponses(400, 401, 403) } },
+    config: {
+      rateLimit: { max: 20, timeWindow: '1 minute' },
+      openapi: {
+        description: 'Bearer mode sends refreshToken and receives 200. Cookie mode sends no body and receives 204.',
+        body: Type.Object({ refreshToken: Type.Optional(RefreshSchema.properties.refreshToken) }, { additionalProperties: false }),
+        response: { 200: AccessResponseSchema, 204: NoContent, ...errorResponses(400, 401, 403) },
+      },
+    },
   }, async (request, reply) => {
     if (options.mode === 'cookie') {
       const rotated = await options.service.refreshCookie(readCookie(request.headers.cookie, SESSION_COOKIE_NAME));
@@ -78,7 +91,7 @@ export const authRoutes: FastifyPluginAsync<AuthRouteOptions> = async (fastify, 
     return reply.code(200).send(await options.service.refreshBearer(refreshToken));
   });
 
-  app.post('/auth/logout', async (request, reply) => {
+  app.post('/auth/logout', { schema: { security: signedIn, response: { 204: NoContent, ...errorResponses(401, 403) } } }, async (request, reply) => {
     const credential = currentCredential(request, options.mode);
     if (!credential || !(await options.service.authenticate(credential, options.mode))) {
       return reply.code(401).send({ message: 'Authentication is required.', code: 'AUTHENTICATION_REQUIRED' });
@@ -90,11 +103,11 @@ export const authRoutes: FastifyPluginAsync<AuthRouteOptions> = async (fastify, 
         serializeCookie(CSRF_COOKIE_NAME, '', { maxAge: 0, secure: options.cookieSecure }),
       ]);
     }
-    return reply.code(204).send();
+    return reply.code(204).send(null);
   });
 
   const dashboardResponse = Type.Object({ message: Type.String(), user: UserSchema });
-  app.get('/dashboard', { schema: { response: { 200: dashboardResponse, 401: ErrorSchema } } }, async (request, reply) => {
+  app.get('/dashboard', { schema: { security: signedIn, response: { 200: dashboardResponse, ...errorResponses(401) } } }, async (request, reply) => {
     const user = await options.service.authenticate(currentCredential(request, options.mode), options.mode);
     if (!user) return reply.code(401).send({ message: 'Authentication is required.', code: 'AUTHENTICATION_REQUIRED' });
     return { message: 'Authenticated dashboard demo.', user };
@@ -102,7 +115,7 @@ export const authRoutes: FastifyPluginAsync<AuthRouteOptions> = async (fastify, 
 
   const echoBody = Type.Object({}, { additionalProperties: Type.Unknown() });
   app.post('/dashboard/echo', {
-    schema: { body: echoBody, response: { 200: Type.Object({ user: UserSchema, body: echoBody }), 401: ErrorSchema } },
+    schema: { security: signedIn, body: echoBody, response: { 200: Type.Object({ user: UserSchema, body: echoBody }), ...errorResponses(400, 401, 403) } },
   }, async (request, reply) => {
     const user = await options.service.authenticate(currentCredential(request, options.mode), options.mode);
     if (!user) return reply.code(401).send({ message: 'Authentication is required.', code: 'AUTHENTICATION_REQUIRED' });

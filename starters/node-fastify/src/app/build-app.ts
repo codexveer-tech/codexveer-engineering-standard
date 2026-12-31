@@ -2,10 +2,7 @@ import Fastify, { type FastifyServerOptions } from 'fastify';
 import postgres from '@fastify/postgres';
 import helmet from '@fastify/helmet';
 import rateLimit from '@fastify/rate-limit';
-import {
-  AccessResponseSchema, authRoutes, ErrorSchema, LoginResponseSchema, LoginSchema,
-  RefreshSchema, UserResponseSchema, UserSchema,
-} from '../features/auth/http/auth-routes.js';
+import { authRoutes } from '../features/auth/http/auth-routes.js';
 import { DrizzleUserRepository } from '../features/auth/infrastructure/drizzle-user-repository.js';
 import { DrizzleSessionRepository } from '../features/auth/infrastructure/drizzle-session-repository.js';
 import { hashPassword } from '../features/auth/infrastructure/password-hasher.js';
@@ -20,11 +17,16 @@ import { CSRF_COOKIE_NAME } from '../features/auth/domain/auth-types.js';
 import { readCookie, validCsrf } from '../lib/http-security.js';
 import { createDatabase } from '../db/client.js';
 import { createUuidV7 } from '../lib/uuidv7.js';
+import { registerOpenApi } from './openapi.js';
 
 type BuildAppOptions = { logger?: FastifyServerOptions['logger']; rateLimitMax?: number; config?: AppConfig };
 
 function isValidationError(error: unknown): boolean {
   return typeof error === 'object' && error !== null && 'validation' in error && Array.isArray((error as { validation?: unknown }).validation);
+}
+
+function isRateLimitError(error: unknown): boolean {
+  return typeof error === 'object' && error !== null && 'statusCode' in error && error.statusCode === 429;
 }
 
 function postgresErrorCode(error: unknown): string | undefined {
@@ -33,12 +35,16 @@ function postgresErrorCode(error: unknown): string | undefined {
   return typeof code === 'string' ? code : undefined;
 }
 
+/** Every application route is served under this prefix; clients put it in their base URL. */
+export const API_PREFIX = '/api/v1';
+
 const apiError = (code: string, message: string) => ({ code, message });
 
 export async function buildApp(options: BuildAppOptions = {}) {
   const config = options.config ?? readConfig();
   const app = Fastify({ logger: options.logger ?? false, bodyLimit: 1_048_576, requestTimeout: 15_000 });
 
+  await registerOpenApi(app);
   await app.register(helmet);
   await app.register(rateLimit, { max: options.rateLimitMax ?? 100, timeWindow: '1 minute' });
   await app.register(postgres, {
@@ -86,6 +92,8 @@ export async function buildApp(options: BuildAppOptions = {}) {
   app.setErrorHandler((error, request, reply) => {
     if (error instanceof AppError) return reply.code(error.statusCode).send(apiError(error.code, error.message));
     if (isValidationError(error)) return reply.code(400).send(apiError('REQUEST_VALIDATION_FAILED', 'The request did not match the required schema.'));
+    // @fastify/rate-limit has already set the limit and Retry-After headers.
+    if (isRateLimitError(error)) return reply.code(429).send(apiError('RATE_LIMIT_EXCEEDED', 'Too many requests. Try again later.'));
     const sqlState = postgresErrorCode(error);
     if (sqlState === '23505') return reply.code(409).send(apiError('DATABASE_CONFLICT', 'A resource with these details already exists.'));
     if (sqlState === '23503') return reply.code(400).send(apiError('DATABASE_REFERENCE_INVALID', 'A referenced resource is invalid.'));
@@ -114,30 +122,12 @@ export async function buildApp(options: BuildAppOptions = {}) {
 
   await app.register(healthRoutes);
   await app.register(authRoutes, {
+    prefix: API_PREFIX,
     service: authService, mode: config.authMode, csrfSecret: config.csrfSecret, cookieSecure: config.cookieSecure,
   });
-  await app.register(taskRoutes(taskService));
+  await app.register(taskRoutes(taskService), { prefix: API_PREFIX });
 
-  // The starter exposes a minimal schema-backed contract. Production services should use @fastify/swagger.
-  app.get('/openapi.json', async () => ({
-    openapi: '3.1.0',
-    info: { title: 'Codexveer Node + Fastify Starter API', version: '0.3.0' },
-    paths: {
-      '/auth/csrf': { get: { summary: 'Issue the cookie-mode CSRF token', responses: { '204': { description: 'CSRF cookie issued' } } } },
-      '/auth/login': { post: { summary: 'Create an authenticated session', requestBody: { required: true, content: { 'application/json': { schema: LoginSchema } } }, responses: { '200': { description: 'Flat cookie or bearer login response', content: { 'application/json': { schema: LoginResponseSchema } } }, '401': { description: 'Invalid credentials', content: { 'application/json': { schema: ErrorSchema } } } } } },
-      '/auth/me': { get: { summary: 'Return the authenticated user', security: [{ cookieSession: [] }, { bearerAuth: [] }], responses: { '200': { description: 'Authenticated user', content: { 'application/json': { schema: UserResponseSchema } } }, '401': { description: 'Authentication required' } } } },
-      '/auth/refresh': { post: { summary: 'Rotate cookie or bearer credentials', requestBody: { required: false, content: { 'application/json': { schema: RefreshSchema } } }, responses: { '200': { description: 'Bearer mode returns a flat accessToken response', content: { 'application/json': { schema: AccessResponseSchema } } }, '204': { description: 'Cookie mode rotates cookies' }, '401': { description: 'Refresh credential invalid' } } } },
-      '/auth/logout': { post: { summary: 'Revoke the active session', security: [{ cookieSession: [] }, { bearerAuth: [] }], responses: { '204': { description: 'Session revoked; no response body' }, '401': { description: 'Authentication required' } } } },
-      '/dashboard': { get: { summary: 'Protected dashboard demo', security: [{ cookieSession: [] }, { bearerAuth: [] }], responses: { '200': { description: 'Authenticated dashboard' }, '401': { description: 'Authentication required' } } } },
-    },
-    components: {
-      securitySchemes: {
-        cookieSession: { type: 'apiKey', in: 'cookie', name: 'cv_session' },
-        bearerAuth: { type: 'http', scheme: 'bearer' },
-      },
-      schemas: { User: UserSchema, LoginRequest: LoginSchema, RefreshRequest: RefreshSchema, ApiError: ErrorSchema },
-    },
-  }));
+  app.get('/openapi.json', { schema: { hide: true } }, async () => app.swagger());
 
   return app;
 }

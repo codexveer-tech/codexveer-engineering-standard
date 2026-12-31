@@ -93,14 +93,12 @@ Helmet headers are sent. CORS uses `credentials: true` with an explicit origin a
 
 ## Implementation status
 
-This record states the target. The Node + Fastify starter does not yet meet all of it:
+The Node + Fastify starter generates `src/api/openapi.json`, serves its application routes under `/api/v1/`, answers rate-limited requests with 429 and checks responses against the specification in its tests.
 
-- `/openapi.json` is hand-written and covers only part of the routes; no generated `src/api/openapi.json` or full contract tests exist.
-- Routes are not mounted under `/api/v1/`; task routes hard-code the prefix, and the frontend starter's default base URL differs.
-- A rate-limited request returns 500 instead of 429.
-- No endpoint implements idempotency keys or pagination.
+Not yet met:
 
-The first three are scheduled for the starter wiring step. Idempotency and pagination are implemented when an endpoint needs them.
+- A malformed JSON body, and a task id that is not a UUID, return 500 instead of 400.
+- No endpoint implements idempotency keys or pagination; each is added when an endpoint needs it.
 
 ## Review triggers
 
