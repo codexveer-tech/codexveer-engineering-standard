@@ -63,7 +63,7 @@ The backend starter is in-memory and has no auth, database or deployment platfor
 
 1. Keep the docs-link, product-check and backend-check workflows green with frozen installs on every material change.
 2. Review the proposed Node + Fastify backend path against the first real service use case; explicitly accept, change or reject the proposal.
-3. Complete backend starter checks and commit the generated pnpm lockfile after a successful run.
+3. Confirm the backend workflow passes using the committed lockfile with `pnpm install --frozen-lockfile`.
 4. Add a database adapter only after Database Engineering makes its own technology decision.
 5. Add authentication/authorization integration only after the project's identity and permission model is approved.
 6. Complete manual keyboard-only, screen-reader and responsive review of the four portal paths and frontend starter.
