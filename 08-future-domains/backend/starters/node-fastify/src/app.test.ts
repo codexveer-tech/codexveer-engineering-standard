@@ -148,7 +148,7 @@ describe('Backend HTTP application', () => {
     const app = await makeApp('bearer');
     const login = await app.inject({ method: 'POST', url: '/auth/login', payload: demo });
     expect(login.statusCode).toBe(200);
-    const { accessToken, refreshToken } = login.json() as { accessToken: string; refreshToken: string };
+    const { refreshToken } = login.json() as { accessToken: string; refreshToken: string };
     expect(login.json().user.email).toBe(demo.email);
 
     const body = { message: 'the original JSON body must survive replay', nested: { count: 3 } };
