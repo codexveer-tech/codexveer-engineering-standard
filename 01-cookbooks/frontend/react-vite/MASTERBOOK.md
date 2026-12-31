@@ -451,7 +451,7 @@ HMR updates modules without always reloading the page. Whether state can be pres
 
 Run the production build, inspect generated assets, compare them with a baseline and investigate the largest initial chunks. A chunk is not automatically wasteful: route-level lazy loading is useful when it avoids shipping expensive features to users who never visit them. Excessive micro-chunks can add request and scheduling overhead.
 
-**Practical laboratory:** [L02 — Vite 8 build pipeline and L03 — tree shaking/bundle inspection](../../../labs/react-vite/workbench/README.md#lab-02-vite-8-build-pipeline-and-tree-shaking).
+**Practical laboratory:** [L02 — Vite 8 build pipeline and L03 — tree shaking/bundle inspection](../../../labs/react-vite/workbench/README.md#l02-vite-8-build-pipeline-and-l03-tree-shaking).
 
 **Current references:** [Vite 8 announcement](https://vite.dev/blog/announcing-vite8), [build options](https://v8.vite.dev/config/build-options), [production build guide](https://vite.dev/guide/build).
 
@@ -741,7 +741,7 @@ The router imports from the public entry point, not a private file path. Keep th
 - Does a public index export a deliberate contract or re-export the whole folder?
 - Are loading, empty, error, retry and permission states represented?
 
-**Practical laboratory:** [L01 — Feature-first architecture](../../../labs/react-vite/workbench/README.md#lab-01-feature-architecture).
+**Practical laboratory:** [L01 — Feature-first architecture](../../../labs/react-vite/workbench/README.md#l01-feature-architecture).
 
 # 8. Component architecture and reusable UI {#ch-08}
 
@@ -934,7 +934,7 @@ const filteredProjects = useMemo(
 
 Do not blanket-wrap every component in memo or every callback in useCallback. First keep state local, avoid unnecessarily broad context providers and measure with React DevTools Profiler. React Compiler can automate some memoisation when configured and supported, but it does not remove the need for stable architecture, correct effects, good keys or measurement. Do not assume it is enabled merely because the project uses React 19.
 
-**Practical laboratory:** [L04 — Advanced React patterns](../../../labs/react-vite/workbench/README.md#lab-04-advanced-react-patterns).
+**Practical laboratory:** [L04 — Advanced React patterns](../../../labs/react-vite/workbench/README.md#l04-advanced-react-patterns).
 
 # PART IV — DATA, STATE, API AND REAL-TIME ARCHITECTURE {#part-iv}
 
@@ -1253,7 +1253,7 @@ The runnable workbench includes the complete hook and a two-page Playwright test
 - Close the channel and remove listeners during cleanup.
 - Test with two real browser pages; a unit mock cannot prove actual cross-tab delivery.
 
-**Practical laboratory:** [L06 — Cross-tab coordination and Playwright](../../../labs/react-vite/workbench/README.md#lab-06-cross-tab-coordination).
+**Practical laboratory:** [L06 — Cross-tab coordination and Playwright](../../../labs/react-vite/workbench/README.md#l06-cross-tab-coordination).
 
 # PART V — ACCESSIBILITY, PERFORMANCE, SEO AND UX QUALITY {#part-v}
 
@@ -1462,7 +1462,7 @@ function ReportsPage() {
 
 The key question is not “How many chunks did we create?” It is “Did the initial user journey become measurably cheaper without making navigation unreliable?” Avoid hundreds of tiny chunks and duplicate shared dependencies. Keep chunk loading errors inside a meaningful recovery boundary.
 
-**Practical laboratory:** [L03 — Tree shaking and bundle inspection](../../../labs/react-vite/workbench/README.md#lab-03-tree-shaking-and-bundle-analysis).
+**Practical laboratory:** [L03 — Tree shaking and bundle inspection](../../../labs/react-vite/workbench/README.md#l02-vite-8-build-pipeline-and-l03-tree-shaking).
 
 ## 12.9 Diagnose memory growth instead of guessing
 
@@ -1502,7 +1502,7 @@ useEffect(() => {
 
 Take a heap snapshot before and after a repeatable journey. Compare retained object counts and inspect the retaining path; a heap-size graph alone does not identify the owner. Use allocation instrumentation or sampling when the source of allocations is unclear. Repeat in a production-like build because development Strict Mode and devtools can affect the observed lifecycle.
 
-**Practical laboratory:** [L07 — Memory leak clinic](../../../labs/react-vite/workbench/README.md#lab-07-memory-leak-clinic).
+**Practical laboratory:** [L07 — Memory leak clinic](../../../labs/react-vite/workbench/README.md#l07-memory-leak-clinic).
 
 # PART VI — SECURITY, PRIVACY AND RELIABILITY {#part-vi}
 
@@ -1629,7 +1629,7 @@ The recovery button must do something real. It may reset the boundary and remoun
 
 **Testing requirements:** force a render failure; assert that the fallback appears; activate recovery; verify the component can render again; verify diagnostics omit sensitive data. Test query and event failures separately because an Error Boundary does not handle them.
 
-**Practical laboratory:** [L05 — Error isolation and recovery](../../../labs/react-vite/workbench/README.md#lab-05-error-boundary-recovery).
+**Practical laboratory:** [L05 — Error isolation and recovery](../../../labs/react-vite/workbench/README.md#l05-error-boundary-recovery).
 
 ## 14.3 Observability layers
 
@@ -2413,7 +2413,7 @@ export const offlineDb = new OfflineDatabase();
 
 Do not make Dexie live queries a second server cache. Observe local drafts/local-first records; invalidate or reconcile remote queries through the canonical API.
 
-**Practical laboratory:** [L08 — IndexedDB and offline persistence](../../../labs/react-vite/workbench/README.md#lab-08-indexeddb-and-offline-data).
+**Practical laboratory:** [L08 — IndexedDB and offline persistence](../../../labs/react-vite/workbench/README.md#l08-indexeddb-and-offline-data).
 
 ## 22.2 Service workers, Workbox and PWA architecture
 
@@ -2457,7 +2457,7 @@ For a custom service worker, Workbox injectManifest lets the application own its
 5. Publish a new build while an old tab remains open; test update notification and stale-chunk recovery.
 6. Test logout and shared-device behaviour; remove user-specific data from application-controlled stores where policy requires it.
 
-**Practical laboratory:** [L09 — Workbox and offline app shell](../../../labs/react-vite/workbench/README.md#lab-09-workbox-and-pwa).
+**Practical laboratory:** [L09 — Workbox and offline app shell](../../../labs/react-vite/workbench/README.md#l09-workbox-and-pwa).
 
 # 23. Forms, imports, exports and operational UX {#ch-23}
 

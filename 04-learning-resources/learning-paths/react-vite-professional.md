@@ -23,7 +23,7 @@
 10. Use React Hook Form and Zod for form state and validation.
 11. Explain useTransition, useDeferredValue, useOptimistic, useActionState, Suspense and Error Boundaries at the appropriate use case.
 
-**Practice:** complete [L01 — Feature architecture](../../labs/react-vite/workbench/README.md#lab-01-feature-architecture) and [L04 — Advanced React](../../labs/react-vite/workbench/README.md#lab-04-advanced-react-patterns).
+**Practice:** complete [L01 — Feature architecture](../../labs/react-vite/workbench/README.md#l01-feature-architecture) and [L04 — Advanced React](../../labs/react-vite/workbench/README.md#l04-advanced-react-patterns).
 
 ## Phase C — Data, resilience and browser engineering
 
@@ -35,7 +35,7 @@
 17. Explain IndexedDB transactions, migrations, quota and offline conflict policy.
 18. Build an optional PWA only when offline requirements justify a service worker and cache design.
 
-**Practice:** complete [L05–L09](../../labs/react-vite/workbench/README.md#lab-05-error-boundary-recovery).
+**Practice:** complete [L05–L09](../../labs/react-vite/workbench/README.md#l05-error-boundary-recovery).
 
 ## Phase D — Quality and delivery
 
@@ -48,7 +48,7 @@
 
 ## Phase E — Capstone and senior interview practice
 
-Extend the [canonical React + Vite starter](../../../../starters/react-vite/README.md) or use the separate [advanced workbench](../../labs/react-vite/workbench/README.md) to build a multi-feature operational workspace.
+Extend the [canonical React + Vite starter](../../starters/react-vite/README.md) or use the separate [advanced workbench](../../labs/react-vite/workbench/README.md) to build a multi-feature operational workspace.
 
 The capstone must include two feature modules with public entry points, one typed API boundary and runtime-validated response, URL-backed filters or search, a form with validation and visible server errors, loading/empty/error/recovery states, unit/component/MSW/Playwright coverage, an accessible primary journey, a production-build report and one measured optimisation, an architecture decision record and handover notes.
 
