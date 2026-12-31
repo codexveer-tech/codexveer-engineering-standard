@@ -1,6 +1,6 @@
 # React + Vite optional learning laboratories
 
-<sup>Educational / legacy learning artifact — not the canonical starter and not an architecture authority.</sup>
+<sup>Superseded / legacy learning artifact — isolated exercise only, not the canonical starter or a current architecture example. Its historical dependencies and implementation patterns must not be copied as project defaults.</sup>
 
 The advanced workbench is a separate runnable exercise application. Its package manifest and lockfile belong to that isolated lab; do not assume they match the current canonical starter or treat its implementation choices as approved defaults.
 

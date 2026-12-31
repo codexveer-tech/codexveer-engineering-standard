@@ -1,6 +1,6 @@
 # Optional React + Vite Advanced Workbench
 
-<sup>Educational / legacy learning artifact — not the canonical starter and not an architecture authority.</sup>
+<sup>Superseded / legacy learning artifact — isolated exercise only, not the canonical starter or a current architecture example. Its historical dependencies and implementation patterns must not be copied as project defaults.</sup>
 
 This isolated exercise application demonstrates browser/runtime topics that are not enabled by default in product starters. Its own package manifest and lockfile are not the canonical starter's dependency contract.
 
