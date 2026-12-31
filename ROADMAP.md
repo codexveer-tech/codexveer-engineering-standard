@@ -16,7 +16,8 @@
 | P6 | Project blueprints and governance | Product-specific approaches and end-to-end delivery practice | Initial blueprints exist; expansion planned |
 | P7 | Reference applications | Admin, CRM and AI products validate the standard | Planned |
 | P8 | Developer onboarding and public knowledge | Practical assessments, articles, diagrams and case studies | Planned |
-| P9 | Additional engineering domains | Separate backend/database/API/DevOps/AI/system-design/security/mobile packs | Reserved structure; no technical choices approved |
+| P9 | Backend Engineering | Server-side principles, framework evaluation, cookbook, proposed starter, learning and reference | Foundation committed; Fastify proposal and starter CI validation underway |
+| P10 | Other engineering domains | Database/API/DevOps/AI/system-design/security/mobile packs | Reserved structure; no technical choices approved |
 
 ## P0 — Repository foundation
 
@@ -133,19 +134,59 @@ Use reference projects to validate standards, not to copy optional backend/datab
 - Public articles, diagrams, walkthroughs and non-confidential case studies.
 - Learning material tied back to canonical standards.
 
-## P9 — Future engineering domains (reserved, no decisions yet)
+## P9 — Backend Engineering foundation
 
-Folders are reserved in `08-future-domains/` for:
-1. Backend engineering.
-2. Database engineering.
-3. API architecture (REST, GraphQL, webhooks, events).
-4. DevOps/cloud/hosting/infrastructure.
-5. AI engineering (LLMs, agents, RAG, embeddings, MCP, evaluations, safety and cost).
-6. System design and distributed systems.
-7. Security engineering and observability.
-8. Mobile and desktop product engineering.
+### Initial foundation committed
 
-Use `05-templates/domain-pack/` when a domain is opened. Each domain must receive its own approved standard, selection guide, cookbook, blueprint/starter where appropriate, learning path, references and ADRs. Do not choose frameworks or providers in these placeholder folders.
+The backend pack lives in 08-future-domains/backend/. It includes:
+- technology-neutral backend engineering principles;
+- Node/Python/Go/Java/.NET runtime considerations and Fastify/NestJS/Express comparison;
+- seven cookbook chapters covering service foundations, module boundaries, HTTP contracts, authn/authz, security, testing and reliability;
+- modular monolith and asynchronous worker blueprints;
+- backend learning path, exercises, checklists, troubleshooting and migration guidance;
+- a proposed Node.js 26 + Fastify 5 + TypeScript + TypeBox starter;
+- a proposal record that explicitly awaits owner review.
+
+### Starter scope
+
+The first API proof of concept contains:
+- process/application separation and validated runtime configuration;
+- Fastify routes with JSON Schema / TypeBox typing;
+- a task feature with domain, application and in-memory repository layers;
+- consistent error handling, request ID and safe responses;
+- liveness/readiness routes, Helmet and per-process rate limiting;
+- Pino structured logging with sensitive header redaction;
+- Fastify injection tests and strict TypeScript.
+
+The starter deliberately has no database, authentication provider, message broker, cloud, hosting or observability vendor. It is a learning/proof-of-concept scaffold, not a production-ready service.
+
+### Decision status
+
+Fastify is a proposed candidate for lean Node API services, not an approved company default. NestJS remains a credible choice where module/DI conventions and framework structure better serve the team; Express remains relevant to existing middleware ecosystems. The actual project should select based on requirements and an ADR.
+
+### Acceptance criteria
+
+- [ ] Backend CI passes frozen dependency installation, typecheck, lint, tests and production build.
+- [ ] Commit the verified backend starter pnpm lockfile.
+- [ ] Review runtime/framework versions and support policies against official sources.
+- [ ] Owner reviews and accepts/rejects the Fastify proposal based on the first intended backend use case.
+- [ ] Add real authentication/authorization only after the identity model is selected.
+- [ ] Add a database adapter only after Database Engineering selects the persistence technology.
+- [ ] Complete security, operational and threat-model reviews before production use.
+- [ ] Validate the starter against a real service project before promoting it to an approved default.
+
+## P10 — Other future engineering domains (reserved)
+
+Folders remain reserved in 08-future-domains/ for:
+1. Database engineering and data modelling.
+2. API architecture (REST, GraphQL, webhooks, events).
+3. DevOps/cloud/hosting/infrastructure.
+4. AI engineering (LLMs, agents, RAG, embeddings, MCP, evaluations, safety and cost).
+5. System design and distributed systems.
+6. Security engineering and observability.
+7. Mobile and desktop product engineering.
+
+Use the reusable domain-pack template when a new domain is opened. Each domain needs its own standard, selection guide, cookbook, blueprint/starter where appropriate, learning path, references and ADRs. Do not select frameworks or providers in reserved placeholders.
 
 ## Execution rules
 
