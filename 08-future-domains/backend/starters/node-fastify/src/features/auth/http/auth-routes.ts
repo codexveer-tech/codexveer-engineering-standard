@@ -14,7 +14,8 @@ export const ErrorSchema = Type.Object({ message: Type.String(), code: Type.Stri
 export const LoginSchema = Type.Object({ email: Type.String({ format: 'email', maxLength: 254 }), password: Type.String({ minLength: 1, maxLength: 256 }) }, { additionalProperties: false });
 export const RefreshSchema = Type.Object({ refreshToken: Type.String({ minLength: 32, maxLength: 256 }) }, { additionalProperties: false });
 export const UserResponseSchema = Type.Object({ user: UserSchema });
-export const LoginResponseSchema = Type.Union([UserResponseSchema, Type.Object({ user: UserSchema, accessToken: Type.String(), refreshToken: Type.String() })]);
+export const BearerLoginResponseSchema = Type.Object({ user: UserSchema, accessToken: Type.String(), refreshToken: Type.String() });
+export const LoginResponseSchema = Type.Union([UserResponseSchema, BearerLoginResponseSchema]);
 export const AccessResponseSchema = Type.Object({ accessToken: Type.String() });
 
 export type AuthRouteOptions = { service: AuthService; mode: AuthMode; csrfSecret: string; cookieSecure: boolean };
@@ -39,7 +40,7 @@ export const authRoutes: FastifyPluginAsync<AuthRouteOptions> = async (fastify, 
   });
 
   app.post('/auth/login', {
-    schema: { body: LoginSchema, response: { 200: LoginResponseSchema, 400: ErrorSchema, 401: ErrorSchema } },
+    schema: { body: LoginSchema, response: { 200: options.mode === 'cookie' ? UserResponseSchema : BearerLoginResponseSchema, 400: ErrorSchema, 401: ErrorSchema } },
     config: { rateLimit: { max: 10, timeWindow: '1 minute' } },
   }, async (request, reply) => {
     const result = await options.service.login(request.body.email, request.body.password, options.mode);

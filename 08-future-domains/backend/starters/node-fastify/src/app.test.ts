@@ -148,8 +148,11 @@ describe('Backend HTTP application', () => {
     const app = await makeApp('bearer');
     const login = await app.inject({ method: 'POST', url: '/auth/login', payload: demo });
     expect(login.statusCode).toBe(200);
-    const { refreshToken } = login.json() as { accessToken: string; refreshToken: string };
-    expect(login.json().user.email).toBe(demo.email);
+    const bearerCredentials = login.json() as { accessToken: string; refreshToken: string; user: { email: string } };
+    const { refreshToken } = bearerCredentials;
+    expect(bearerCredentials.user.email).toBe(demo.email);
+    expect(bearerCredentials.accessToken).toBeTypeOf('string');
+    expect(refreshToken).toBeTypeOf('string');
 
     const body = { message: 'the original JSON body must survive replay', nested: { count: 3 } };
     const unauthenticated = await app.inject({ method: 'POST', url: '/dashboard/echo', payload: body, headers: { authorization: 'Bearer expired-token' } });
