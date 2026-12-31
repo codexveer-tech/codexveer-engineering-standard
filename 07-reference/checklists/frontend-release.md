@@ -11,6 +11,11 @@
 - [ ] Keyboard navigation, focus and responsive layouts are reviewed.
 - [ ] No secrets or sensitive data are committed.
 
+## Next.js App Router checks
+
+- [ ] Every Client Component call to `useSearchParams()` is rendered within a React `<Suspense>` boundary; confirm the production `next build` passes static prerendering.
+- [ ] Every SEO page that consumes query parameters validates the awaited `searchParams` prop server-side with Zod in `page.tsx`.
+
 ## Before production
 
 - [ ] Frozen package install and production build pass.

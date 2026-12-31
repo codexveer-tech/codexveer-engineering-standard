@@ -5,6 +5,7 @@ This directory records material, owner-approved engineering decisions. Accepted 
 ## Current decisions
 
 - [ADR-0002 — React + Vite frontend architecture](0002-frontend-architecture.md)
+- [ADR-0003 — Next.js frontend architecture](0003-frontend-nextjs.md) — Next.js 16.5.x App Router delta; shares the backend contract with ADR-0002.
 
 ## Historical decisions
 

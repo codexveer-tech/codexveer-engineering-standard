@@ -26,6 +26,10 @@ README and the website are navigational/presentation layers; they do not silentl
 ## React + Vite frontend source of truth
 
 For all React + Vite frontend work, follow [ADR-0002](03-architecture-decisions/0002-frontend-architecture.md) and the two guides linked there. The Architecture Guide is normative; the Runtime and Distributed Front-End Engineering Practices document is educational only. Do not duplicate the stack rules in this file or infer requirements from historical or superseded documents.
+## Next.js frontend source of truth
+
+For Next.js projects, follow [ADR-0003](03-architecture-decisions/0003-frontend-nextjs.md) and the short reference in `01-cookbooks/frontend/nextjs/README.md`. The repository target is Next.js 16.5.x with the App Router and `src/proxy.ts` exporting `proxy`. ADR-0003 is a delta over ADR-0002: retain shared auth/API, TypeScript, testing and import-boundary decisions unless the ADR explicitly replaces a framework mechanism. Do not create the deferred Next.js starter or learning/reference packs until a real project arrives. The proxy is an optimistic UX redirect only; backend and Server Data Access Layer authorization remain mandatory.
+
 
 ## Four-path documentation model
 

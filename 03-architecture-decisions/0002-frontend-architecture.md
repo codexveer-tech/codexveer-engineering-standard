@@ -45,6 +45,14 @@ Implement and document this endpoint contract exactly:
 
 The backend must issue a JavaScript-readable, non-HttpOnly `csrf_token` cookie before the first login and refresh, and rotate it on refresh. The frontend reads it through `document.cookie` and sends `X-CSRF-Token` on state-changing requests. Cookie-mode `/auth/refresh` returns 204; its response body must not be parsed as JSON. Bearer-mode refresh returns the access token in its JSON response.
 
+### Shared API naming, response schemas and environment
+
+- **API response envelopes:** the current Vite starter's `starters/react-vite/src/types/user.types.ts` defines `User`, login request/response and auth-session types. It does **not** currently define `ApiError` or `ApiResponse<T>` under `src/types/`. Do not infer or invent those envelope shapes. Define the canonical error and success envelopes once in the shared OpenAPI contract or shared type package before implementing them; both frontends must consume the same contract.
+- **API base URL:** use `VITE_API_URL` for the Vite client, `NEXT_PUBLIC_API_URL` for the Next.js browser client, and server-only `API_URL` for Next.js server-to-server requests. Set these to the same backend base URL for the same deployed environment.
+- **Idempotency:** if the project adopts the companion's §5.7 idempotency guidance through an explicit project decision, use the `Idempotency-Key` header consistently in both frontend clients. The educational companion does not make this a default by itself.
+- **Schema ownership:** use one OpenAPI specification or one shared type package consumed by Fastify (TypeBox) and both frontends (Zod). Do not let three runtimes describe the same request or response shape three different ways.
+
+
 ### Approved starter constraints
 
 - Rebuild `starters/react-vite/` from scratch after this ADR commit; do not blend or migrate the old scaffold.
@@ -125,6 +133,7 @@ Precedence: this table is the mandatory record. If the Architecture Guide, a PR,
 
 ## Changelog
 
+- 2027-01-01: Added the shared backend API contract used by ADR-0003.
 - 2027-01-01: Recorded the permitted copy-time formatting-only correction on the Architecture Guide's pre-publish checklist: replace the literal pattern `* \[ \]` with `- [ ]`; checklist meaning is unchanged.
 
 ## Superseded / removed documents
