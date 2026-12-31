@@ -1,17 +1,17 @@
 # Backend Engineering Cookbook
 
-The cookbook teaches service engineering from foundations to production delivery. It is framework-aware where a concrete example helps, but principles should remain portable.
+The backend cookbook has two canonical guides. They are the only maintained cookbook sources for this domain.
 
-## Chapters
+## Normative implementation guide
 
-1. [Service foundations](01-service-foundations.md) — runtime, process and HTTP lifecycle.
-2. [Modular monolith and feature modules](02-modular-monolith-and-feature-modules.md) — boundaries and dependency direction.
-3. [HTTP APIs, schemas and errors](03-http-apis-validation-and-errors.md) — route design, JSON Schema, status semantics and error contracts.
-4. [Authentication, authorization and tenancy](04-authentication-authorization-and-tenancy.md) — principal, permissions and isolation.
-5. [Security, privacy and abuse controls](05-security-privacy-and-abuse-controls.md) — threat boundaries and safe defaults.
-6. [Testing and quality](06-testing-and-quality.md) — unit, integration, contract and failure testing.
-7. [Reliability, observability and delivery](07-reliability-observability-and-delivery.md) — config, logs, timeouts, health, shutdown and handover.
+[Production-Ready Node.js + Fastify + TypeScript Architecture Guide](Production-Ready%20Node.js%20%2B%20Fastify%20%2B%20TypeScript%20Architecture%20Guide.md) defines the accepted implementation baseline and is normative beneath Backend ADR-0002. Follow it for service structure, HTTP contracts, validation, auth/session behaviour, security, tests and delivery.
 
-## How to use
+## Educational companion
 
-Read the principles and technology selection first. Use the starter only as a small proof of concept. Project-specific blueprints and ADRs must record the selected database, identity provider, hosting and external-service decisions separately.
+[Distributed Backend & Runtime Engineering Practices](Distributed%20Backend%20%26%20Runtime%20Engineering%20Practices.md) explains resilience, concurrency, queues, outbox, caching, retries, observability and distributed-systems trade-offs. It is non-normative and does not add mandatory package or infrastructure choices.
+
+## Precedence
+
+Backend ADR-0002 is the accepted decision record and takes precedence over both guides. The normative guide controls implementation detail. The companion is educational only. Where this domain intersects frontend or database architecture, the owning accepted standard/ADR remains authoritative.
+
+The former seven-chapter series has been retired and consolidated into these two documents. Its service lifecycle, modular boundaries, HTTP validation/errors, authz/tenancy, security, testing, reliability and operations material has been retained where it remains relevant.

@@ -9,6 +9,8 @@
 
 ## Context
 
+The backend cookbook is maintained as two guides: the normative Production-Ready Node.js + Fastify + TypeScript Architecture Guide and the non-normative Distributed Backend & Runtime Engineering Practices companion. The normative guide explains implementation beneath this ADR; the companion is educational and cannot add mandatory packages or platform decisions. The seven former cookbook chapters were consolidated and retired in the Step 2 documentation update.
+
 The Backend Engineering domain already contains principles, a technology comparison, a seven-chapter cookbook and a CI-verified Node + Fastify proof-of-concept starter. The starter demonstrates the HTTP lifecycle, health endpoints, a tasks feature, Helmet, rate limiting, Pino logging, TypeBox, Vitest injection tests and a frozen pnpm lockfile. It is the implementation to extend; this decision does not authorize a second starter or a rebuild.
 
 The React + Vite and Next.js frontend architectures are complete. Their authentication endpoints, success payloads, cookie/bearer modes, CSRF requirements and API access pattern are frozen. The backend must implement that wire contract verbatim. It must not redesign either frontend contract.
@@ -210,3 +212,4 @@ Review this ADR when a real backend project introduces requirements that materia
 ## Changelog
 
 - 2027-01-01: Accepted Node.js 26 + Fastify 5.12.x as the Codexveer backend-domain baseline; adopted Option A opaque server-side sessions and the frozen frontend auth/API contract; superseded backend proposal 0001.
+- 2027-01-01: Consolidated the former cookbook chapters `01-service-foundations.md`, `02-modular-monolith-and-feature-modules.md`, `03-http-apis-validation-and-errors.md`, `04-authentication-authorization-and-tenancy.md`, `05-security-privacy-and-abuse-controls.md`, `06-testing-and-quality.md` and `07-reliability-observability-and-delivery.md` into the normative Production-Ready Node.js + Fastify + TypeScript Architecture Guide and the educational Distributed Backend & Runtime Engineering Practices companion. The normative guide controls implementation detail; the companion is non-normative.
