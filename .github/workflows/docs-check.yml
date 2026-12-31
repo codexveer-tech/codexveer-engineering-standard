@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   markdown-links:
-    name: Check relative Markdown links
+    name: Check Markdown paths and heading anchors
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -19,5 +19,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Check links
+      - name: Test link checker
+        run: node --test scripts/check-links.test.mjs
+      - name: Check repository links
         run: node scripts/check-links.mjs
