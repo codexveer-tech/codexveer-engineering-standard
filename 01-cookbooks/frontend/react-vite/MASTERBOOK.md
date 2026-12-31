@@ -56,6 +56,9 @@
 
 ## About this edition
 
+> **Expanded practice edition:** detailed Vite 8, feature architecture, advanced React, cross-tab, tree-shaking, memory, Error Boundary, IndexedDB and PWA walkthroughs are integrated into their relevant chapters. Runnable examples live in the [React + Vite advanced workbench](../../../../labs/react-vite/workbench/README.md), with lab links inside each chapter.
+
+
 **Reference edition:** 30 December 2026  
 **Audience:** solo developers, freelancers, product engineers, technical leads, and teams building maintainable web frontends  
 **Bias:** free-first, open standards, open-source tools where practical, boring defaults before fashionable complexity  
@@ -390,6 +393,68 @@ Check exact options against the selected TS version and template. Strictness sho
 
 ---
 
+## 5.6 Vite 8 under the hood: development and production are different jobs
+
+Vite is not merely a fast bundler. It gives the browser a development module graph quickly, then produces an optimised production asset graph. These paths solve different problems.
+
+~~~mermaid
+flowchart TD
+  A["Source files and package imports"] --> B{"Mode"}
+  B -->|Development| C["Vite dev server"]
+  C --> D["Serve HTML and native ESM modules"]
+  D --> E["Transform requested modules"]
+  E --> F["Dependency optimisation"]
+  F --> G["HMR updates affected module boundaries"]
+  B -->|Production| H["Vite build pipeline"]
+  H --> I["Rolldown builds the module graph"]
+  I --> J["Oxc-powered transforms and optimisation"]
+  J --> K["Tree shaking and code splitting"]
+  K --> L["Hashed CSS, JS and assets"]
+  L --> M["Static hosting and browser cache"]
+~~~
+
+| Concern | Development | Production |
+|---|---|---|
+| Primary goal | Fast feedback while editing | Small, cacheable and reliable output |
+| Module delivery | Native ESM requests with on-demand transforms | Bundled and optimised assets |
+| Dependency optimisation | Prepares dependencies for browser consumption | Not the same as production tree shaking |
+| Updates | HMR updates affected modules where possible | Deployment publishes new versioned assets |
+| Diagnostics | Server logs, network requests and HMR behaviour | Build output, chunk sizes, source maps and runtime traces |
+
+Vite 8 uses Rolldown as its unified bundler and Oxc-based tooling. Older tutorials describing an esbuild dependency optimiser plus Rollup production bundler explain an earlier Vite architecture. Keep that history labelled; do not copy old configuration into a current project without checking the major version.
+
+**Version-sensitive configuration:** Vite 8 exposes the underlying bundler through build.rolldownOptions; build.rollupOptions is a deprecated alias. Do not transfer old manualChunks recipes mechanically. Current Vite documentation describes chunk splitting through Rolldown output.codeSplitting options.
+
+~~~ts
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  plugins: [react()],
+  build: {
+    // Start with Vite defaults. Add rolldownOptions only for
+    // a measured requirement and compatible plugin/configuration.
+    sourcemap: false,
+  },
+});
+~~~
+
+### Dependency pre-bundling is not tree shaking
+
+Dependency optimisation is primarily a development concern: it prepares dependencies for browser-native module loading. Production tree shaking analyses the static module graph to remove code that cannot be reached from application entry points. Do not describe these as one operation.
+
+### HMR and module boundaries
+
+HMR updates modules without always reloading the page. Whether state can be preserved depends on the module boundary and framework plugin acceptance rules. If an update crosses an unsafe boundary, a full reload may be the correct recovery. Observe the default React plugin behaviour before adding custom HMR code.
+
+### Inspect the actual build
+
+Run the production build, inspect generated assets, compare them with a baseline and investigate the largest initial chunks. A chunk is not automatically wasteful: route-level lazy loading is useful when it avoids shipping expensive features to users who never visit them. Excessive micro-chunks can add request and scheduling overhead.
+
+**Practical laboratory:** [L02 — Vite 8 build pipeline and L03 — tree shaking/bundle inspection](../../../../labs/react-vite/workbench/README.md#lab-02-vite-8-build-pipeline-and-tree-shaking).
+
+**Current references:** [Vite 8 announcement](https://vite.dev/blog/announcing-vite8), [build options](https://v8.vite.dev/config/build-options), [production build guide](https://vite.dev/guide/build).
+
 # Part III — Architecture and folders {#part-iii}
 
 # 6. Architecture principles that survive framework changes {#ch-06}
@@ -552,6 +617,132 @@ Enforce boundaries with ESLint import rules, dependency-cruiser, Nx module-bound
 
 Use responsibility-based names such as `project-list.query.ts`, `rename-project.mutation.ts`, `project.schema.ts`. Avoid generic `utils.ts`, `helpers.ts`, `common.ts`, `misc.ts` becoming dumping grounds. Keep tests near source or in a consistent test area. Add depth only when it improves navigation. Keep public package APIs narrow.
 
+## 7.9 Build a feature from the route down: Codexveer's reference walkthrough
+
+A folder tree is useful only when it shows where a real change belongs. This walkthrough builds a small Projects feature and traces one user journey through its public interface.
+
+~~~mermaid
+flowchart TD
+  R["React Router route"] --> P["ProjectsPage"]
+  P --> Q["useProjects query hook"]
+  Q --> A["Feature API function"]
+  A --> H["Typed fetch boundary"]
+  H --> S["Backend API"]
+  S --> V["Zod runtime validation"]
+  V --> C["TanStack Query cache"]
+  C --> P
+  P --> U["Accessible projects UI"]
+~~~
+
+A practical feature-first structure:
+
+~~~text
+src/
+  app/
+    router.tsx
+    query-client.ts
+  features/
+    projects/
+      api/list-projects.ts
+      components/projects-table.tsx
+      model/project-schema.ts
+      queries/use-projects.ts
+      pages/projects-page.tsx
+      index.ts
+  shared/
+    api/http.ts
+    ui/
+  main.tsx
+~~~
+
+**Step 1 — define the runtime contract.** TypeScript interfaces disappear at runtime. Treat the network response as unknown and parse it before it enters the UI or query cache.
+
+~~~ts
+import { z } from 'zod';
+
+export const ProjectSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  status: z.enum(['active', 'paused', 'archived']),
+  updatedAt: z.string().datetime(),
+});
+
+export const ProjectsSchema = z.array(ProjectSchema);
+export type Project = z.infer<typeof ProjectSchema>;
+~~~
+
+**Step 2 — isolate transport and response parsing.** A feature owns endpoint-specific work; the shared HTTP boundary owns common fetch behaviour such as credentials policy, cancellation, response status and safe error mapping.
+
+~~~ts
+import { ProjectsSchema, type Project } from '../model/project-schema';
+import { http } from '../../../shared/api/http';
+
+export async function listProjects(signal?: AbortSignal): Promise<Project[]> {
+  const payload: unknown = await http.get('/api/projects', { signal });
+  return ProjectsSchema.parse(payload);
+}
+~~~
+
+**Step 3 — let TanStack Query own the remote cache.** Do not copy the returned projects into Zustand just to make them global.
+
+~~~ts
+import { useQuery } from '@tanstack/react-query';
+import { listProjects } from '../api/list-projects';
+
+export function useProjects() {
+  return useQuery({
+    queryKey: ['projects'],
+    queryFn: ({ signal }) => listProjects(signal),
+    staleTime: 30_000,
+  });
+}
+~~~
+
+**Step 4 — the page composes the feature.** It owns screen-level loading, empty, error and success states; the table owns row presentation and accessible table semantics.
+
+~~~tsx
+export function ProjectsPage() {
+  const query = useProjects();
+
+  if (query.isPending) return <p role="status">Loading projects…</p>;
+  if (query.isError) return <ProjectsError onRetry={() => void query.refetch()} />;
+  if (query.data.length === 0) return <ProjectsEmptyState />;
+
+  return <ProjectsTable projects={query.data} />;
+}
+~~~
+
+**Step 5 — expose a narrow public API.**
+
+~~~ts
+export { ProjectsPage } from './pages/projects-page';
+export { useProjects } from './queries/use-projects';
+export type { Project } from './model/project-schema';
+~~~
+
+The router imports from the public entry point, not a private file path. Keep the entry point narrow: a broad barrel that re-exports every file can make dependencies opaque and may form cycles.
+
+### How to evolve the structure safely
+
+1. Start with the simplest shape that makes the current feature understandable.
+2. Move only a coherent business capability into a feature.
+3. Define the feature's public imports before other features depend on it.
+4. Extract shared code only after a second genuine consumer appears.
+5. Add domain/application/adapter layers inside a complex feature only when business rules justify them.
+6. Add automated import-boundary checks when the team can no longer reliably enforce direction by review alone.
+
+### Code-review prompts
+
+- Does a component call fetch directly, or does a feature API own the request?
+- Is network data validated at runtime?
+- Is remote data duplicated in another store?
+- Is a feature importing another feature's private implementation?
+- Does a shared module contain business-specific rules?
+- Does a public index export a deliberate contract or re-export the whole folder?
+- Are loading, empty, error, retry and permission states represented?
+
+**Practical laboratory:** [L01 — Feature-first architecture](../../../../labs/react-vite/workbench/README.md#lab-01-feature-architecture).
+
 # 8. Component architecture and reusable UI {#ch-08}
 
 ## 8.1 Component hierarchy
@@ -617,6 +808,133 @@ Define tokens for color, typography, spacing, radii, elevation, breakpoints, mot
 ## 8.6 Storybook
 
 Use Storybook when a team needs an isolated component workbench, design-system docs, state fixtures, interaction tests, accessibility checks, or visual review. It is not mandatory for a tiny prototype. Capture default, disabled, loading, error, long text, keyboard focus, empty, small screen, dark mode, and permission-restricted states.
+
+## 8.7 Advanced React: identity, snapshots, effects and composition
+
+Senior React work begins with a correct mental model. React calls components to calculate a UI snapshot. The commit phase applies the required changes to the host environment. A state setter schedules another render; it does not mutate the state variable captured by the current render.
+
+~~~mermaid
+flowchart LR
+  A["State and props snapshot"] --> B["Render: calculate next UI"]
+  B --> C{"Can React commit?"}
+  C -->|Yes| D["Commit DOM changes"]
+  D --> E["Layout effects"]
+  E --> F["Browser paint"]
+  F --> G["Passive effects"]
+  G --> H["Cleanup before replacement or unmount"]
+  H -.-> A
+~~~
+
+### State is a snapshot; closures capture the render that created them
+
+A callback created during one render observes that render's props and state values. This is why an asynchronous callback can hold an older value. Use functional updates for calculations based on previous state, and use effects with correct dependencies and cleanup when synchronising with external systems. Do not suppress dependency warnings to hide a stale-closure bug.
+
+~~~tsx
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  function incrementLater() {
+    setTimeout(() => {
+      setCount((current) => current + 1);
+    }, 300);
+  }
+
+  return <button onClick={incrementLater}>Count: {count}</button>;
+}
+~~~
+
+### Component identity and keys
+
+A component's state is associated with its position and identity in the render tree. Keys tell React which sibling item represents which logical item when a list changes. Use stable domain IDs as keys; array indexes are unsafe for reorderable or insertable lists because state can become attached to the wrong row. A changed key intentionally resets a subtree's state.
+
+### Effects describe synchronisation, not a general data-flow mechanism
+
+Use an effect when a component must synchronise with an external system: event listeners, subscriptions, timers, browser APIs or imperative widgets. If a value can be calculated from props/state during render, do not store a duplicate copy and synchronise it through an effect.
+
+1. React commits a render.
+2. The effect establishes the external connection.
+3. Before a changed effect is re-run, React calls the previous cleanup.
+4. On unmount, cleanup releases the resource.
+
+Development Strict Mode may run setup/cleanup an extra time to expose non-reversible effects. This is a test of cleanup quality, not a reason to remove Strict Mode.
+
+~~~tsx
+useEffect(() => {
+  const controller = new AbortController();
+
+  void fetch('/api/projects', { signal: controller.signal })
+    .then((response) => {
+      if (!response.ok) throw new Error('Unable to load projects');
+      return response.json();
+    })
+    .then((payload) => setProjects(ProjectsSchema.parse(payload)))
+    .catch((error: unknown) => {
+      if (error instanceof DOMException && error.name === 'AbortError') return;
+      setError(toSafeMessage(error));
+    });
+
+  return () => controller.abort();
+}, []);
+~~~
+
+For remote server data in Codexveer applications, prefer TanStack Query over hand-building a fetch/cache/retry lifecycle in every effect. The example isolates cancellation mechanics; it is not a replacement for the approved data layer.
+
+### Composition and compound components
+
+Prefer composition when a component has many mutually exclusive boolean props. Compound components share a small internal context while allowing the caller to control layout and labels. The context should be scoped to that compound component, not promoted to a global store.
+
+~~~tsx
+const TabsContext = createContext<{ value: string; select: (value: string) => void } | null>(null);
+
+function Tabs({ children }: PropsWithChildren) {
+  const [value, setValue] = useState('overview');
+  const context = useMemo(() => ({ value, select: setValue }), [value]);
+  return <TabsContext.Provider value={context}>{children}</TabsContext.Provider>;
+}
+
+function Tab({ value, children }: PropsWithChildren<{ value: string }>) {
+  const context = useContext(TabsContext);
+  if (!context) throw new Error('Tab must be rendered inside Tabs');
+  return (
+    <button type="button" aria-pressed={context.value === value} onClick={() => context.select(value)}>
+      {children}
+    </button>
+  );
+}
+~~~
+
+A production tabs pattern must implement the complete keyboard and ARIA interaction model; this short snippet demonstrates composition only. Use a maintained accessible primitive for a complete tab widget rather than presenting a partial demo as WCAG-ready.
+
+### Context and render isolation
+
+Context is a dependency-injection mechanism, not automatically an efficient global state store. A provider value with a new object identity can notify all consumers when it changes. Keep providers near their consumers, separate frequently changing values from stable actions when profiling shows a benefit, and avoid placing every feature's state in one root provider. memo does not block a component from receiving changed context it consumes.
+
+### Modern scheduling and state APIs
+
+| API | Purpose | Use it for |
+|---|---|---|
+| useTransition / startTransition | Mark non-urgent UI updates | Expensive view changes that should not block urgent input |
+| useDeferredValue | Let a value used by slower UI lag behind | Search/filter views where typing responsiveness matters |
+| useOptimistic | Show temporary optimistic state during an Action | Fast feedback for a mutation with a clear recovery path |
+| useActionState | Manage the result and pending state of an Action | Form/action workflows with returned state |
+| Suspense + lazy | Show a fallback while code or supported data suspends | Route/widget code splitting and supported Suspense resources |
+| useSyncExternalStore | Subscribe React to an external store safely | Existing external stores and browser-subscription adapters |
+
+Transitions do not make synchronous CPU work disappear; they let React schedule non-urgent rendering differently. useDeferredValue is not a debounce and does not reduce network requests by itself. Optimistic state is temporary: the authoritative value must still converge from a successful server result, and failures need an understandable recovery path.
+
+~~~tsx
+const deferredSearch = useDeferredValue(search);
+const filteredProjects = useMemo(
+  () => projects.filter((project) => project.name.toLowerCase().includes(deferredSearch.toLowerCase())),
+  [projects, deferredSearch],
+);
+~~~
+
+### React Compiler and memoisation
+
+Do not blanket-wrap every component in memo or every callback in useCallback. First keep state local, avoid unnecessarily broad context providers and measure with React DevTools Profiler. React Compiler can automate some memoisation when configured and supported, but it does not remove the need for stable architecture, correct effects, good keys or measurement. Do not assume it is enabled merely because the project uses React 19.
+
+**Practical laboratory:** [L04 — Advanced React patterns](../../../../labs/react-vite/workbench/README.md#lab-04-advanced-react-patterns).
 
 # PART IV — DATA, STATE, API AND REAL-TIME ARCHITECTURE {#part-iv}
 
@@ -888,6 +1206,55 @@ A PWA can install and cache assets, but offline operation is a product architect
 
 Pick a conflict policy explicitly: last-write-wins, server-wins, field-level merge, manual review, or domain-specific operation replay. For money, inventory, access control, and legal records, do not silently overwrite conflicting state. Never store secrets in Cache Storage. Define logout cleanup for caches and IndexedDB. Test storage quota, browser eviction, private browsing and app upgrade paths.
 
+## 10.6 Production-grade cross-tab message contract
+
+Treat every message received from another browsing context as untrusted input. BroadcastChannel is a same-origin/storage-partition communication mechanism, not an authentication mechanism, durable queue or server coordination system.
+
+~~~mermaid
+sequenceDiagram
+  participant A as Tab A
+  participant BC as BroadcastChannel
+  participant B as Tab B
+  participant Q as TanStack Query
+  A->>BC: PROJECTS_INVALIDATED (versioned envelope)
+  BC->>B: message event
+  B->>B: Validate schema and version
+  B->>B: Ignore own or duplicate message
+  B->>Q: invalidateQueries(['projects'])
+  Q->>B: Refetch from canonical API
+~~~
+
+A production envelope needs a stable protocol version, message ID, source ID and timestamp. Include only a harmless invalidation hint—not the record itself or authentication material.
+
+~~~ts
+import { z } from 'zod';
+
+export const TabMessageSchema = z.object({
+  version: z.literal(1),
+  id: z.string().uuid(),
+  sourceId: z.string().uuid(),
+  occurredAt: z.number().int().nonnegative(),
+  type: z.enum(['PROJECTS_INVALIDATED', 'SESSION_REVOKED']),
+});
+
+export type TabMessage = z.infer<typeof TabMessageSchema>;
+~~~
+
+A hook/provider should own one channel per application boundary, not create a new channel for every row or render. Its effect must close the channel on unmount. It should validate payloads, ignore its own source ID, deduplicate message IDs within a bounded memory window, and dispatch a narrow action. For projects, that action is normally TanStack Query invalidation followed by a refetch from the API.
+
+The runnable workbench includes the complete hook and a two-page Playwright test. It also displays an unsupported status if BroadcastChannel is unavailable. A storage-event fallback may be added only when the application needs it; localStorage is a poor general-purpose message queue, and its event semantics are not identical.
+
+- Version messages; reject versions the current tab cannot understand.
+- Use an ID for deduplication; bound the seen-ID set so it cannot grow forever.
+- Do not assume delivery while a tab is closed or suspended.
+- Do not use last-write-wins for money, permissions or collaborative edits without a domain-level conflict rule.
+- Never broadcast tokens, passwords, private records or secrets.
+- Re-check authorisation on the server before privileged operations.
+- Close the channel and remove listeners during cleanup.
+- Test with two real browser pages; a unit mock cannot prove actual cross-tab delivery.
+
+**Practical laboratory:** [L06 — Cross-tab coordination and Playwright](../../../../labs/react-vite/workbench/README.md#lab-06-cross-tab-coordination).
+
 # PART V — ACCESSIBILITY, PERFORMANCE, SEO AND UX QUALITY {#part-v}
 
 # 11. Accessibility engineering (target WCAG 2.2 AA) {#ch-11}
@@ -1047,6 +1414,96 @@ Vite is a build tool, not by itself a full server-rendering framework. For SSR, 
 
 Set budgets based on audience/devices and field evidence, not arbitrary internet folklore. Track initial JavaScript, route chunk size, image weight, LCP, INP, CLS, API latency, long tasks and third-party cost. Fail CI only on stable, meaningful thresholds; noisy hard gates can train teams to ignore them.
 
+## 12.8 Tree shaking: understand the module graph
+
+Tree shaking is a production-build optimisation that removes code the bundler can prove is not needed from an application's entry points. It works best with statically analysable ES modules and side-effect-aware packages.
+
+~~~mermaid
+flowchart TD
+  A["Application entry"] --> B["Static ESM import graph"]
+  B --> C["Reachable exports"]
+  B --> D["Unreachable exports"]
+  C --> E["Retained code"]
+  D --> F["Candidate for removal"]
+  G["Top-level side effects and package metadata"] --> H["Changes what can safely be removed"]
+  H --> E
+~~~
+
+Important distinctions:
+
+- Named exports do not automatically guarantee removal, and default exports are not inherently un-tree-shakeable. Static reachability, module format, side effects and bundler analysis matter.
+- A barrel file is not automatically harmful. A focused public entry point can be useful; a broad barrel that imports side-effectful modules or creates cycles can enlarge the dependency graph.
+- The package sideEffects field is a promise to bundlers about modules that can be safely treated as side-effect-free. Do not mark a package or glob as side-effect-free when importing its CSS, polyfills, registrations or module initialisers is required.
+- CommonJS and dynamic module patterns can make static analysis less precise than well-formed ESM.
+- A side-effect-only import is intentional and should be documented.
+
+### Inspect before and after
+
+~~~bash
+pnpm build
+find dist/assets -maxdepth 1 -type f -print
+~~~
+
+Record baseline output, introduce one controlled change, rebuild, and compare entry/chunk sizes. Use a compatible bundle visualiser if the investigation needs a graph. Do not add a visualiser plugin to the core project without checking its Vite 8/Rolldown compatibility.
+
+Route splitting is one practical way to avoid loading optional screens for every visitor. React Router Data Mode supports lazy route modules; React.lazy/Suspense is also suitable for a heavy widget.
+
+~~~tsx
+const HeavyReport = lazy(() => import('./heavy-report'));
+
+function ReportsPage() {
+  return (
+    <Suspense fallback={<ReportSkeleton />}>
+      <HeavyReport />
+    </Suspense>
+  );
+}
+~~~
+
+The key question is not “How many chunks did we create?” It is “Did the initial user journey become measurably cheaper without making navigation unreliable?” Avoid hundreds of tiny chunks and duplicate shared dependencies. Keep chunk loading errors inside a meaningful recovery boundary.
+
+**Practical laboratory:** [L03 — Tree shaking and bundle inspection](../../../../labs/react-vite/workbench/README.md#lab-03-tree-shaking-and-bundle-analysis).
+
+## 12.9 Diagnose memory growth instead of guessing
+
+A memory leak is not simply “the heap got bigger once”. Modern applications allocate temporary objects and the garbage collector reclaims them later. Look for objects that remain reachable after the user has left the feature that created them, especially after repeating the same journey.
+
+~~~mermaid
+flowchart TD
+  A["Record baseline heap snapshot"] --> B["Repeat one user journey"]
+  B --> C["Leave or unmount the feature"]
+  C --> D["Take another heap snapshot"]
+  D --> E{"Retained objects grow repeatedly?"}
+  E -->|No| F["Likely temporary allocation; keep observing"]
+  E -->|Yes| G["Inspect retaining paths and detached DOM"]
+  G --> H["Find listener, timer, observer, closure or subscription"]
+  H --> I["Add cleanup/disposal"]
+  I --> J["Repeat the same journey and compare"]
+~~~
+
+Common retention paths include event listeners that are never removed, timers that survive unmount, unclosed WebSocket/BroadcastChannel/observers, detached DOM, closures retaining large object graphs, unreleased object URLs and third-party widgets that require disposal.
+
+~~~tsx
+useEffect(() => {
+  const controller = new AbortController();
+  const observer = new ResizeObserver(handleResize);
+  observer.observe(container);
+  window.addEventListener('online', handleOnline);
+  const timer = window.setInterval(refreshLightweightStatus, 30_000);
+
+  return () => {
+    controller.abort();
+    observer.disconnect();
+    window.removeEventListener('online', handleOnline);
+    window.clearInterval(timer);
+  };
+}, []);
+~~~
+
+Take a heap snapshot before and after a repeatable journey. Compare retained object counts and inspect the retaining path; a heap-size graph alone does not identify the owner. Use allocation instrumentation or sampling when the source of allocations is unclear. Repeat in a production-like build because development Strict Mode and devtools can affect the observed lifecycle.
+
+**Practical laboratory:** [L07 — Memory leak clinic](../../../../labs/react-vite/workbench/README.md#lab-07-memory-leak-clinic).
+
 # PART VI — SECURITY, PRIVACY AND RELIABILITY {#part-vi}
 
 # 13. Security for browser applications {#ch-13}
@@ -1129,6 +1586,50 @@ Every asynchronous feature should define: idle, loading, success, empty, partial
 ## 14.2 Error boundaries and recovery
 
 Use React Error Boundaries around meaningful failure domains such as routes or complex widgets. Log diagnostic context safely; do not include secrets, full form contents or sensitive personal data by default. Provide reset/retry or navigation options. An Error Boundary does not catch every async/event-handler failure, so use explicit error handling in queries, mutations and event callbacks.
+
+### Route and widget boundaries in practice
+
+An Error Boundary is a React component boundary for errors raised while rendering its descendants (including relevant lifecycle/constructor work). It does not catch errors thrown by event handlers, arbitrary asynchronous callbacks, or ordinary rejected promises outside rendering. Query/mutation errors and event errors need their own explicit handling.
+
+~~~tsx
+import { Component, type ErrorInfo, type ReactNode } from 'react';
+
+type BoundaryProps = {
+  children: ReactNode;
+  fallback: (error: Error, reset: () => void) => ReactNode;
+};
+
+type BoundaryState = { error: Error | null };
+
+export class FeatureErrorBoundary extends Component<BoundaryProps, BoundaryState> {
+  state: BoundaryState = { error: null };
+
+  static getDerivedStateFromError(error: Error): BoundaryState {
+    return { error };
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    // Send privacy-reviewed diagnostics with route/release context.
+    // Never attach access tokens, form contents or private records.
+    reportFrontendError({ message: error.message, componentStack: info.componentStack });
+  }
+
+  reset = () => this.setState({ error: null });
+
+  render() {
+    if (this.state.error) return this.props.fallback(this.state.error, this.reset);
+    return this.props.children;
+  }
+}
+~~~
+
+Place boundaries around meaningful failure domains. A route-level boundary can keep the rest of the shell usable when one route fails. A widget-level boundary can protect a complex report panel without replacing the entire page. Do not wrap every tiny component: too many boundaries can make recovery behaviour difficult to reason about.
+
+The recovery button must do something real. It may reset the boundary and remount a failed widget, navigate to a safer route or retry the operation that failed. Resetting the boundary does not automatically repair a broken API or persistent invalid state.
+
+**Testing requirements:** force a render failure; assert that the fallback appears; activate recovery; verify the component can render again; verify diagnostics omit sensitive data. Test query and event failures separately because an Error Boundary does not handle them.
+
+**Practical laboratory:** [L05 — Error isolation and recovery](../../../../labs/react-vite/workbench/README.md#lab-05-error-boundary-recovery).
 
 ## 14.3 Observability layers
 
@@ -1838,6 +2339,125 @@ Before adopting a library, check whether a standard browser API already solves t
 | Timing/performance | Performance APIs, `web-vitals` | Respect privacy and sampling |
 
 Do not store large or sensitive data in `localStorage`. Do not poll aggressively from hidden tabs. Browser support should be checked at implementation time with MDN and compatibility data, and the app should feature-detect optional APIs.
+
+## 22.1 IndexedDB: structured, durable browser-side data
+
+Use IndexedDB when the product needs structured records, larger datasets, indexes or offline drafts. Do not choose it simply because localStorage is limited. First define the owner and lifecycle of the data.
+
+~~~mermaid
+flowchart TD
+  A["Feature UI"] --> B["Local repository adapter"]
+  B --> C["IndexedDB database"]
+  C --> D["Object store and indexes"]
+  B --> E["Outbox and pending commands"]
+  E --> F["Synchronisation worker or visible sync action"]
+  F --> G["Canonical backend API"]
+  G --> H["Conflict and permission response"]
+  H --> I["Reconcile local record and status"]
+~~~
+
+Important concepts: databases contain object stores; stores hold records and primary keys; indexes provide alternate lookup paths; version upgrades require migration handling; transactions are atomic and should remain short; browser storage can be quota-limited or evicted; persistent storage may be requested but is not guaranteed.
+
+Offline commands need an owner, expiry/retention policy, retry policy, idempotency key and conflict resolution. TanStack Query remains the remote-data cache. IndexedDB is for deliberate local persistence; do not mirror every remote response into a second cache by default.
+
+### Native IndexedDB shape
+
+~~~ts
+const openRequest = indexedDB.open('codexveer-notes', 1);
+
+openRequest.onupgradeneeded = () => {
+  const database = openRequest.result;
+  if (!database.objectStoreNames.contains('drafts')) {
+    database.createObjectStore('drafts', { keyPath: 'id' });
+  }
+};
+
+openRequest.onsuccess = () => {
+  const database = openRequest.result;
+  const transaction = database.transaction('drafts', 'readwrite');
+  transaction.objectStore('drafts').put({
+    id: 'draft-1',
+    title: 'Offline note',
+    updatedAt: new Date().toISOString(),
+  });
+  transaction.oncomplete = () => database.close();
+};
+~~~
+
+The snippet demonstrates the transaction shape; production code must also handle request errors, transaction aborts, blocked upgrades, connection closure, validation and migration tests. A native helper should expose typed operations rather than leaking IDB request/event mechanics into React components.
+
+### Optional Dexie layer
+
+Dexie is an optional wrapper when schema declarations, transactions and live queries materially simplify the application. Keep it inside the offline-storage laboratory; it is not part of the starter.
+
+~~~ts
+import Dexie, { type EntityTable } from 'dexie';
+
+interface Draft {
+  id: string;
+  title: string;
+  updatedAt: string;
+}
+
+class OfflineDatabase extends Dexie {
+  drafts!: EntityTable<Draft, 'id'>;
+
+  constructor() {
+    super('codexveer-offline');
+    this.version(1).stores({ drafts: 'id, updatedAt' });
+  }
+}
+
+export const offlineDb = new OfflineDatabase();
+~~~
+
+Do not make Dexie live queries a second server cache. Observe local drafts/local-first records; invalidate or reconcile remote queries through the canonical API.
+
+**Practical laboratory:** [L08 — IndexedDB and offline persistence](../../../../labs/react-vite/workbench/README.md#lab-08-indexeddb-and-offline-data).
+
+## 22.2 Service workers, Workbox and PWA architecture
+
+A service worker is a separately running browser script with its own lifecycle. It can intercept network requests and manage Cache Storage, but it can also serve stale or private data if caching rules are careless. Add one only after defining the offline product requirement.
+
+~~~mermaid
+flowchart TD
+  A["Vite production build"] --> B["Hashed static assets and HTML"]
+  B --> C["Service worker install"]
+  C --> D["Precache approved app-shell assets"]
+  D --> E["Activation and old-cache cleanup"]
+  E --> F["Navigation or asset request"]
+  F --> G{"Request type and cache policy"}
+  G -->|Static versioned asset| H["Cache-first or precache"]
+  G -->|Public changing resource| I["Stale-while-revalidate if appropriate"]
+  G -->|Private API or mutation| J["Network only; no generic shared cache"]
+  H --> K["Response"]
+  I --> K
+  J --> K
+~~~
+
+| Resource | Candidate strategy | Guardrail |
+|---|---|---|
+| Hashed build assets | Precache/cache-first | Content hash changes on content change; clean obsolete cache generations |
+| Navigation document | Network-first with safe cached fallback, or framework-specific strategy | Avoid pinning users to HTML that references deleted chunks |
+| Public, slowly changing image/font | Cache-first or stale-while-revalidate | Set bounded cache size/age |
+| Public API GET | Network-first or stale-while-revalidate only after privacy review | Cache key, auth variation, expiry and invalidation must be explicit |
+| Authenticated/private API | Network-only by default | Avoid cross-session data exposure through shared caches |
+| POST/PUT/PATCH/DELETE | Network-only | Never replay blindly; mutation retry requires idempotency and conflict contracts |
+
+Workbox provides service-worker precaching and runtime caching strategies. The current vite-plugin-pwa 2.0.0 package includes Vite 8 in its peer dependency range and requires Node 20.19.0 or newer; its React integration provides a registration helper. Verify exact package metadata when upgrading, and add it only to the optional PWA lab. The plugin and Workbox libraries have their own licences and transitive dependency requirements.
+
+For a custom service worker, Workbox injectManifest lets the application own its worker logic while the plugin injects the precache manifest. Keep the update UI deliberate: tell users when a new version is ready, avoid replacing a page during an unsaved workflow, and prevent reload loops.
+
+### PWA acceptance test
+
+1. Run a production build and preview it over localhost/HTTPS; a development-server success is not proof that the production worker is correct.
+2. Inspect service-worker registration and Cache Storage in browser DevTools.
+3. Load the app online once, then disable the network and test only the flows promised to work offline.
+4. Verify that private API responses and mutations are not accidentally cached or replayed.
+5. Publish a new build while an old tab remains open; test update notification and stale-chunk recovery.
+6. Test logout and shared-device behaviour; remove user-specific data from application-controlled stores where policy requires it.
+
+**Practical laboratory:** [L09 — Workbox and offline app shell](../../../../labs/react-vite/workbench/README.md#lab-09-workbox-and-pwa).
 
 # 23. Forms, imports, exports and operational UX {#ch-23}
 
