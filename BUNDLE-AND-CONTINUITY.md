@@ -24,10 +24,11 @@ The website source is `website/`; canonical Markdown remains in the root folders
 
 - Canonical React + Vite frontend starter: `starters/react-vite/`.
 - Astro + Starlight portal: `website/`.
-- Reserved future engineering domain packs: `08-future-domains/`.
+- Backend Engineering foundation and proposed Fastify starter: `08-future-domains/backend/`.
+- Other reserved future engineering domains: `08-future-domains/`.
 - Reusable template for opening a domain: `05-templates/domain-pack/`.
 
-The frontend starter deliberately does not choose a backend, database or hosting provider. Source being present does not mean dependency installation, build or deployment has been verified.
+The frontend starter deliberately does not choose a backend, database or hosting provider. The backend pack now has a proposed Node + Fastify proof of concept with in-memory data; it does not choose a database, identity provider or hosting platform and is not an approved company-wide stack.
 
 ## Quality commands
 
@@ -36,6 +37,7 @@ node scripts/check-links.mjs
 node scripts/sync-website-content.mjs
 cd website && pnpm install --frozen-lockfile && pnpm build
 cd ../starters/react-vite && pnpm install --frozen-lockfile && pnpm typecheck && pnpm lint && pnpm test:run && pnpm build
+cd ../../08-future-domains/backend/starters/node-fastify && pnpm install --frozen-lockfile && pnpm typecheck && pnpm lint && pnpm test:run && pnpm build
 ```
 
 For Playwright, install Chromium with `pnpm exec playwright install chromium` and run `pnpm test:e2e`.
