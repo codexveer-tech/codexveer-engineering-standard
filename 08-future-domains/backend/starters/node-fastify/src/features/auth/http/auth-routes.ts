@@ -49,7 +49,7 @@ export const authRoutes: FastifyPluginAsync<AuthRouteOptions> = async (fastify, 
       return reply.code(200).send({ user: result.user });
     }
     if (!result.refreshToken) throw new AppError(500, 'SESSION_CREATION_FAILED', 'The session could not be created.');
-    return reply.code(200).send({ user: result.user, accessToken: result.credential, refreshToken: result.refreshToken });
+    return reply.code(200).send({ user: result.user, accessToken: result.credential, refreshToken: result.refreshToken } as never);
   });
 
   app.get('/auth/me', { schema: { response: { 200: UserResponseSchema, 401: ErrorSchema } } }, async (request, reply) => {
