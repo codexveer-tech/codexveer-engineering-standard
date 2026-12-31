@@ -40,16 +40,14 @@ jobs:
         env:
           DATABASE_URL: postgresql://codexveer:local-only@127.0.0.1:5432/codexveer
         run: pnpm db:generate
-      - name: Export generated database files for commit
-        working-directory: 08-future-domains/backend/starters/node-fastify
-        shell: bash
-        run: |
-          set -euo pipefail
-          for file in pnpm-lock.yaml $(find src/db/migrations -maxdepth 2 -type f | sort); do
-            printf 'DB_ARTIFACT_B64:%s:' "$file"
-            base64 -w0 "$file"
-            printf '\\n'
-          done
+      - name: Upload generated database files for commit
+        uses: actions/upload-artifact@v4
+        with:
+          name: database-bootstrap-artifacts
+          path: |
+            08-future-domains/backend/starters/node-fastify/pnpm-lock.yaml
+            08-future-domains/backend/starters/node-fastify/src/db/migrations
+          retention-days: 7
       - name: Typecheck
         working-directory: 08-future-domains/backend/starters/node-fastify
         run: pnpm typecheck
