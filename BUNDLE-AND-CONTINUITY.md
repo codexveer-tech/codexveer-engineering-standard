@@ -24,20 +24,22 @@ The website source is `website/`; canonical Markdown remains in the root folders
 
 - Canonical React + Vite frontend starter: `starters/react-vite/`.
 - Astro + Starlight portal: `website/`.
-- Backend Engineering foundation and proposed Fastify starter: `08-future-domains/backend/`.
-- Other reserved future engineering domains: `08-future-domains/`.
+- Backend Engineering: `03-architecture-decisions/0005-backend-architecture.md`, `01-cookbooks/backend/node-fastify/` and `starters/node-fastify/`.
+- Database Engineering: `03-architecture-decisions/0006-database-default-postgresql.md`, `03-architecture-decisions/0007-database-mongodb-alternative.md` and `01-cookbooks/database/`.
+- Reserved, not-yet-accepted engineering domains: `08-future-domains/`.
 - Reusable template for opening a domain: `05-templates/domain-pack/`.
 
-The frontend starter deliberately does not choose a backend, database or hosting provider. The backend pack now has a proposed Node + Fastify proof of concept with in-memory data; it does not choose a database, identity provider or hosting platform and is not an approved company-wide stack.
+The frontend starter deliberately does not choose a backend, database or hosting provider. The backend starter follows accepted ADR-0005 and persists to PostgreSQL under ADR-0006; identity provider and hosting remain undecided.
 
 ## Quality commands
 
 ```bash
+node scripts/verify.mjs   # everything below, in parallel
 node scripts/check-links.mjs
 node scripts/sync-website-content.mjs
 cd website && pnpm install --frozen-lockfile && pnpm build
 cd ../starters/react-vite && pnpm install --frozen-lockfile && pnpm typecheck && pnpm lint && pnpm test:run && pnpm build
-cd ../../08-future-domains/backend/starters/node-fastify && pnpm install --frozen-lockfile && pnpm typecheck && pnpm lint && pnpm test:run && pnpm build
+cd ../node-fastify && pnpm install --frozen-lockfile && pnpm typecheck && pnpm lint && pnpm test:run && pnpm build
 ```
 
 For Playwright, install Chromium with `pnpm exec playwright install chromium` and run `pnpm test:e2e`.

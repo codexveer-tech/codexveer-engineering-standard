@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0 — 2027-01-01
+
+- Promoted Backend and Database Engineering out of `08-future-domains/` into the top-level folders. Document content is unchanged apart from paths and ADR numbers.
+- Put all ADRs in one global sequence: Backend ADR-0001/0002 became ADR-0004/0005, Database ADR-0001/0002 became ADR-0006/0007.
+- Moved the Node + Fastify starter to `starters/node-fastify/`.
+- Rewrote the root README as a full-stack navigation page with a domain index and diagrams.
+- Aligned the source-of-truth order everywhere: ADR, standard, cookbook, starter, companion.
+- Replaced four workflows with one `CI` workflow that runs only the areas a pull request changes, and added `scripts/verify.mjs` to run the same gates locally.
+
 ## 0.4.0 — 2027-01-01
 
 - Added ADR-0002 as the controlling React + Vite frontend architecture decision and marked ADR-0001 superseded without changing its body.

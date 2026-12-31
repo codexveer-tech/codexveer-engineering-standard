@@ -1,4 +1,4 @@
-# Database ADR-0001: PostgreSQL Default
+# Database ADR-0006: PostgreSQL Default
 
 **Status:** Accepted  
 **Decision date:** 1 January 2027  
@@ -106,7 +106,7 @@ The backend owns repository ports. PostgreSQL/Drizzle implementations live in th
 
 ## Alternative
 
-MongoDB is a documented alternative. See [Database ADR-0002](0002-mongodb-alternative.md) for election criteria and the MongoDB stack.
+MongoDB is a documented alternative. See [Database ADR-0007](0007-database-mongodb-alternative.md) for election criteria and the MongoDB stack.
 
 ## Consequences
 

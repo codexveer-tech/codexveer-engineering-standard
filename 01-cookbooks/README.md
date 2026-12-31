@@ -1,0 +1,10 @@
+# Cookbooks
+
+Implementation guides by domain. Each normative guide sits beneath its ADR; companions are educational only.
+
+| Domain | Cookbook | Controlling decision |
+|---|---|---|
+| Frontend (React + Vite) | [frontend/react-vite](frontend/react-vite/README.md) | [ADR-0002](../03-architecture-decisions/0002-frontend-architecture.md) |
+| Frontend (Next.js) | [frontend/nextjs](frontend/nextjs/README.md) | [ADR-0003](../03-architecture-decisions/0003-frontend-nextjs.md) |
+| Backend (Node + Fastify) | [backend/node-fastify](backend/node-fastify/README.md) | [ADR-0005](../03-architecture-decisions/0005-backend-architecture.md) |
+| Database | [database](database/README.md) | [ADR-0006](../03-architecture-decisions/0006-database-default-postgresql.md), [ADR-0007](../03-architecture-decisions/0007-database-mongodb-alternative.md) |

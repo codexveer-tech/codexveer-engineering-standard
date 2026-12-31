@@ -1,0 +1,9 @@
+# Backend API Contract Reference
+
+This file is a navigation pointer, not a separate implementation standard.
+
+- [Backend ADR-0005](../03-architecture-decisions/0005-backend-architecture.md) controls the four frozen authentication endpoints, error bodies, cookie/bearer modes, CSRF and CORS behaviour.
+- [ADR-0002](../03-architecture-decisions/0002-frontend-architecture.md) and [ADR-0003](../03-architecture-decisions/0003-frontend-nextjs.md) define the matching frontend side; see the [frontend API boundary](frontend-api-boundary.md).
+- The [Node + Fastify starter](../starters/node-fastify/README.md) implements the contract and lists its routes.
+
+Cross-service API governance (REST, GraphQL, webhooks, events) is not yet standardised. It is reserved in the [API architecture domain](../08-future-domains/api/README.md).

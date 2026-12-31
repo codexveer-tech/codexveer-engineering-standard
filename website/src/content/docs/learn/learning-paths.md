@@ -29,6 +29,6 @@ Task specification, repository instructions, bounded agent work, diff review, te
 
 ## Backend engineering
 
-The Backend Engineering domain has started with a service fundamentals path and a proposed proof of concept.
+The Backend Engineering domain has a service fundamentals path and exercises built around the Node + Fastify starter.
 
-[Open the backend learning path](https://github.com/codexveer-tech/codexveer-engineering-standard/blob/main/08-future-domains/backend/learning/learning-path.md).
+[Open the backend learning path](https://github.com/codexveer-tech/codexveer-engineering-standard/blob/main/04-learning-resources/learning-paths/backend-engineering.md).

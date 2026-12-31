@@ -35,6 +35,8 @@ Use this template when opening a new engineering domain such as backend, databas
 
 Do not create empty implementation files simply to fill this shape. Use the folder plan to scope work; add chapters when the topic is ready to teach or apply.
 
+Draft a new domain under `08-future-domains/<domain>/`. Once its ADR is accepted, promote the content into the top-level folders as described in [Future Engineering Domains](../../08-future-domains/README.md#promotion).
+
 ## Domain proposal
 
 - Problem and users:

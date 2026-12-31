@@ -1,0 +1,118 @@
+# One workflow, run once per pull request update. The docs job always runs and
+# decides which other areas changed; everything else is skipped at no cost.
+# Run the same gates locally first: node scripts/verify.mjs
+name: CI
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docs:
+    name: Docs and change detection
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      areas: ${{ steps.areas.outputs.areas }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The pull request merge commit and its base, enough for a diff.
+          fetch-depth: 2
+      - name: Detect changed areas
+        id: areas
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
+        run: |
+          areas="$(node scripts/verify.mjs --list-areas $BASE)"
+          echo "areas=$areas" | tee -a "$GITHUB_OUTPUT"
+      - name: Test repository scripts
+        run: node --test scripts/check-links.test.mjs scripts/verify.test.mjs
+      - name: Check Markdown links and anchors
+        run: node scripts/check-links.mjs
+
+  website:
+    name: Website build
+    needs: docs
+    if: contains(fromJSON(needs.docs.outputs.areas), 'website')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-project
+        with:
+          directory: website
+      - run: pnpm build
+        working-directory: website
+
+  frontend:
+    name: React + Vite starter
+    needs: docs
+    if: contains(fromJSON(needs.docs.outputs.areas), 'frontend')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: starters/react-vite
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-project
+        with:
+          directory: starters/react-vite
+      - run: pnpm tsc -b
+      - run: pnpm lint
+      - run: pnpm test
+      # analyze runs the full production build with the bundle report enabled.
+      - run: pnpm analyze && test -f dist/stats.html
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
+      - run: pnpm exec playwright test
+
+  backend:
+    name: Node + Fastify starter
+    needs: docs
+    if: contains(fromJSON(needs.docs.outputs.areas), 'backend')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: starters/node-fastify
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-project
+        with:
+          directory: starters/node-fastify
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm build
+
+  labs:
+    name: React + Vite workbench
+    needs: docs
+    if: contains(fromJSON(needs.docs.outputs.areas), 'labs')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: labs/react-vite/workbench
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-project
+        with:
+          directory: labs/react-vite/workbench
+          node-version: "24"
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm test:run
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
+      - run: pnpm test:e2e

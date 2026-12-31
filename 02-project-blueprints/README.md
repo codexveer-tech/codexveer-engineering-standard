@@ -10,6 +10,10 @@ Blueprints describe product problems, users, domain boundaries, acceptance crite
 - [CRM](crm/README.md)
 - [AI platform](ai-platform/README.md)
 
+## Backend service shapes
+
+- [Backend blueprints](backend/README.md) — modular monolith HTTP API and asynchronous worker.
+
 ## Frontend architecture source
 
 For any React + Vite implementation in a blueprint, follow [ADR-0002](../03-architecture-decisions/0002-frontend-architecture.md) and its two canonical guides. Do not duplicate frontend stack rules in individual blueprints.

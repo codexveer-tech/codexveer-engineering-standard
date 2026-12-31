@@ -1,12 +1,12 @@
 # Production-Ready PostgreSQL + Drizzle Guide
 
 **Status:** Normative default-engine implementation guide  
-**Precedence:** Database ADR-0001 > [Database cookbook shared rules](README.md) > this guide.  
+**Precedence:** Database ADR-0006 > [Database cookbook shared rules](README.md) > this guide.  
 **Default:** PostgreSQL 18.x with Drizzle ORM and node-postgres through @fastify/postgres.
 
 ## 1. Purpose and baseline
 
-This guide implements Database ADR-0001. The default stack is PostgreSQL 18.x, Drizzle ORM using its node-postgres adapter, pg through Fastify's @fastify/postgres plugin, Drizzle Kit migrations, Vitest and Testcontainers.
+This guide implements Database ADR-0006. The default stack is PostgreSQL 18.x, Drizzle ORM using its node-postgres adapter, pg through Fastify's @fastify/postgres plugin, Drizzle Kit migrations, Vitest and Testcontainers.
 
 PostgreSQL 19 is the newest major release as of January 2027. The repository deliberately retains PostgreSQL 18.x as the requested compatibility baseline; PostgreSQL 18 remains supported. Before starting a new long-lived production project, review the PostgreSQL versioning policy and record a major-version decision rather than silently changing this default.
 
@@ -285,7 +285,7 @@ Use statement_timeout and idle_in_transaction_session_timeout appropriate to ser
 
 ## 18. Related database decisions
 
-MongoDB is not a runtime fallback or automatic read store. A project that meets the criteria must use the election mechanism in [Database ADR-0002](../decisions/0002-mongodb-alternative.md) and the [MongoDB Alternative Guide](MongoDB%20Alternative%20Guide.md). This guide remains the default implementation path otherwise.
+MongoDB is not a runtime fallback or automatic read store. A project that meets the criteria must use the election mechanism in [Database ADR-0007](../../03-architecture-decisions/0007-database-mongodb-alternative.md) and the [MongoDB Alternative Guide](MongoDB%20Alternative%20Guide.md). This guide remains the default implementation path otherwise.
 
 ## 19. Decisions log
 
@@ -300,5 +300,5 @@ MongoDB is not a runtime fallback or automatic read store. A project that meets 
 | Session key | SHA-256 hash of opaque random identifier | Auth/security contract changes |
 | Deletion | Hard delete + audit | Regulation/recovery/product lifecycle requirement |
 | RLS | Situational, not universal | Shared multi-tenant table/security review |
-| MongoDB | Documented alternative; project ADR required | Evidence satisfies ADR-0002 criteria |
+| MongoDB | Documented alternative; project ADR required | Evidence satisfies ADR-0007 criteria |
 

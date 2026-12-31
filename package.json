@@ -4,11 +4,13 @@
   "private": true,
   "description": "Codexveer engineering standards, cookbooks, blueprints, learning resources, references and starter foundations.",
   "scripts": {
+    "verify": "node scripts/verify.mjs",
+    "verify:changed": "node scripts/verify.mjs --changed",
     "check:links": "node scripts/check-links.mjs",
     "website:sync": "node scripts/sync-website-content.mjs",
     "website:dev": "pnpm --dir website dev",
     "website:build": "pnpm --dir website build",
-    "starter:dev": "pnpm --dir starters/react-vite dev",
-    "starter:verify": "pnpm --dir starters/react-vite typecheck && pnpm --dir starters/react-vite lint && pnpm --dir starters/react-vite test:run && pnpm --dir starters/react-vite build"
+    "frontend:dev": "pnpm --dir starters/react-vite dev",
+    "backend:dev": "pnpm --dir starters/node-fastify dev"
   }
 }
