@@ -47,6 +47,8 @@ React + Vite is an active frontend domain. Its complete mandatory architecture i
 
 Next.js is a separate framework option when requirements justify server rendering, public SEO/metadata, server components or integrated server capabilities. A Next.js project follows its own routing and rendering conventions. Evaluate product requirements and deployment boundaries before selecting a framework.
 
+The accepted Next.js 16.5.x App Router delta is recorded in [ADR-0003](03-architecture-decisions/0003-frontend-nextjs.md), with a short entry point in `01-cookbooks/frontend/nextjs/README.md`. ADR-0003 shares the backend authentication and API contract with ADR-0002.
+
 A mixed public website and authenticated workspace may be separate applications or one framework if shared requirements make that simpler. Choose based on rendering, ownership, deployment, security and maintenance boundaries—not popularity.
 
 ### 4.3 Explicitly outside the frontend standard
@@ -84,7 +86,7 @@ The starter uses in-memory data and intentionally does not choose a database, OR
 
 ## 5. Frontend source of truth
 
-[ADR-0002](03-architecture-decisions/0002-frontend-architecture.md) is the controlling record for the React + Vite frontend. Its §19 Decisions log governs implementation. The Architecture Guide is normative; the companion is educational only. Do not duplicate frontend stack, routing, state, API, folder, UI or testing rules here. Project-specific exceptions must follow repository governance and the ADR process.
+[ADR-0002](03-architecture-decisions/0002-frontend-architecture.md) controls the primary React + Vite architecture. [ADR-0003](03-architecture-decisions/0003-frontend-nextjs.md) controls the secondary Next.js 16.5.x App Router delta and shares the backend contract with ADR-0002. The React + Vite Architecture Guide is normative for its framework; the Runtime and Distributed Front-End Engineering Practices companion is educational only. Do not duplicate frontend stack rules here. Project-specific exceptions must follow repository governance and the ADR process.
 
 ## 6. Keep four document types distinct
 
@@ -109,7 +111,7 @@ The two canonical guides and ADR-0002 replace the former React + Vite Masterbook
 
 ### 8.2 Canonical React + Vite starter
 
-The starter is being reconstructed from scratch against ADR-0002. It demonstrates the approved authentication/session contract and a protected dashboard. The lockfile must be regenerated, then clean install, typecheck, lint, coverage, production build, analyzer, boundary checks and Playwright verification must pass before it is treated as complete.
+The canonical React + Vite starter is on `main`. PR #6 merged after its product checks (frozen install, typecheck, lint, 70% coverage, production build, analyzer and Playwright login journey), documentation checks and advanced-workbench checks passed. ADR-0003 is the Next.js 16.5.x reference; a Next.js starter remains deliberately deferred until a real project arrives.
 
 ### 8.3 Public documentation portal
 
@@ -154,19 +156,16 @@ Never commit API keys, tokens, credentials, private keys, client personal data, 
 ### Published on main
 
 - Repository foundation, governance, portal navigation and backend-domain foundation remain in place.
-- ADR-0002 is committed on `main` and is the controlling React + Vite architecture record.
-- ADR-0001 is retained with its body unchanged and marked superseded.
-- The starter reconstruction and two canonical guide copies are on the separate `frontend/react-vite-architecture` working branch and are not merged.
+- ADR-0002 is committed on `main` and controls the React + Vite architecture.
+- The React + Vite starter reconstruction and canonical guides are merged on `main`. PR #6 passed product checks, documentation checks and advanced-workbench checks before merge.
+- Backend Engineering remains a separate active workstream. Node 26 + Fastify 5 is still a proposed proof of concept, not an approved company-wide backend stack.
 
-### Pending on the working branch
+### Current frontend boundary
 
-- Regenerate `starters/react-vite/pnpm-lock.yaml` from the new package manifest.
-- Run every verification command in ADR-0002, including boundary-violation checks, Playwright login, POST 401 body replay, cookie 204 handling, deep-link fallback and hidden source-map checks.
-- Complete the repository-wide content alignment and verify the website source synchronization.
-- Re-run CI on the final candidate commit using frozen pnpm installs.
+- React + Vite remains the primary baseline for client-driven authenticated applications.
+- Next.js 16.5.x is the secondary framework when rendering/SEO requirements justify it; ADR-0003 records its App Router, server/client component, data-access, proxy and shared backend contract.
+- Do not create a Next.js starter until a real project pins its runtime, hosting, cookie, caching and rendering requirements.
 
-### Verification status
+### Next workstream
 
-No clean install, typecheck, lint, test, build, bundle analysis or Playwright result is claimed for the reconstructed starter. The available environment did not provide pnpm and could not reach the package registry. Recheck GitHub Actions on the candidate commit after the lockfile is regenerated.
-
-The backend starter and its decision record remain in a separate domain. Do not modify `08-future-domains/backend/decisions/` as part of this frontend adoption.
+The frontend fast-path documentation closes after the ADR, short cookbook, pointer alignment and website source synchronization are verified. The next active workstream is the backend foundation under `08-future-domains/backend/`. Read its proposed technology comparison and ADR before changing it; no database, identity provider, hosting or observability vendor is implied.

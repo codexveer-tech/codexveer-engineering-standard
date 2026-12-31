@@ -6,11 +6,11 @@
 | CRM / ERP | React + Vite | Dense interaction and operational workspace |
 | Admin panel | React + Vite | Application-oriented interface |
 | SaaS product | React + Vite by default | Rich client-side workflows; assess public pages separately |
-| Public SEO-focused website | Next.js | Rendering and metadata capabilities |
-| Content-heavy public platform | Next.js | Server rendering and content composition |
+| Public SEO-focused website | Next.js 16.5.x | App Router, server rendering and metadata |
+| Content-heavy public platform | Next.js 16.5.x | Server rendering and content composition |
 | Public site + staff workspace | Separate Next.js and Vite apps, or Next.js if shared requirements justify it | Choose deployment and rendering boundaries deliberately |
 | AI dashboard | React + Vite | Interactive application and streaming UI |
-| SSR-required application | Next.js | Framework rendering requirements |
+| SSR-required application | Next.js 16.5.x | Framework rendering requirements |
 
 ## Kickoff questions
 
@@ -22,3 +22,5 @@
 6. Are deployment, security and operational boundaries clear?
 
 React + Vite is the default, not a rule to ignore requirements. Next.js is the secondary React framework when requirements justify it. Do not choose a framework solely because it is popular.
+
+Implementation authority: [ADR-0002 — React + Vite Frontend Architecture](../03-architecture-decisions/0002-frontend-architecture.md) and [ADR-0003 — Next.js Frontend Architecture](../03-architecture-decisions/0003-frontend-nextjs.md). Next.js target: 16.5.x (Active LTS).

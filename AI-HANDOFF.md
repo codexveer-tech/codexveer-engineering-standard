@@ -19,17 +19,21 @@ Before editing, inspect current main, file tree, commits, issues/PRs and the lat
 - Branch: `main`
 - Owner: `@codexveer-tech`
 - Mission: public non-confidential engineering standards and learning system.
-- Current technical domains: frontend baseline (React + Vite primary; Next.js secondary where justified) and Backend Engineering foundation (proposed Node + Fastify proof of concept; owner approval pending).
+- Current technical domains: frontend baseline (React + Vite primary; Next.js 16.5.x secondary when justified, governed by ADR-0003) and Backend Engineering foundation (proposed Node + Fastify proof of concept; owner approval pending).
 - Documentation website paths: Explore, Learn, Engineering, Reference.
 
 ## React + Vite frontend source of truth
 
 All React + Vite architecture decisions are controlled by [ADR-0002](03-architecture-decisions/0002-frontend-architecture.md) and the two canonical documents in `01-cookbooks/frontend/react-vite/`. The Architecture Guide is normative; the Runtime and Distributed Front-End Engineering Practices companion is educational only. Do not restate, expand or infer the stack from this handoff.
+## Next.js frontend source of truth
+
+Next.js is the secondary React framework, selected only when the product needs server rendering, public SEO/metadata or integrated server capabilities. Follow [ADR-0003](03-architecture-decisions/0003-frontend-nextjs.md) and `01-cookbooks/frontend/nextjs/README.md`; the repository target is Next.js 16.5.x, App Router, `src/proxy.ts` and named `proxy` export. ADR-0003 is a delta over ADR-0002 and shares the auth/API contract. No Next.js starter or deferred learning/troubleshooting/migration pack exists yet; do not create one before a real project pins the constraints. The frontend fast-path reference closes with ADR-0003, the cookbook, pointer alignment and generated website-source synchronization.
+
 
 ## Current repository shape
 
 - `00-approved-standards/`: authoritative policy.
-- `01-cookbooks/`: the two canonical React + Vite architecture guides; ADR-0002 controls their authority and precedence.
+- `01-cookbooks/`: the two canonical React + Vite guides plus the short Next.js reference; ADR-0002 and ADR-0003 control their respective authority and precedence.
 - `02-project-blueprints/`: product-specific starting approaches.
 - `03-architecture-decisions/`: rationale, consequences and review triggers.
 - `04-learning-resources/`: source references and learning paths.
@@ -38,7 +42,7 @@ All React + Vite architecture decisions are controlled by [ADR-0002](03-architec
 - `07-reference/`: API boundary, checklists, troubleshooting and migration guides.
 - `08-future-domains/backend/`: active backend foundation with principles, cookbook, blueprints, learning/reference material and proposed Fastify starter; Fastify is not approved as a company-wide default.
 - Other `08-future-domains/` packs: database/API/DevOps/AI/system-design/security/mobile remain reserved; no technology choices approved.
-- `starters/react-vite/`: clean auth/dashboard starter reconstruction; until the regenerated lockfile and all verification gates pass, treat it as unverified.
+- `starters/react-vite/`: canonical auth/dashboard starter on `main`; PR #6 merged after product, documentation and advanced-workbench checks passed. No Next.js starter exists yet.
 - `website/`: Astro + Starlight documentation website source with four-path navigation.
 - `docs/`: repository navigation and portal information-architecture diagram.
 - `scripts/`: Markdown link validation and website source sync.
@@ -49,7 +53,7 @@ All React + Vite architecture decisions are controlled by [ADR-0002](03-architec
 - `website/src/content/docs/source/` is generated; never edit it directly.
 - Update audience pages by linking to canonical sources, not by duplicating technical policy.
 - The portal source is committed, but static build/deployment must be independently verified.
-- The starter source is committed, but lockfile/install/tests/build/browser verification remain required.
+- The React + Vite starter is committed on `main`; PR #6 passed its required product, documentation and advanced-workbench checks before merge. A Next.js starter is deliberately deferred.
 
 ## Backend and future domains
 
