@@ -111,6 +111,10 @@ export class ApiService {
     return this.client.delete(url, options).json<T>();
   }
 
+  async getEmpty(url: string): Promise<void> {
+    await this.client.get(url);
+  }
+
   async postEmpty(url: string, body?: unknown): Promise<void> {
     await this.client.post(url, body === undefined ? undefined : { json: body });
   }

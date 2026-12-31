@@ -95,6 +95,36 @@ jobs:
       - run: pnpm test
       - run: pnpm build
 
+  fullstack:
+    name: Sign-in across both starters
+    needs: docs
+    if: contains(fromJSON(needs.docs.outputs.areas), 'fullstack')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:18.7-alpine
+        env:
+          POSTGRES_USER: codexveer
+          POSTGRES_PASSWORD: change-me
+          POSTGRES_DB: codexveer
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U codexveer" --health-interval 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: starters/react-vite
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-project
+        with:
+          directory: starters/react-vite
+      - run: pnpm install --frozen-lockfile
+        working-directory: starters/node-fastify
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
+      - run: pnpm test:fullstack
+
   labs:
     name: React + Vite workbench
     needs: docs

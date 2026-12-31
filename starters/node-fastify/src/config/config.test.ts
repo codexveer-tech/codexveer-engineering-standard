@@ -7,7 +7,7 @@ describe('readConfig', () => {
     const blankSecret = readConfig({ CSRF_SECRET: '' });
     expect(config).toMatchObject({
       host: '127.0.0.1',
-      port: 3000,
+      port: 4000,
       logLevel: 'info',
       authMode: 'cookie',
       demoEmail: 'demo@codexveer.dev',

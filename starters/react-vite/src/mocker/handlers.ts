@@ -8,6 +8,7 @@ const user = {
 };
 
 export const handlers = [
+  http.get("http://localhost:4000/api/auth/csrf", () => new HttpResponse(null, { status: 204 })),
   http.post("http://localhost:4000/api/auth/login", () =>
     HttpResponse.json({ user }),
   ),

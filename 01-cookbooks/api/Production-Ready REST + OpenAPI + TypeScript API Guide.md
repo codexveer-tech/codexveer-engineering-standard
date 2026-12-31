@@ -14,7 +14,7 @@ Service structure and framework rules are in the [backend guide](../backend/node
 ## 2. Versioning
 
 - Mount application routes with the prefix `/api/v1`. Route files use paths without it.
-- Clients put the prefix in their base URL, with a trailing slash: `http://localhost:3000/api/v1/`.
+- Clients put the prefix in their base URL, with a trailing slash: `http://localhost:4000/api/v1/`.
 - Health endpoints stay unversioned.
 - Adding an optional field or endpoint is compatible. Removing, renaming, retyping or newly requiring one is breaking and needs `/api/v2/`.
 

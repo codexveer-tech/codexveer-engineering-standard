@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1 — 2027-01-01
+
+- Fixed the React starter being unable to sign in to the backend starter: it now requests the CSRF cookie before login.
+- The backend starter listens on port 4000 and allows the frontend's port 3000.
+- Malformed JSON and non-UUID ids return 400. CORS allows `Idempotency-Key` and exposes rate-limit headers.
+- Added a sign-in test that runs both starters together.
+
 ## 0.6.0 — 2027-01-01
 
 - Accepted API ADR-0008 (REST and OpenAPI 3.1) and ADR-0009 (protocol alternatives), with an API cookbook and standard.

@@ -16,7 +16,7 @@ pnpm db:migrate
 pnpm dev
 ```
 
-The server listens on `127.0.0.1:3000`. Node loads the local `.env` file through its built-in `--env-file-if-exists` option.
+The server listens on `127.0.0.1:4000`. Node loads the local `.env` file through its built-in `--env-file-if-exists` option.
 
 Local-only demo credentials are set in `.env.example`:
 
@@ -60,7 +60,7 @@ Both modes use opaque server-side credentials, not JWT. Access tokens expire aft
 
 ## Routes
 
-Application routes are served under `/api/v1`, so clients use the base URL `http://localhost:3000/api/v1/`. Health and `/openapi.json` are unversioned. Auth paths described above are relative to that base.
+Application routes are served under `/api/v1`, so clients use the base URL `http://localhost:4000/api/v1/`. Health and `/openapi.json` are unversioned. Auth paths described above are relative to that base.
 
 | Method | Path | Purpose |
 |---|---|---|

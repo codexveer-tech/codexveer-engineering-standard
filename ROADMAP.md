@@ -127,7 +127,7 @@ DevOps/cloud, AI engineering, system design, security/observability and mobile/d
 
 - [x] Accept ADR-0008 and ADR-0009 and publish the API cookbook.
 - [x] Generate the starter specification, add contract tests and serve under `/api/v1/`.
-- [ ] Return 400, not 500, for malformed JSON and non-UUID ids.
+- [x] Return 400, not 500, for malformed JSON and non-UUID ids.
 - [ ] Implement pagination and idempotency keys when an endpoint needs them.
 
 ## Execution rules

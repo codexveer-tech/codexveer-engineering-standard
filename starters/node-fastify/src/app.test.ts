@@ -288,5 +288,7 @@ describe('PostgreSQL-backed Fastify application', () => {
     expect(allowed.headers['access-control-allow-credentials']).toBe('true');
     expect(denied.statusCode).toBe(403);
     expect(denied.headers['access-control-allow-origin']).toBeUndefined();
+    expect(allowed.headers['access-control-allow-headers']).toContain('Idempotency-Key');
+    expect(allowed.headers['access-control-expose-headers']).toContain('Retry-After');
   });
 });
