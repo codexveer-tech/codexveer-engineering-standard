@@ -33,6 +33,7 @@ export default defineConfig({
           { label: 'Architecture', link: '/engineering/architecture/' },
           { label: 'Implementation', link: '/engineering/implementation/' },
           { label: 'Trade-offs and decisions', link: '/engineering/trade-offs/' },
+          { label: 'Backend Engineering', link: '/engineering/backend/' },
           { label: 'React + Vite Masterbook', link: '/engineering/react-vite/' },
           { label: 'Canonical React + Vite starter', link: '/engineering/react-vite-starter/' },
         ]},
