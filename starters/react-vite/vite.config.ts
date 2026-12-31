@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
+import { visualizer } from "rollup-plugin-visualizer";
 import { defineConfig, loadEnv, type PluginOption } from "vite";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
@@ -12,57 +13,16 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, root);
   const plugins: PluginOption[] = [tanstackRouter(), react(), tailwindcss()];
 
-  if (mode === "development" && env.VITE_DEV_INSPECT === "true") {
-    plugins.push({
-      name: "optional-vite-plugin-inspect-loader",
-      async config() {
-        const { default: inspect } = await import("vite-plugin-inspect");
-        return { plugins: [inspect()] };
-      },
-    });
-  }
-
-  const checkTypeScript = env.VITE_TSC_DEV_CHECK === "true";
-  const checkEslint = env.VITE_ESLINT_DEV_CHECK === "true";
-  if (mode === "development" && (checkTypeScript || checkEslint)) {
-    plugins.push({
-      name: "optional-vite-plugin-checker-loader",
-      async config() {
-        const { default: checker } = await import("vite-plugin-checker");
-        return {
-          plugins: [
-            checker({
-              typescript: checkTypeScript,
-              eslint: checkEslint
-                ? { lintCommand: 'eslint "./src/**/*.{ts,tsx}"' }
-                : undefined,
-            }),
-          ],
-        };
-      },
-    });
-  }
-
   if (process.env.ANALYZE === "true") {
-    // The analyzer is loaded by the npm script, so this branch remains synchronous.
-    // Keeping the plugin import here is intentionally avoided in config evaluation.
-    plugins.push({
-      name: "bundle-visualizer-loader",
-      async config() {
-        const { visualizer } = await import("rollup-plugin-visualizer");
-        return {
-          plugins: [
-            visualizer({
-              filename: "dist/stats.html",
-              template: "treemap",
-              gzipSize: true,
-              brotliSize: true,
-              open: false,
-            }),
-          ],
-        };
-      },
-    });
+    plugins.push(
+      visualizer({
+        filename: "dist/stats.html",
+        template: "treemap",
+        gzipSize: true,
+        brotliSize: true,
+        open: false,
+      }),
+    );
   }
 
   return {

@@ -6,7 +6,7 @@ A clean, production-oriented React + Vite + TypeScript scaffold. The mandatory a
 
 React 19, Vite 8, strict TypeScript, pnpm, TanStack Router (file-based), TanStack Query, ky 2, Zod, React Hook Form, Tailwind CSS 4, shadcn/ui-style components on Radix primitives, Vitest, Testing Library, MSW and Playwright.
 
-Zustand, Sentry, i18next, Storybook and Terser are not installed. Optional Vite development plugins are loaded only when their environment flags are enabled.
+Zustand, Sentry, i18next, Storybook, Terser, vite-plugin-inspect and vite-plugin-checker are not installed.
 
 ## Requirements and setup
 

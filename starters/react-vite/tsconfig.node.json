@@ -18,5 +18,5 @@
     "noFallthroughCasesInSwitch": true,
     "types": ["node"]
   },
-  "include": ["vite.config.ts", "playwright.config.ts", "vite-optional-plugins.d.ts", "scripts"]
+  "include": ["vite.config.ts", "playwright.config.ts", "scripts"]
 }
