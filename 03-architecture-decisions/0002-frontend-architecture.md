@@ -53,7 +53,11 @@ The backend must issue a JavaScript-readable, non-HttpOnly `csrf_token` cookie b
 - Use shadcn/ui with Radix. Do not use Base UI.
 - Do not include Zustand in the starter. Use TanStack Query's `["auth", "me"]` query as session state and pass the session into TanStack Router context for protected routes. Zustand remains optional only if genuinely shared client-only state later appears.
 - Follow the Architecture Guide's §3 folder layout and import rules: shared test infrastructure in `src/testing/`, individual tests colocated with covered code, direct imports, no `index.ts` barrels, no cross-feature imports, and no `src/shared/` or `src/test/`.
-- Enforce strict TypeScript, the `@/*` path alias without `baseUrl`, and ESLint `import/no-restricted-paths` plus `import/no-cycle` zones that include `src/routes/`. Preserve the §3 `except: [`./${f}`]` form exactly.
+- Enforce strict TypeScript, the `@/*` path alias without `baseUrl`, and ESLint `import/no-restricted-paths` plus `import/no-cycle` zones that include `src/routes/`. Preserve the §3 ESLint exception pattern exactly:
+  ```js
+  except: [`./${f}`]
+  ```
+  Do not rewrite the exception to `./src/features/${f}`.
 - Keep environment files at the repository root, with no `envDir`. Document `VITE_AUTH_MODE` in `.env.example` and the starter README; cookie is the default and only one auth mode is live at a time.
 - Use the guide's Vite/Vitest configuration: `loadEnv` from `vite`, `defineConfig` from `vitest/config`, an async config callback for optional dynamic plugin imports, hidden production source maps, and explicitly enabled V8 coverage.
 - Install `@vitest/coverage-v8`; enforce the 70% statement threshold in `pnpm test`. Use Vitest, Testing Library, MSW and Playwright.
@@ -81,7 +85,7 @@ The starter must test cookie-mode 204 refresh handling without calling `.json()`
 4. **Step 4 — repository-wide alignment:** install the two guides as the sole React + Vite guides; update or remove conflicting standards, cookbooks, blueprints, learning/reference material, starter documentation and AI instructions; synchronize the website using the repository script; and make CI installs frozen. Record every removed or superseded path below.
 5. **Step 5 — engineering report:** report commits, changed and removed files, actual verification output, failures/deviations and any proposed new ADR rows.
 
-The two supplied guide files are not to be edited, except that when copying the Architecture Guide into the repository the pre-publish checklist markers `* \\[ \]` may be corrected to `- [ ]` so the checklist renders properly. This is a formatting-only correction and must not change the checklist's meaning.
+The two supplied guide files are not to be edited, except that when copying the Architecture Guide into the repository the pre-publish checklist marker pattern `* \[ \]` may be corrected to `- [ ]` so the checklist renders properly. This is a formatting-only correction and must not change the checklist's meaning.
 
 ## Review trigger
 
@@ -121,7 +125,7 @@ Precedence: this table is the mandatory record. If the Architecture Guide, a PR,
 
 ## Changelog
 
-- 2027-01-01: Recorded the permitted copy-time formatting-only correction on the Architecture Guide's pre-publish checklist: replace `* \\[ \]` with `- [ ]`; checklist meaning is unchanged.
+- 2027-01-01: Recorded the permitted copy-time formatting-only correction on the Architecture Guide's pre-publish checklist: replace the literal pattern `* \[ \]` with `- [ ]`; checklist meaning is unchanged.
 
 ## Superseded / removed documents
 
