@@ -675,11 +675,10 @@ export type Project = z.infer<typeof ProjectSchema>;
 
 ~~~ts
 import { ProjectsSchema, type Project } from '../model/project-schema';
-import { http } from '../../../shared/api/http';
+import { getJson } from '../../../shared/api/http';
 
 export async function listProjects(signal?: AbortSignal): Promise<Project[]> {
-  const payload: unknown = await http.get('/api/projects', { signal });
-  return ProjectsSchema.parse(payload);
+  return getJson('/api/projects', ProjectsSchema, signal);
 }
 ~~~
 
@@ -1597,26 +1596,27 @@ import { Component, type ErrorInfo, type ReactNode } from 'react';
 type BoundaryProps = {
   children: ReactNode;
   fallback: (error: Error, reset: () => void) => ReactNode;
+  onError?: (error: Error, componentStack: string) => void;
 };
 
 type BoundaryState = { error: Error | null };
 
 export class FeatureErrorBoundary extends Component<BoundaryProps, BoundaryState> {
-  state: BoundaryState = { error: null };
+  override state: BoundaryState = { error: null };
 
   static getDerivedStateFromError(error: Error): BoundaryState {
     return { error };
   }
 
-  componentDidCatch(error: Error, info: ErrorInfo) {
-    // Send privacy-reviewed diagnostics with route/release context.
+  override componentDidCatch(error: Error, info: ErrorInfo) {
+    // The application injects a privacy-reviewed reporter here.
     // Never attach access tokens, form contents or private records.
-    reportFrontendError({ message: error.message, componentStack: info.componentStack });
+    this.props.onError?.(error, info.componentStack ?? '');
   }
 
   reset = () => this.setState({ error: null });
 
-  render() {
+  override render() {
     if (this.state.error) return this.props.fallback(this.state.error, this.reset);
     return this.props.children;
   }
