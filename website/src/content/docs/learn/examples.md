@@ -5,11 +5,11 @@ description: Small reference examples and worked patterns for learning frontend 
 
 Examples are intended to teach one concept at a time and should be clearly labelled as demo, illustrative or production-verified.
 
-## Current examples
+## Current sources
 
-- The [canonical React + Vite starter](/engineering/react-vite-starter/) is the baseline scaffold with a task-list vertical slice.
-- The [architecture diagram catalogue](/source/01-cookbooks/frontend/react-vite/assets/architecture-diagrams/) shows the approved data and module boundaries.
-- Product blueprints for SaaS, CRM, dashboards, ecommerce and AI interfaces are available in the [source library](/source/02-project-blueprints/).
+- The [canonical React + Vite starter](https://github.com/codexveer-tech/codexveer-engineering-standard/tree/main/starters/react-vite) is aligned to ADR-0002; its verification status must be checked before use.
+- Product blueprints for SaaS, CRM, dashboards, ecommerce and AI interfaces are available in the [source library](https://github.com/codexveer-tech/codexveer-engineering-standard/tree/main/02-project-blueprints).
+- Optional browser/runtime labs remain isolated learning artifacts. They do not define starter requirements or approved architecture.
 
 ## Contribution rule
 
