@@ -3,7 +3,7 @@ title: API references
 description: Browser-facing integration contracts and API boundary guidance.
 ---
 
-Cross-service API governance is not yet standardised. The backend side of the auth contract is indexed in the [backend API contract](/source/07-reference/backend-api-contract/). This page documents the frontend's contract with whatever backend a project selects.
+The API contract is defined in [API Architecture](/engineering/api/). The backend side of the auth contract is indexed in the [backend API contract](/source/07-reference/backend-api-contract/). This page documents the frontend's contract with whatever backend a project selects.
 
 ## Frontend API boundary
 

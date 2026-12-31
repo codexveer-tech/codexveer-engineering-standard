@@ -55,7 +55,7 @@ Keep each path purposeful. Stakeholder copy belongs in Explore; instruction and 
 
 Backend Engineering is governed by accepted [Backend ADR-0005](03-architecture-decisions/0005-backend-architecture.md), with its cookbook in `01-cookbooks/backend/node-fastify/`. Its accepted domain baseline is Node.js 26 + TypeScript strict mode + Fastify 5.12.x (security floor 5.12.10+), TypeBox, Pino and Vitest. This is a backend-domain decision, not a company-wide mandate for every service.
 
-Read the ADR and the two canonical cookbook guides before changing the starter. The Production-Ready Node.js + Fastify + TypeScript Architecture Guide is normative; Distributed Backend & Runtime Engineering Practices is educational only. Database Engineering is active under [Database ADR-0006](03-architecture-decisions/0006-database-default-postgresql.md) (PostgreSQL default) and [Database ADR-0007](03-architecture-decisions/0007-database-mongodb-alternative.md) (MongoDB project-election alternative). API governance, DevOps/cloud, enterprise identity/security platform, observability, AI, system design and mobile/desktop remain separate domains. Use `05-templates/domain-pack/` when opening one.
+Read the ADR and the two canonical cookbook guides before changing the starter. The Production-Ready Node.js + Fastify + TypeScript Architecture Guide is normative; Distributed Backend & Runtime Engineering Practices is educational only. Database Engineering is active under [Database ADR-0006](03-architecture-decisions/0006-database-default-postgresql.md) (PostgreSQL default) and [Database ADR-0007](03-architecture-decisions/0007-database-mongodb-alternative.md) (MongoDB project-election alternative). DevOps/cloud, enterprise identity/security platform, observability, AI, system design and mobile/desktop remain separate domains. Use `05-templates/domain-pack/` when opening one.
 
 ## React + Vite starter
 
@@ -79,6 +79,12 @@ The canonical starter is `starters/react-vite/`. Its complete architecture and i
 - Keep src/db/ independent of backend features; keep Drizzle repository adapters in feature infrastructure; preserve the auth wire contract.
 - Local database tests use Testcontainers and require Docker.
 - ADR numbers are global across domains; see `03-architecture-decisions/README.md` for the next number and the renumbering table.
+
+## API source of truth
+
+- REST with OpenAPI 3.1 is the default under [API ADR-0008](03-architecture-decisions/0008-api-contract-openapi.md); [API ADR-0009](03-architecture-decisions/0009-api-protocol-alternatives.md) governs other protocols.
+- The normative guide is in `01-cookbooks/api/`. Errors are `ApiError`; the `/api/v1/` prefix lives in the base URL.
+- `starters/node-fastify/src/api/openapi.json` is generated. Regenerate it with `pnpm openapi:generate`; never edit it.
 
 ## Mandatory content and code rules
 

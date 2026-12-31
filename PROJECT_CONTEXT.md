@@ -92,6 +92,10 @@ Database Engineering is an active domain documented in `01-cookbooks/database/`.
 
 Database code is bounded from backend business logic: repository ports remain in backend feature domain/application layers; engine adapters live in the matching feature infrastructure; `src/db/` contains only client/schema/migration concerns and never imports backend features. Frontend auth/API contracts are unchanged.
 
+### 4.7 API Architecture — accepted contract
+
+[API ADR-0008](03-architecture-decisions/0008-api-contract-openapi.md) accepts REST described by OpenAPI 3.1, versioned in the base URL with `ApiError` errors. [API ADR-0009](03-architecture-decisions/0009-api-protocol-alternatives.md) allows GraphQL, gRPC or WebSockets only through a project election ADR. Guides are in `01-cookbooks/api/`.
+
 ## 5. Frontend source of truth
 
 [ADR-0002](03-architecture-decisions/0002-frontend-architecture.md) controls the primary React + Vite architecture. [ADR-0003](03-architecture-decisions/0003-frontend-nextjs.md) controls the secondary Next.js 16.5.x App Router delta and shares the backend contract with ADR-0002. The React + Vite Architecture Guide is normative for its framework; the Runtime and Distributed Front-End Engineering Practices companion is educational only. Do not duplicate frontend stack rules here. Project-specific exceptions must follow repository governance and the ADR process.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 — 2027-01-01
+
+- Accepted API ADR-0008 (REST and OpenAPI 3.1) and ADR-0009 (protocol alternatives), with an API cookbook and standard.
+- The Node + Fastify starter generates `src/api/openapi.json`, has contract tests and serves application routes under `/api/v1/`.
+- Fixed rate-limited requests returning 500 instead of 429.
+- The frontend example base URL is now `http://localhost:3000/api/v1/`.
+
 ## 0.5.0 — 2027-01-01
 
 - Promoted Backend and Database Engineering out of `08-future-domains/` into the top-level folders. Document content is unchanged apart from paths and ADR numbers.
