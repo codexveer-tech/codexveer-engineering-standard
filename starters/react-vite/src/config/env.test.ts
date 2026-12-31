@@ -7,6 +7,6 @@ describe("environment configuration", () => {
   });
 
   it("provides a local API base when no environment value is supplied", () => {
-    expect(env.apiUrl).toBe("http://localhost:3000/api/");
+    expect(env.apiUrl).toBe("http://localhost:4000/api/");
   });
 });

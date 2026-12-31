@@ -23,23 +23,9 @@ Inspect current main, file tree, latest commits and GitHub Actions before editin
 
 README and the website are navigational/presentation layers; they do not silently override standards.
 
-## Owner-approved frontend baseline
+## React + Vite frontend source of truth
 
-- React + Vite is the default for interactive web applications.
-- Next.js is secondary, for justified SSR, public SEO/metadata, server components or integrated server capabilities.
-- Strict TypeScript and pnpm for production frontend applications.
-- Feature-first architecture with explicit public module boundaries; FSD-style concepts where useful and Clean Architecture selectively in complex features.
-- React Router Data Mode for Vite SPAs. Next.js uses its own router.
-- nuqs for meaningful shareable URL state; canonical URL state contributes to TanStack Query keys.
-- TanStack Query is the one canonical remote-data cache.
-- Native React state first; Zustand only for shared client-only state when required.
-- React Hook Form + Zod.
-- Tailwind CSS + shadcn/ui on Base UI foundations for new projects; existing Radix systems remain valid.
-- Vitest + Testing Library + MSW + Playwright.
-- WCAG 2.2 AA target with manual accessibility review.
-- One repo per app by default; pnpm workspaces/Turborepo when justified.
-
-Do not ask the owner to repeat these decisions. Do not silently change them. A company-wide change requires evidence, an ADR and aligned documentation.
+For all React + Vite frontend work, follow [ADR-0002](03-architecture-decisions/0002-frontend-architecture.md) and the two guides linked there. The Architecture Guide is normative; the Runtime and Distributed Front-End Engineering Practices document is educational only. Do not duplicate the stack rules in this file or infer requirements from historical or superseded documents.
 
 ## Four-path documentation model
 
@@ -66,14 +52,9 @@ Keep each path purposeful. Stakeholder copy belongs in Explore; instruction and 
 
 The other domain packs (database, API, DevOps/cloud, AI, system design, security/observability and mobile/desktop) remain reserved and have no approved technology choices. Use `05-templates/domain-pack/` when opening one.
 
-## Starter source rules
+## React + Vite starter
 
-- Canonical React + Vite starter lives in `starters/react-vite/`.
-- It is a frontend-only scaffold with an in-memory demo adapter; do not infer a backend, database, authentication provider or hosting choice.
-- Keep feature-specific API, schemas, components and screens inside their feature.
-- Use narrow public entry points; do not import another feature's private implementation path.
-- Keep remote data in one TanStack Query cache; do not duplicate it in Zustand.
-- The source scaffold is not verified until lockfile generation, clean install, typecheck, lint, tests, build and browser checks pass.
+The canonical starter is `starters/react-vite/`. Its complete architecture and implementation requirements are defined by ADR-0002 and the normative Architecture Guide. Consult those sources before changing it; do not restate the stack here.
 
 ## Backend starter rules
 
@@ -103,15 +84,7 @@ node scripts/check-links.mjs
 node scripts/sync-website-content.mjs
 ```
 
-When dependencies are installed:
-
-```bash
-cd website && pnpm install && pnpm build
-cd ../starters/react-vite && pnpm install --frozen-lockfile && pnpm typecheck && pnpm lint && pnpm test:run && pnpm build
-cd ../../08-future-domains/backend/starters/node-fastify && pnpm install --frozen-lockfile && pnpm typecheck && pnpm lint && pnpm test:run && pnpm build
-```
-
-For the starter also install Playwright Chromium and run `pnpm test:e2e`.
+When dependencies are installed, run the exact React + Vite checks listed in ADR-0002 and the starter README. Use frozen installs in CI. The backend starter has its own independent verification commands and lockfile.
 
 Inspect the actual Actions run for the current commit. Fix root causes before rerunning. Never claim a build, test, deployment or CI passed without checking the result.
 

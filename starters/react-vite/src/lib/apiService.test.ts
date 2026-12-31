@@ -10,14 +10,14 @@ describe("ApiService cookie refresh", () => {
 
     document.cookie = "csrf_token=initial-csrf; Path=/";
     server.use(
-      http.post("http://localhost:3000/api/records", async ({ request }) => {
+      http.post("http://localhost:4000/api/records", async ({ request }) => {
         attempts += 1;
         const body: unknown = await request.json();
         if (attempts === 1) return new HttpResponse(null, { status: 401 });
         replayedBody = body;
         return HttpResponse.json({ accepted: true, body });
       }),
-      http.post("http://localhost:3000/api/auth/refresh", () =>
+      http.post("http://localhost:4000/api/auth/refresh", () =>
         new HttpResponse(null, { status: 204 }),
       ),
     );

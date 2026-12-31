@@ -1,5 +1,5 @@
 # SaaS Blueprint
 
-Default frontend: React + Vite for the authenticated application; Next.js may suit public marketing/SEO surfaces or SSR requirements.
+Plan for tenant-aware user journeys, permissions enforced by the backend, billing and subscription lifecycle, audit-friendly workflows, data export, support access, accessibility and safe releases.
 
-Plan for tenant-aware navigation, permissions reflected in UI but enforced by backend, URL-backed views, server cache isolation, forms, audit-friendly error states, accessibility, observability and safe releases. Backend and database choices are separate standards.
+The frontend implementation baseline is governed by [ADR-0002](../../03-architecture-decisions/0002-frontend-architecture.md). This blueprint does not restate its stack rules or prescribe backend, database, identity or hosting choices.

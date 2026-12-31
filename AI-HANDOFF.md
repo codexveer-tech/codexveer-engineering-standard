@@ -22,16 +22,14 @@ Before editing, inspect current main, file tree, commits, issues/PRs and the lat
 - Current technical domains: frontend baseline (React + Vite primary; Next.js secondary where justified) and Backend Engineering foundation (proposed Node + Fastify proof of concept; owner approval pending).
 - Documentation website paths: Explore, Learn, Engineering, Reference.
 
-## Owner-approved technical decisions
+## React + Vite frontend source of truth
 
-React + Vite; Next.js only for justified rendering/server needs; strict TypeScript; pnpm; hybrid feature-first/FSD-style public boundaries with selective Clean Architecture; React Router Data Mode for Vite; nuqs for shareable URL state; TanStack Query as the one remote-data cache; React state first and Zustand only for shared client state; React Hook Form + Zod; Tailwind + shadcn/ui with Base UI foundations; Vitest + Testing Library + MSW + Playwright; WCAG 2.2 AA; single repo per app by default with workspace tooling only when justified; bounded, tested, human-reviewed AI work.
-
-Do not ask the owner to repeat these decisions. Do not silently change them. Company-wide change needs evidence, ADR, owner approval and aligned documents.
+All React + Vite architecture decisions are controlled by [ADR-0002](03-architecture-decisions/0002-frontend-architecture.md) and the two canonical documents in `01-cookbooks/frontend/react-vite/`. The Architecture Guide is normative; the Runtime and Distributed Front-End Engineering Practices companion is educational only. Do not restate, expand or infer the stack from this handoff.
 
 ## Current repository shape
 
 - `00-approved-standards/`: authoritative policy.
-- `01-cookbooks/`: detailed how-to and alternatives, including 28-chapter React + Vite Masterbook.
+- `01-cookbooks/`: the two canonical React + Vite architecture guides; ADR-0002 controls their authority and precedence.
 - `02-project-blueprints/`: product-specific starting approaches.
 - `03-architecture-decisions/`: rationale, consequences and review triggers.
 - `04-learning-resources/`: source references and learning paths.
@@ -40,7 +38,7 @@ Do not ask the owner to repeat these decisions. Do not silently change them. Com
 - `07-reference/`: API boundary, checklists, troubleshooting and migration guides.
 - `08-future-domains/backend/`: active backend foundation with principles, cookbook, blueprints, learning/reference material and proposed Fastify starter; Fastify is not approved as a company-wide default.
 - Other `08-future-domains/` packs: database/API/DevOps/AI/system-design/security/mobile remain reserved; no technology choices approved.
-- `starters/react-vite/`: frontend-only starter with task demo and in-memory adapter.
+- `starters/react-vite/`: clean auth/dashboard starter reconstruction; until the regenerated lockfile and all verification gates pass, treat it as unverified.
 - `website/`: Astro + Starlight documentation website source with four-path navigation.
 - `docs/`: repository navigation and portal information-architecture diagram.
 - `scripts/`: Markdown link validation and website source sync.
@@ -68,7 +66,7 @@ The backend starter is in-memory and has no auth, database or deployment platfor
 5. Add authentication/authorization integration only after the project's identity and permission model is approved.
 6. Complete manual keyboard-only, screen-reader and responsive review of the four portal paths and frontend starter.
 7. Enrich learning paths with named, verified official resources, exercises, expected outcomes and review dates.
-8. Continue technical review of Masterbook examples and dated version claims.
+8. Continue technical review of the normative guide examples and dated version claims.
 9. Configure hosting, DNS and production deployment only after infrastructure choices and ownership are approved.
 10. Enrich product blueprints, troubleshooting guides and migration docs from real engineering evidence; open other domains only when justified.
 

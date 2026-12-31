@@ -1,3 +1,5 @@
 # Ecommerce Blueprint
 
-Use React + Vite for a client-heavy authenticated commerce workspace; evaluate Next.js for public product/category pages where SSR and SEO matter. Treat price, inventory, payment, tax and order state as backend-authoritative. Ensure accessible product selection, cart feedback, checkout recovery, secure payment integration and analytics consent.
+Treat price, inventory, tax, payment and order state as backend-authoritative. Plan accessible product discovery and selection, cart recovery, checkout failure handling, consent-aware analytics, returns and order support.
+
+The frontend implementation baseline is governed by [ADR-0002](../../03-architecture-decisions/0002-frontend-architecture.md). Payment, backend, database and hosting choices remain separate decisions.

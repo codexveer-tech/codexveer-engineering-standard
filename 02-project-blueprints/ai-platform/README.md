@@ -1,5 +1,5 @@
 # AI Platform Blueprint
 
-Default frontend for interactive AI workspaces: React + Vite. Use streaming UI for model output, explicit tool/action approvals, cancellation, retry and failure states, conversation URL/state rules, safe rendering of untrusted model output and accessible status announcements.
+Plan for streaming response UX, explicit tool/action approval, cancellation, retry and failure states, conversation retention, safe handling of untrusted model output, accessible status announcements and user-visible provenance.
 
-Provider credentials, model orchestration, tool execution, RAG access controls and policy enforcement belong on trusted server infrastructure. This blueprint does not prescribe the backend.
+Provider credentials, model orchestration, tool execution, retrieval access controls and policy enforcement belong on trusted server infrastructure. For React + Vite implementation, follow [ADR-0002](../../03-architecture-decisions/0002-frontend-architecture.md).

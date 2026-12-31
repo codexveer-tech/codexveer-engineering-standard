@@ -1,16 +1,10 @@
 ---
-title: Canonical React + Vite starter
-description: The reusable Codexveer frontend scaffold and the assumptions it makes.
+title: React + Vite starter
+description: Starter source and verification status.
 ---
 
-The canonical starter is a small application scaffold intended to make the approved frontend standard easy to apply.
+The starter lives in the repository at [starters/react-vite](https://github.com/codexveer-tech/codexveer-engineering-standard/tree/main/starters/react-vite).
 
-It includes strict TypeScript, Vite, React Router Data Mode, nuqs, TanStack Query, React Hook Form, Zod, Tailwind CSS, Base UI foundations, Lucide, Vitest, Testing Library, MSW and Playwright.
+Its implementation requirements come from [ADR-0002](https://github.com/codexveer-tech/codexveer-engineering-standard/blob/main/03-architecture-decisions/0002-frontend-architecture.md) and the normative Architecture Guide. The companion guide is educational only.
 
-[Open the starter source in GitHub](https://github.com/codexveer-tech/codexveer-engineering-standard/tree/main/starters/react-vite).
-
-## Important boundary
-
-The starter uses an in-memory demo adapter so it can run without selecting a backend. Replace that adapter with the project's approved API contract. No backend framework, database, authentication provider or hosting vendor is implied by this frontend starter.
-
-Before client use, install dependencies, generate and commit the pnpm lockfile, run all checks, and adapt security, permissions, accessibility and API integration to the real product.
+A committed scaffold is not proof of readiness. Confirm the lockfile, frozen installation, typecheck, lint, coverage, production build, bundle analysis, boundary checks and Playwright journey before describing the starter as verified.

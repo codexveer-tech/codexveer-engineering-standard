@@ -31,7 +31,7 @@ The repository and the planned public documentation website are organised around
 |---|---|
 | Understand the project, scope and decisions | [Project context](PROJECT_CONTEXT.md) |
 | See what is complete and what comes next | [Master roadmap](ROADMAP.md) |
-| Read the complete frontend cookbook | [React + Vite Masterbook — 28 chapters](01-cookbooks/frontend/react-vite/MASTERBOOK.md) |
+| Read the frontend architecture guides | [Normative Architecture Guide](01-cookbooks/frontend/react-vite/Production-Ready%20React%20%2B%20Vite%20%2B%20TypeScript%20Architecture%20Guide.md) and [Educational Companion](01-cookbooks/frontend/react-vite/Runtime%20and%20Distributed%20Front-End%20Engineering%20Practices.md) |
 | Start a React + Vite project | [Canonical starter](starters/react-vite/README.md) |
 | Check company frontend defaults | [Approved frontend standard](00-approved-standards/frontend-standard.md) |
 | Choose React + Vite or Next.js | [Frontend technology selection](00-approved-standards/frontend-technology-selection.md) |
@@ -47,7 +47,7 @@ The repository and the planned public documentation website are organised around
 
 **Next.js is the secondary React framework**, selected when requirements justify server rendering, public SEO/metadata, React Server Components or integrated server capabilities. It is not the default for every application.
 
-The frontend standard covers React, Vite, strict TypeScript, pnpm, feature-first architecture, React Router Data Mode, nuqs, TanStack Query, React Hook Form, Zod, Tailwind, Base UI, accessibility, performance, browser security boundaries, testing, delivery, AI-assisted development and professional handover.
+The binding React + Vite frontend architecture is recorded in [ADR-0002](03-architecture-decisions/0002-frontend-architecture.md) and its two canonical guides. The companion is educational only; it does not add mandatory implementation requirements.
 
 ### In progress: Backend Engineering
 
@@ -61,24 +61,12 @@ The frontend standard does not prescribe backend implementation. Backend Enginee
 
 ## Approved frontend baseline
 
-| Area | Default | Decision boundary |
-|---|---|---|
-| Application | React + Vite | Next.js only when server rendering/SEO/server capabilities justify it |
-| Language | TypeScript strict mode | Production baseline |
-| Package manager | pnpm | Commit lockfile; use frozen installs in CI |
-| Architecture | Feature-first with explicit public module boundaries | FSD-style concepts where useful; Clean Architecture selectively within complex features |
-| Routing | React Router Data Mode | Next.js applications use their native router |
-| URL-backed state | nuqs | Use for shareable search, filters, sorting and pagination |
-| Remote data | TanStack Query | One canonical remote-data cache |
-| Local state | Native React state first | Zustand only for genuinely shared client-only state |
-| Forms and validation | React Hook Form + Zod | Validate untrusted runtime data |
-| Styling/UI | Tailwind CSS + shadcn/ui on Base UI foundations | Existing Radix systems remain valid |
-| Tests | Vitest + Testing Library + MSW + Playwright | Equivalent coverage may be retained in existing projects |
-| Accessibility | WCAG 2.2 AA target | Automated and manual checks; a score is not proof of conformance |
-| Repositories | One repo per app by default | pnpm workspaces/Turborepo when shared apps/packages justify them |
-| AI development | Bounded tasks, repository instructions, tests and human-reviewed PRs | AI output is untrusted until reviewed |
+The React + Vite frontend standard is defined by [ADR-0002](03-architecture-decisions/0002-frontend-architecture.md) and the two canonical guides:
 
-The standard is the policy layer. The cookbook explains alternatives; a package mentioned in a chapter is not automatically required in every project.
+- [Production-Ready React + Vite + TypeScript Architecture Guide](01-cookbooks/frontend/react-vite/Production-Ready%20React%20%2B%20Vite%20%2B%20TypeScript%20Architecture%20Guide.md) — normative.
+- [Runtime and Distributed Front-End Engineering Practices](01-cookbooks/frontend/react-vite/Runtime%20and%20Distributed%20Front-End%20Engineering%20Practices.md) — educational companion only.
+
+Do not restate or independently reinterpret the stack here. ADR-0002's Decisions log is the controlling record.
 
 ## What is in this repository
 
@@ -87,7 +75,7 @@ The standard is the policy layer. The cookbook explains alternatives; a package 
 | [`00-approved-standards/`](00-approved-standards/README.md) | Concise, authoritative company defaults and quality gates |
 | [`01-cookbooks/`](01-cookbooks/frontend/react-vite/README.md) | Detailed guides, examples, trade-offs and failure modes |
 | [`02-project-blueprints/`](02-project-blueprints/README.md) | Product-specific starting approaches |
-| [ADR-0001](03-architecture-decisions/0001-frontend-standard-baseline.md) | Material decision rationale and review triggers |
+| [ADR-0002](03-architecture-decisions/0002-frontend-architecture.md) | Current React + Vite architecture decision; controls the frontend baseline |
 | [`04-learning-resources/`](04-learning-resources/README.md) | Learning paths and curated primary sources |
 | [Domain pack template](05-templates/domain-pack/README.md) | Kickoff, ADR, review, handover and new-domain templates |
 | [`06-examples-and-starters/`](06-examples-and-starters/README.md) | Example/starter navigation |
@@ -127,28 +115,28 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Run the starter checks:
+Run the starter checks from `starters/react-vite/`:
 
 ```bash
-pnpm typecheck
+pnpm tsc -b
 pnpm lint
-pnpm test:run
+pnpm test
 pnpm build
-pnpm exec playwright install chromium
-pnpm test:e2e
+pnpm analyze
+pnpm exec playwright test
 ```
 
-The sample task feature uses an in-memory adapter deliberately. No backend or database has been selected. The starter has committed pnpm lockfile and passed the CI typecheck, lint, unit/MSW tests, production build and Playwright smoke journey. These checks validate the scaffold; each product still needs its own security, API and production acceptance review.
+The starter is a clean auth/dashboard demonstration aligned to ADR-0002. Its source reconstruction is in progress on the `frontend/react-vite-architecture` branch. The package lockfile still needs regeneration and dependency-backed checks; do not treat it as verified or merge-ready until all requested commands and browser checks pass.
 
 ## Current delivery status
 
 | Deliverable | Status |
 |---|---|
 | Approved frontend standard and ADR | Published |
-| Complete React + Vite Masterbook | Published: 28 chapters and five appendices |
+| React + Vite architecture guides | Two canonical guides committed on the working branch; ADR-0002 is current policy |
 | Four-lane documentation information architecture | Published in README and website source |
 | Astro + Starlight documentation portal | Source, committed lockfile and static build verified in CI; accessibility review and production deployment pending |
-| Canonical React + Vite starter | Source, committed lockfile and CI verification complete (typecheck, lint, tests, build and Playwright); product-specific adaptation remains |
+| Canonical React + Vite starter | Reconstructed source on working branch; lockfile regeneration and all requested verification remain pending |
 | Learning paths and practical reference pages | Frontend library published; backend learning and reference foundations started |
 | Backend Engineering | Principles, cookbook, blueprints, learning/reference and Node + Fastify starter; CI verified with committed lockfile, framework approval pending |
 | Other future domains | Structure reserved; technologies and standards not selected |

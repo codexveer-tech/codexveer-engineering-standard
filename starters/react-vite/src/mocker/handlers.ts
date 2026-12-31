@@ -8,16 +8,16 @@ const user = {
 };
 
 export const handlers = [
-  http.post("http://localhost:3000/api/auth/login", () =>
+  http.post("http://localhost:4000/api/auth/login", () =>
     HttpResponse.json({ user }),
   ),
-  http.get("http://localhost:3000/api/auth/me", () =>
+  http.get("http://localhost:4000/api/auth/me", () =>
     HttpResponse.json({ user }),
   ),
-  http.post("http://localhost:3000/api/auth/refresh", () =>
+  http.post("http://localhost:4000/api/auth/refresh", () =>
     new HttpResponse(null, { status: 204 }),
   ),
-  http.post("http://localhost:3000/api/auth/logout", () =>
+  http.post("http://localhost:4000/api/auth/logout", () =>
     new HttpResponse(null, { status: 204 }),
   ),
 ];
