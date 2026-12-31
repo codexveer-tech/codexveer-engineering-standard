@@ -37,9 +37,13 @@ jobs:
   react-vite-starter:
     name: Verify React + Vite starter
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
         with:
@@ -54,13 +58,21 @@ jobs:
       - name: Regenerate starter lockfile and install dependencies
         working-directory: starters/react-vite
         run: pnpm install --no-frozen-lockfile
-      - name: Upload regenerated starter lockfile
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: generated-react-vite-lockfile
-          path: starters/react-vite/pnpm-lock.yaml
-          if-no-files-found: error
+      - name: Commit regenerated lockfile to architecture branch
+        if: github.event_name == 'pull_request'
+        working-directory: starters/react-vite
+        env:
+          TARGET_BRANCH: frontend/react-vite-architecture
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pnpm-lock.yaml
+          if git diff --cached --quiet; then
+            echo "Starter lockfile is already current."
+            exit 0
+          fi
+          git commit -m "chore(starter): regenerate pnpm lockfile"
+          git push origin "HEAD:refs/heads/${TARGET_BRANCH}"
       - name: Typecheck
         working-directory: starters/react-vite
         run: pnpm tsc -b
