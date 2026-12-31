@@ -26,4 +26,4 @@ The [Node + Fastify starter](https://github.com/codexveer-tech/codexveer-enginee
 
 ## Decision boundary
 
-Persistence is decided separately in [Database Engineering](/engineering/database/). API governance, cloud/DevOps, identity and observability platforms are not yet standardised.
+Persistence is decided separately in [Database Engineering](/engineering/database/). Cloud/DevOps, identity and observability platforms are not yet standardised.

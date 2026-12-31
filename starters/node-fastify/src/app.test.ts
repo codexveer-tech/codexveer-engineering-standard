@@ -30,11 +30,11 @@ const cookieHeader = (session: string, csrf: string) =>
   `cv_session=${encodeURIComponent(session)}; csrf_token=${encodeURIComponent(csrf)}`;
 
 async function cookieLogin(app: TestApp) {
-  const csrfResponse = await app.inject({ method: 'GET', url: '/auth/csrf' });
+  const csrfResponse = await app.inject({ method: 'GET', url: '/api/v1/auth/csrf' });
   const initialCsrf = cookieValue(responseCookies(csrfResponse), 'csrf_token');
   const login = await app.inject({
     method: 'POST',
-    url: '/auth/login',
+    url: '/api/v1/auth/login',
     payload: demo,
     headers: { cookie: `csrf_token=${encodeURIComponent(initialCsrf)}`, 'x-csrf-token': initialCsrf },
   });
@@ -107,12 +107,12 @@ describe('PostgreSQL-backed Fastify application', () => {
     expect(ready.statusCode).toBe(200);
     expect(ready.json()).toEqual({ status: 'ready' });
     expect(spec.statusCode).toBe(200);
-    expect(spec.json().paths['/auth/login'].post).toBeDefined();
+    expect(spec.json().paths['/api/v1/auth/login'].post).toBeDefined();
   });
 
   it('persists tasks across Fastify app instances and uses UUIDv7 task keys', async () => {
     const app = await makeApp();
-    const csrf = cookieValue(responseCookies(await app.inject({ method: 'GET', url: '/auth/csrf' })), 'csrf_token');
+    const csrf = cookieValue(responseCookies(await app.inject({ method: 'GET', url: '/api/v1/auth/csrf' })), 'csrf_token');
     const created = await app.inject({
       method: 'POST',
       url: '/api/v1/tasks',
@@ -133,7 +133,7 @@ describe('PostgreSQL-backed Fastify application', () => {
 
   it('rejects invalid task bodies and returns direct ApiError responses', async () => {
     const app = await makeApp();
-    const csrf = cookieValue(responseCookies(await app.inject({ method: 'GET', url: '/auth/csrf' })), 'csrf_token');
+    const csrf = cookieValue(responseCookies(await app.inject({ method: 'GET', url: '/api/v1/auth/csrf' })), 'csrf_token');
     const invalid = await app.inject({
       method: 'POST',
       url: '/api/v1/tasks',
@@ -162,13 +162,13 @@ describe('PostgreSQL-backed Fastify application', () => {
     expect(result.login.json().user.id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
     expect(responseCookies(result.login).find((value) => value.startsWith('cv_session='))).toContain('HttpOnly');
 
-    const me = await app.inject({ method: 'GET', url: '/auth/me', headers: { cookie: cookieHeader(result.session, result.csrf) } });
+    const me = await app.inject({ method: 'GET', url: '/api/v1/auth/me', headers: { cookie: cookieHeader(result.session, result.csrf) } });
     expect(me.statusCode).toBe(200);
     expect(me.json().user.email).toBe(demo.email);
 
     const denied = await app.inject({
       method: 'POST',
-      url: '/dashboard/echo',
+      url: '/api/v1/dashboard/echo',
       payload: { message: 'unchanged body' },
       headers: { cookie: `cv_session=${result.session}` },
     });
@@ -177,7 +177,7 @@ describe('PostgreSQL-backed Fastify application', () => {
 
     const echo = await app.inject({
       method: 'POST',
-      url: '/dashboard/echo',
+      url: '/api/v1/dashboard/echo',
       payload: { message: 'unchanged body' },
       headers: { cookie: cookieHeader(result.session, result.csrf), 'x-csrf-token': result.csrf },
     });
@@ -186,7 +186,7 @@ describe('PostgreSQL-backed Fastify application', () => {
 
     const refresh = await app.inject({
       method: 'POST',
-      url: '/auth/refresh',
+      url: '/api/v1/auth/refresh',
       headers: { cookie: cookieHeader(result.session, result.csrf), 'x-csrf-token': result.csrf },
     });
     expect(refresh.statusCode).toBe(204);
@@ -196,17 +196,17 @@ describe('PostgreSQL-backed Fastify application', () => {
     expect(nextSession).not.toBe(result.session);
     expect(nextCsrf).not.toBe(result.csrf);
 
-    const oldSession = await app.inject({ method: 'GET', url: '/auth/me', headers: { cookie: cookieHeader(result.session, result.csrf) } });
+    const oldSession = await app.inject({ method: 'GET', url: '/api/v1/auth/me', headers: { cookie: cookieHeader(result.session, result.csrf) } });
     expect(oldSession.statusCode).toBe(401);
 
     const logout = await app.inject({
       method: 'POST',
-      url: '/auth/logout',
+      url: '/api/v1/auth/logout',
       headers: { cookie: cookieHeader(nextSession, nextCsrf), 'x-csrf-token': nextCsrf },
     });
     expect(logout.statusCode).toBe(204);
     expect(logout.body).toBe('');
-    const after = await app.inject({ method: 'GET', url: '/auth/me', headers: { cookie: cookieHeader(nextSession, nextCsrf) } });
+    const after = await app.inject({ method: 'GET', url: '/api/v1/auth/me', headers: { cookie: cookieHeader(nextSession, nextCsrf) } });
     expect(after.statusCode).toBe(401);
 
     const audit = await testPool?.query<{ event: string; session_id_hash: string }>(
@@ -222,10 +222,10 @@ describe('PostgreSQL-backed Fastify application', () => {
 
   it('rejects invalid login credentials without revealing account existence', async () => {
     const app = await makeApp();
-    const csrf = cookieValue(responseCookies(await app.inject({ method: 'GET', url: '/auth/csrf' })), 'csrf_token');
+    const csrf = cookieValue(responseCookies(await app.inject({ method: 'GET', url: '/api/v1/auth/csrf' })), 'csrf_token');
     const response = await app.inject({
       method: 'POST',
-      url: '/auth/login',
+      url: '/api/v1/auth/login',
       payload: { email: demo.email, password: 'not-correct' },
       headers: { cookie: `csrf_token=${csrf}`, 'x-csrf-token': csrf },
     });
@@ -235,7 +235,7 @@ describe('PostgreSQL-backed Fastify application', () => {
 
   it('runs bearer login, /me, refresh and the exact original JSON-body replay', async () => {
     const app = await makeApp('bearer');
-    const login = await app.inject({ method: 'POST', url: '/auth/login', payload: demo });
+    const login = await app.inject({ method: 'POST', url: '/api/v1/auth/login', payload: demo });
     expect(login.statusCode).toBe(200);
     const credentials = login.json() as { accessToken: string; refreshToken: string; user: { email: string } };
     expect(credentials.user.email).toBe(demo.email);
@@ -245,28 +245,28 @@ describe('PostgreSQL-backed Fastify application', () => {
     const body = { message: 'the original JSON body must survive replay', nested: { count: 3 } };
     const unauthenticated = await app.inject({
       method: 'POST',
-      url: '/dashboard/echo',
+      url: '/api/v1/dashboard/echo',
       payload: body,
       headers: { authorization: 'Bearer expired-token' },
     });
     expect(unauthenticated.statusCode).toBe(401);
 
-    const refresh = await app.inject({ method: 'POST', url: '/auth/refresh', payload: { refreshToken: credentials.refreshToken } });
+    const refresh = await app.inject({ method: 'POST', url: '/api/v1/auth/refresh', payload: { refreshToken: credentials.refreshToken } });
     expect(refresh.statusCode).toBe(200);
     expect(Object.keys(refresh.json())).toEqual(['accessToken']);
     const nextToken = refresh.json().accessToken as string;
     const replay = await app.inject({
       method: 'POST',
-      url: '/dashboard/echo',
+      url: '/api/v1/dashboard/echo',
       payload: body,
       headers: { authorization: `Bearer ${nextToken}` },
     });
     expect(replay.statusCode).toBe(200);
     expect(replay.json().body).toEqual(body);
 
-    const me = await app.inject({ method: 'GET', url: '/auth/me', headers: { authorization: `Bearer ${nextToken}` } });
+    const me = await app.inject({ method: 'GET', url: '/api/v1/auth/me', headers: { authorization: `Bearer ${nextToken}` } });
     expect(me.statusCode).toBe(200);
-    const logout = await app.inject({ method: 'POST', url: '/auth/logout', headers: { authorization: `Bearer ${nextToken}` } });
+    const logout = await app.inject({ method: 'POST', url: '/api/v1/auth/logout', headers: { authorization: `Bearer ${nextToken}` } });
     expect(logout.statusCode).toBe(204);
     expect(logout.body).toBe('');
   });
@@ -275,12 +275,12 @@ describe('PostgreSQL-backed Fastify application', () => {
     const app = await makeApp();
     const allowed = await app.inject({
       method: 'OPTIONS',
-      url: '/auth/login',
+      url: '/api/v1/auth/login',
       headers: { origin: 'http://localhost:5173', 'access-control-request-method': 'POST' },
     });
     const denied = await app.inject({
       method: 'OPTIONS',
-      url: '/auth/login',
+      url: '/api/v1/auth/login',
       headers: { origin: 'https://attacker.example', 'access-control-request-method': 'POST' },
     });
     expect(allowed.statusCode).toBe(204);

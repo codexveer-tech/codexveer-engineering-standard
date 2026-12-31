@@ -11,6 +11,7 @@ The architecture decisions, technology selections, cookbooks, starters and refer
 | Frontend architecture | [ADR-0002 React + Vite](03-architecture-decisions/0002-frontend-architecture.md) · [ADR-0003 Next.js](03-architecture-decisions/0003-frontend-nextjs.md) |
 | Backend architecture | [ADR-0005 Node.js + Fastify](03-architecture-decisions/0005-backend-architecture.md) |
 | Database architecture | [ADR-0006 PostgreSQL](03-architecture-decisions/0006-database-default-postgresql.md) · [ADR-0007 MongoDB alternative](03-architecture-decisions/0007-database-mongodb-alternative.md) |
+| API contract | [ADR-0008 REST + OpenAPI](03-architecture-decisions/0008-api-contract-openapi.md) · [ADR-0009 alternatives](03-architecture-decisions/0009-api-protocol-alternatives.md) |
 | The frontend/backend contract | [Frontend side](07-reference/frontend-api-boundary.md) · [Backend side](07-reference/backend-api-contract.md) |
 | Code to start from | [Starters index](06-examples-and-starters/README.md) |
 | Every decision | [Architecture decision records](03-architecture-decisions/README.md) |
@@ -24,7 +25,7 @@ The architecture decisions, technology selections, cookbooks, starters and refer
 | Backend | Accepted | [ADR-0005](03-architecture-decisions/0005-backend-architecture.md) | [backend/node-fastify](01-cookbooks/backend/node-fastify/README.md) | [node-fastify](starters/node-fastify/README.md) |
 | Database (PostgreSQL) | Accepted, default | [ADR-0006](03-architecture-decisions/0006-database-default-postgresql.md) | [database](01-cookbooks/database/README.md) | Inside [node-fastify](starters/node-fastify/README.md) |
 | Database (MongoDB) | Accepted, by project election | [ADR-0007](03-architecture-decisions/0007-database-mongodb-alternative.md) | [database](01-cookbooks/database/README.md) | None |
-| API architecture | Future | None yet | [Reserved](08-future-domains/api/README.md) | None |
+| API architecture | Accepted | [ADR-0008](03-architecture-decisions/0008-api-contract-openapi.md) | [api](01-cookbooks/api/README.md) | Inside [node-fastify](starters/node-fastify/README.md) |
 | DevOps and cloud | Future | None yet | [Reserved](08-future-domains/devops-cloud/README.md) | None |
 | Security and observability | Future | None yet | [Reserved](08-future-domains/security-observability/README.md) | None |
 | AI engineering | Future | None yet | [Reserved](08-future-domains/ai-engineering/README.md) | None |
@@ -48,8 +49,8 @@ flowchart LR
     P[("PostgreSQL + Drizzle<br/>ADR-0006")]
     M[("MongoDB<br/>ADR-0007")]
   end
-  V -- "shared auth and API contract" --> F
-  N -- "shared auth and API contract" --> F
+  V -- "REST + OpenAPI, ADR-0008" --> F
+  N -- "REST + OpenAPI, ADR-0008" --> F
   F --> P
   F -. "only by project ADR" .-> M
 ```
@@ -133,6 +134,7 @@ See [CONTRIBUTING](CONTRIBUTING.md) and [GOVERNANCE](GOVERNANCE.md) for the full
 - [Frontend standard](00-approved-standards/frontend-standard.md) · [technology selection](00-approved-standards/frontend-technology-selection.md)
 - [Backend standard](00-approved-standards/backend-standard.md) · [technology selection](00-approved-standards/backend-technology-selection.md)
 - [Database standard](00-approved-standards/database-standard.md)
+- [API standard](00-approved-standards/api-standard.md) · [technology selection](00-approved-standards/api-technology-selection.md)
 - [Production quality gates](00-approved-standards/production-quality-gates.md)
 
 </details>
@@ -143,6 +145,7 @@ See [CONTRIBUTING](CONTRIBUTING.md) and [GOVERNANCE](GOVERNANCE.md) for the full
 - React + Vite: [normative guide](01-cookbooks/frontend/react-vite/Production-Ready%20React%20%2B%20Vite%20%2B%20TypeScript%20Architecture%20Guide.md) · [companion](01-cookbooks/frontend/react-vite/Runtime%20and%20Distributed%20Front-End%20Engineering%20Practices.md)
 - Next.js: [reference](01-cookbooks/frontend/nextjs/README.md)
 - Node + Fastify: [normative guide](01-cookbooks/backend/node-fastify/Production-Ready%20Node.js%20%2B%20Fastify%20%2B%20TypeScript%20Architecture%20Guide.md) · [companion](01-cookbooks/backend/node-fastify/Distributed%20Backend%20%26%20Runtime%20Engineering%20Practices.md) · [principles (proposed)](01-cookbooks/backend/node-fastify/backend-engineering-principles.md)
+- API: [overview](01-cookbooks/api/README.md) · [normative guide](01-cookbooks/api/Production-Ready%20REST%20%2B%20OpenAPI%20%2B%20TypeScript%20API%20Guide.md) · [principles](01-cookbooks/api/principles.md) · [alternatives](01-cookbooks/api/API%20Protocol%20Alternatives%20Guide.md) · [companion](01-cookbooks/api/API%20Contract%20%26%20Distributed%20Practices.md)
 - Database: [shared rules](01-cookbooks/database/README.md) · [PostgreSQL guide](01-cookbooks/database/Production-Ready%20PostgreSQL%20%2B%20Drizzle%20Guide.md) · [MongoDB guide](01-cookbooks/database/MongoDB%20Alternative%20Guide.md) · [companion](01-cookbooks/database/Distributed%20Data%20%26%20High-Scale%20Practices.md)
 
 </details>
@@ -157,6 +160,8 @@ See [CONTRIBUTING](CONTRIBUTING.md) and [GOVERNANCE](GOVERNANCE.md) for the full
 - [ADR-0005 Backend architecture](03-architecture-decisions/0005-backend-architecture.md)
 - [ADR-0006 PostgreSQL default](03-architecture-decisions/0006-database-default-postgresql.md)
 - [ADR-0007 MongoDB alternative](03-architecture-decisions/0007-database-mongodb-alternative.md)
+- [ADR-0008 API contract](03-architecture-decisions/0008-api-contract-openapi.md)
+- [ADR-0009 API protocol alternatives](03-architecture-decisions/0009-api-protocol-alternatives.md)
 
 </details>
 

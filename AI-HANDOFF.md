@@ -43,7 +43,7 @@ Next.js is the secondary React framework, selected only when the product needs s
 - `01-cookbooks/backend/node-fastify/`: Backend ADR-0005 baseline guides (normative guide, educational companion, proposed principles).
 - `01-cookbooks/database/`: Database ADR-0006 PostgreSQL 18.x default, Database ADR-0007 MongoDB alternative election, shared cookbook rules, both engine guides and distributed-data companion.
 - `starters/node-fastify/`: PostgreSQL-backed Fastify reference implementation for the backend and database domains.
-- `08-future-domains/`: only domains not yet accepted. API/DevOps/AI/system-design/security/mobile remain reserved; no technology choices approved.
+- `08-future-domains/`: only domains not yet accepted. DevOps/AI/system-design/security/mobile remain reserved; no technology choices approved.
 - `starters/react-vite/`: canonical auth/dashboard starter on `main`; PR #6 merged after product, documentation and advanced-workbench checks passed. No Next.js starter exists yet.
 - `website/`: Astro + Starlight documentation website source with four-path navigation.
 - `docs/`: repository navigation and portal information-architecture diagram.
@@ -61,7 +61,7 @@ Next.js is the secondary React framework, selected only when the product needs s
 
 Backend Engineering is governed by accepted [Backend ADR-0005](03-architecture-decisions/0005-backend-architecture.md). Follow its [normative Node.js + Fastify guide](01-cookbooks/backend/node-fastify/Production-Ready%20Node.js%20%2B%20Fastify%20%2B%20TypeScript%20Architecture%20Guide.md); the [distributed-runtime companion](01-cookbooks/backend/node-fastify/Distributed%20Backend%20%26%20Runtime%20Engineering%20Practices.md) is educational only. The accepted backend-domain baseline is Node.js 26, Fastify 5.12.x (minimum patched 5.12.10), TypeScript strict mode, TypeBox, Pino and Vitest. It is not a company-wide framework mandate.
 
-The existing backend starter now uses PostgreSQL/Drizzle for users, sessions, audit events and tasks while preserving cookie-default/bearer-fallback auth, opaque server-side sessions, Argon2id hashing, CSRF and allowlisted credentialed CORS. Follow Database ADR-0006 for the PostgreSQL path; do not ship MongoDB in the starter. MongoDB requires a project-specific election ADR under Database ADR-0007. Extend the existing starter in place. Do not create a second starter or edit frontend ADR-0002/0003. API governance, DevOps/cloud, enterprise identity, observability, AI, system design and mobile/desktop remain separate domains.
+The existing backend starter now uses PostgreSQL/Drizzle for users, sessions, audit events and tasks while preserving cookie-default/bearer-fallback auth, opaque server-side sessions, Argon2id hashing, CSRF and allowlisted credentialed CORS. Follow Database ADR-0006 for the PostgreSQL path; do not ship MongoDB in the starter. MongoDB requires a project-specific election ADR under Database ADR-0007. Extend the existing starter in place. Do not create a second starter or edit frontend ADR-0002/0003. DevOps/cloud, enterprise identity, observability, AI, system design and mobile/desktop remain separate domains.
 
 ## Database Engineering source of truth
 
@@ -69,6 +69,12 @@ The existing backend starter now uses PostgreSQL/Drizzle for users, sessions, au
 - MongoDB 8.x is a documented alternative elected only through a reviewed project ADR under [Database ADR-0007](03-architecture-decisions/0007-database-mongodb-alternative.md).
 - The canonical starter ships only PostgreSQL + Drizzle; Testcontainers tests require Docker locally.
 - See the [database-standard pointer](00-approved-standards/database-standard.md) and [database cookbook](01-cookbooks/database/README.md).
+
+## API source of truth
+
+- REST with OpenAPI 3.1 is the default under [API ADR-0008](03-architecture-decisions/0008-api-contract-openapi.md); [API ADR-0009](03-architecture-decisions/0009-api-protocol-alternatives.md) governs other protocols.
+- The normative guide is in `01-cookbooks/api/`. Errors are `ApiError`; the `/api/v1/` prefix lives in the base URL.
+- `starters/node-fastify/src/api/openapi.json` is generated. Regenerate it with `pnpm openapi:generate`; never edit it.
 
 ## Next actions in priority order
 

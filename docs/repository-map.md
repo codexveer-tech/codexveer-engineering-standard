@@ -42,6 +42,10 @@ The generated `website/src/content/docs/source/` directory is a read-only mirror
 
 [ADR-0005](../03-architecture-decisions/0005-backend-architecture.md) controls the backend baseline, [ADR-0006](../03-architecture-decisions/0006-database-default-postgresql.md) the PostgreSQL default and [ADR-0007](../03-architecture-decisions/0007-database-mongodb-alternative.md) the MongoDB election path. Their guides are in [01-cookbooks/backend/node-fastify](../01-cookbooks/backend/node-fastify/README.md) and [01-cookbooks/database](../01-cookbooks/database/README.md).
 
+## API source of truth
+
+[ADR-0008](../03-architecture-decisions/0008-api-contract-openapi.md) controls the API contract and [ADR-0009](../03-architecture-decisions/0009-api-protocol-alternatives.md) other protocols. Guides are in [01-cookbooks/api](../01-cookbooks/api/README.md).
+
 ## React + Vite source of truth
 
 [ADR-0002](../03-architecture-decisions/0002-frontend-architecture.md) controls the frontend implementation. The Architecture Guide is normative; the Runtime and Distributed Front-End Engineering Practices companion is educational only.

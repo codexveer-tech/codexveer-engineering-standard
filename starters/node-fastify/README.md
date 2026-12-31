@@ -60,16 +60,18 @@ Both modes use opaque server-side credentials, not JWT. Access tokens expire aft
 
 ## Routes
 
+Application routes are served under `/api/v1`, so clients use the base URL `http://localhost:3000/api/v1/`. Health and `/openapi.json` are unversioned. Auth paths described above are relative to that base.
+
 | Method | Path | Purpose |
 |---|---|---|
-| GET | `/auth/csrf` | Issue the cookie-mode CSRF cookie |
-| POST | `/auth/login` | Create a session |
-| GET | `/auth/me` | Return the authenticated user |
-| POST | `/auth/refresh` | Rotate cookie session or bearer access token |
-| POST | `/auth/logout` | Revoke the active session |
-| GET | `/dashboard` | Protected dashboard demo |
-| POST | `/dashboard/echo` | Protected JSON POST for refresh/replay integration tests |
-| GET | `/openapi.json` | Minimal OpenAPI contract for the auth endpoints |
+| GET | `/api/v1/auth/csrf` | Issue the cookie-mode CSRF cookie |
+| POST | `/api/v1/auth/login` | Create a session |
+| GET | `/api/v1/auth/me` | Return the authenticated user |
+| POST | `/api/v1/auth/refresh` | Rotate cookie session or bearer access token |
+| POST | `/api/v1/auth/logout` | Revoke the active session |
+| GET | `/api/v1/dashboard` | Protected dashboard demo |
+| POST | `/api/v1/dashboard/echo` | Protected JSON POST for refresh/replay integration tests |
+| GET | `/openapi.json` | Generated OpenAPI 3.1 specification |
 | GET | `/health/live` | Process liveness |
 | GET | `/health/ready` | Database-backed readiness check |
 | GET | `/api/v1/tasks` | List demo tasks |
@@ -78,7 +80,7 @@ Both modes use opaque server-side credentials, not JWT. Access tokens expire aft
 
 The four auth endpoint success shapes are frozen and flat. Cookie refresh and logout use empty 204 responses. Errors use direct `ApiError` bodies (`{ message, code, details? }`), not a nested `error` property.
 
-The starter's `/openapi.json` is a deliberately small schema-backed demonstration for auth routes. Production services should register `@fastify/swagger` to generate the complete OpenAPI document from all route schemas.
+`src/api/openapi.json` is generated from the route schemas by `@fastify/swagger`; do not edit it. After changing a route, run `pnpm openapi:generate` (needs Docker), review the diff and commit it. `pnpm test` fails when the committed file differs or a response does not match it. Frontends consume this file.
 
 ## Configuration
 
@@ -145,6 +147,7 @@ Do not use `db:push` in staging or production. PostgreSQL migrations follow expa
 
 ## Governing documents
 
+- [API ADR-0008 — contract](../../03-architecture-decisions/0008-api-contract-openapi.md)
 - [Backend ADR-0005](../../03-architecture-decisions/0005-backend-architecture.md)
 - [Database ADR-0006 — PostgreSQL default](../../03-architecture-decisions/0006-database-default-postgresql.md)
 - [Normative PostgreSQL + Drizzle guide](../../01-cookbooks/database/Production-Ready%20PostgreSQL%20%2B%20Drizzle%20Guide.md)

@@ -18,7 +18,7 @@
 | P8 | Developer onboarding and public knowledge | Practical assessments, articles, diagrams and case studies | Planned |
 | P9 | Backend Engineering | Accepted Node.js + Fastify backend domain and PostgreSQL-backed auth/task starter | ADR accepted; database integration implemented with this delivery |
 | P10 | Database Engineering | PostgreSQL 18 default, MongoDB alternative, database guides and PostgreSQL starter path | ADRs and cookbook accepted; starter integration implemented with this delivery |
-| P11 | Other engineering domains | API/DevOps/AI/system-design/security/mobile packs | Reserved structure; no technical choices approved |
+| P11 | Other engineering domains | DevOps/AI/system-design/security/mobile packs | Reserved structure; no technical choices approved |
 
 ## P0 — Repository foundation
 
@@ -121,7 +121,14 @@ The accepted Node 26 + Fastify 5.12.x baseline applies to the backend domain, no
 
 ## P10 — Other future engineering domains (reserved)
 
-API architecture, DevOps/cloud, AI engineering, system design, security/observability and mobile/desktop remain reserved. Use the domain-pack template when a domain is formally opened. Do not select technologies in placeholders.
+DevOps/cloud, AI engineering, system design, security/observability and mobile/desktop remain reserved. Use the domain-pack template when a domain is formally opened. Do not select technologies in placeholders.
+
+## API Architecture
+
+- [x] Accept ADR-0008 and ADR-0009 and publish the API cookbook.
+- [x] Generate the starter specification, add contract tests and serve under `/api/v1/`.
+- [ ] Return 400, not 500, for malformed JSON and non-UUID ids.
+- [ ] Implement pagination and idempotency keys when an endpoint needs them.
 
 ## Execution rules
 
