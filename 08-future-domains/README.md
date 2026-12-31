@@ -8,14 +8,13 @@ Every domain starts as a proposal, not as an implied technology decision. When w
 
 | Domain | Status | Focus |
 |---|---|---|
-| [API architecture](api/README.md) | Reserved | REST, GraphQL, webhooks, events and contract governance |
 | [DevOps and cloud](devops-cloud/README.md) | Reserved | CI/CD, environments, deployment, infrastructure and operations |
 | [AI engineering](ai-engineering/README.md) | Reserved | LLMs, agents, RAG, evaluations, safety and cost |
 | [System design](system-design/README.md) | Reserved | Distributed systems, scale, resilience and consistency |
 | [Security and observability](security-observability/README.md) | Reserved | Threat modelling, monitoring, incident response and auditability |
 | [Mobile and desktop](mobile-desktop/README.md) | Reserved | Native platforms, desktop runtimes and cross-platform product design |
 
-**Boundary:** nothing here is an approved technology choice. API, cloud, enterprise identity and observability decisions remain open, and accepted standards must not silently make them.
+**Boundary:** nothing here is an approved technology choice. Cloud, enterprise identity and observability decisions remain open, and accepted standards must not silently make them.
 
 ## Promotion
 

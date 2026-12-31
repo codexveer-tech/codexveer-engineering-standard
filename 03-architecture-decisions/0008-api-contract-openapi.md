@@ -108,4 +108,4 @@ A breaking contract change, a second public client with different needs, or a ma
 
 ## Changelog
 
-- 2027-01-01: Accepted. No legacy API chapters existed, so none were removed.
+- 2027-01-01: Accepted. No legacy API chapters existed. The reserved placeholder `08-future-domains/api/README.md` was replaced by `01-cookbooks/api/README.md`.

@@ -24,7 +24,7 @@ The architecture decisions, technology selections, cookbooks, starters and refer
 | Backend | Accepted | [ADR-0005](03-architecture-decisions/0005-backend-architecture.md) | [backend/node-fastify](01-cookbooks/backend/node-fastify/README.md) | [node-fastify](starters/node-fastify/README.md) |
 | Database (PostgreSQL) | Accepted, default | [ADR-0006](03-architecture-decisions/0006-database-default-postgresql.md) | [database](01-cookbooks/database/README.md) | Inside [node-fastify](starters/node-fastify/README.md) |
 | Database (MongoDB) | Accepted, by project election | [ADR-0007](03-architecture-decisions/0007-database-mongodb-alternative.md) | [database](01-cookbooks/database/README.md) | None |
-| API architecture | Future | None yet | [Reserved](08-future-domains/api/README.md) | None |
+| API architecture | Accepted | [ADR-0008](03-architecture-decisions/0008-api-contract-openapi.md) | [api](01-cookbooks/api/README.md) | Inside [node-fastify](starters/node-fastify/README.md) |
 | DevOps and cloud | Future | None yet | [Reserved](08-future-domains/devops-cloud/README.md) | None |
 | Security and observability | Future | None yet | [Reserved](08-future-domains/security-observability/README.md) | None |
 | AI engineering | Future | None yet | [Reserved](08-future-domains/ai-engineering/README.md) | None |
