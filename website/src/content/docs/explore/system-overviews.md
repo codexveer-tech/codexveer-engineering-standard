@@ -5,22 +5,11 @@ description: High-level reference architectures and how to read them.
 
 System overviews explain responsibilities and boundaries before selecting implementation details.
 
-## Current diagrams
+## Current architecture references
 
-The React + Vite cookbook maintains editable Mermaid diagrams for:
+The current React + Vite architecture is documented in two maintained sources:
 
-- product and framework selection;
-- application data flow;
-- feature-first architecture;
-- cross-tab and realtime coordination;
-- quality and delivery pipeline;
-- AI-assisted engineering loop;
-- monorepo evolution;
-- approved framework selection;
-- URL state and the TanStack Query cache.
+- [ADR-0002: React + Vite architecture](/source/03-architecture-decisions/0002-frontend-architecture.md) records the approved decisions, constraints and rationale.
+- [Production-Ready React + Vite + TypeScript Architecture Guide](/source/01-cookbooks/frontend/react-vite/Production-Ready%20React%20%2B%20Vite%20%2B%20TypeScript%20Architecture%20Guide.md) provides the implementation guide for the canonical starter.
 
-Open the [canonical architecture diagram catalogue](/source/01-cookbooks/frontend/react-vite/assets/architecture-diagrams/).
-
-## Reading rule
-
-A diagram is a model, not an implementation contract. Confirm scale, security, compliance, data ownership and deployment requirements before adopting a design.
+These sources supersede the former architecture-diagram catalogue. Treat examples as explanatory models, and verify scale, security, compliance, data ownership and deployment requirements before adopting a design.

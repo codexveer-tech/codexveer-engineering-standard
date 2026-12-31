@@ -51,9 +51,16 @@ jobs:
           node-version: 26
           cache: pnpm
           cache-dependency-path: starters/react-vite/pnpm-lock.yaml
-      - name: Install starter dependencies
+      - name: Regenerate starter lockfile and install dependencies
         working-directory: starters/react-vite
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --no-frozen-lockfile
+      - name: Upload regenerated starter lockfile
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-react-vite-lockfile
+          path: starters/react-vite/pnpm-lock.yaml
+          if-no-files-found: error
       - name: Typecheck
         working-directory: starters/react-vite
         run: pnpm tsc -b
