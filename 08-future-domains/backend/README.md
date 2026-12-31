@@ -48,7 +48,11 @@ Included: Node runtimes, service bootstrapping, modular monoliths, feature modul
 
 Excluded until separately standardised: choosing a production database, ORM, message broker, cloud provider, API gateway, identity provider, container/orchestration platform or observability vendor.
 
-## Verification status\n\nThe Node + Fastify starter now has an isolated GitHub Actions workflow at [backend-checks.yml](../../.github/workflows/backend-checks.yml). It runs dependency installation, typecheck, lint, unit/HTTP integration tests, production build and the repository link check. Its generated lockfile is committed only after a successful run. Check the latest run before treating the backend starter as verified.\n\n## Publication and approval rules
+## Verification status
+
+The Node + Fastify starter passed the isolated [Backend Checks workflow #52921264239](https://github.com/codexveer-tech/codexveer-engineering-standard/actions/runs/52921264239): dependency installation, typecheck, lint, unit/HTTP integration tests, production build and repository link validation. The verified pnpm lockfile has been committed. Subsequent runs use frozen installs.
+
+## Publication and approval rules
 
 - The engineering principles are proposed as the initial baseline for owner review.
 - Framework/package versions in the starter are a tested snapshot, not permanent company policy.
