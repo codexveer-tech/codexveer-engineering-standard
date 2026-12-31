@@ -67,7 +67,7 @@ The existing backend starter now demonstrates cookie-default and bearer-fallback
 2. Review the accepted backend baseline against the first real service use case; use a separate ADR to change material decisions.
 3. Confirm backend auth, coverage, website sync and all CI checks pass using the committed frozen lockfile.
 4. Add durable persistence only after Database Engineering makes its own technology decision.
-5. Add authentication/authorization integration only after the project's identity and permission model is approved.
+5. Replace the demo identity/session source with project-approved user and persistent session adapters only after separate identity and Database Engineering decisions.
 6. Complete manual keyboard-only, screen-reader and responsive review of the four portal paths and frontend starter.
 7. Enrich learning paths with named, verified official resources, exercises, expected outcomes and review dates.
 8. Continue technical review of the normative guide examples and dated version claims.
