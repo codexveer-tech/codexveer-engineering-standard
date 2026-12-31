@@ -33,7 +33,7 @@ jobs:
           node-version: 26
       - name: Install dependencies
         working-directory: 08-future-domains/backend/starters/node-fastify
-        run: pnpm install --no-frozen-lockfile
+        run: pnpm install --frozen-lockfile
       - name: Typecheck
         working-directory: 08-future-domains/backend/starters/node-fastify
         run: pnpm typecheck
