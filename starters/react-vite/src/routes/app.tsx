@@ -9,6 +9,14 @@ export const Route = createFileRoute("/app")({
       : await context.queryClient.fetchQuery(authMeQuery).catch(() => null);
 
     if (!session?.user) throw redirect({ to: "/auth/login" });
+
+    // Make the verified session available to every child route.
+    return {
+      auth: {
+        user: session.user,
+        isLoading: false,
+      },
+    };
   },
   component: () => (
     <AppShell>
