@@ -19,6 +19,7 @@
     "test:run": "vitest run",
     "test:watch": "vitest",
     "openapi:generate": "vitest run -u contract",
+    "db:check": "node scripts/check-migrations.mjs",
     "db:generate": "node --env-file-if-exists=.env ./node_modules/drizzle-kit/bin.cjs generate",
     "db:migrate": "node --env-file-if-exists=.env ./node_modules/drizzle-kit/bin.cjs migrate",
     "release:migrate": "node --env-file-if-exists=.env dist/cli/migrate.js",

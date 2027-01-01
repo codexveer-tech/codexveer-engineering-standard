@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0 — 2027-01-01
+
+- CI actions are pinned to exact commits, and checkout no longer keeps its access token.
+- `pnpm db:check` in the back-end starter fails when a schema change has no migration. CI and `scripts/verify.mjs` run it.
+- README: where to start by goal, and what we use and why.
+
 ## 1.3.0 — 2027-01-01
 
 - The backend, database, API, deployment and security guides now share a layout: how to read them, common mistakes, a checklist and official references. No rule changed.

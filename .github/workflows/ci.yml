@@ -24,14 +24,15 @@ jobs:
     outputs:
       areas: ${{ steps.areas.outputs.areas }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          persist-credentials: false
           # The pull request merge commit and its base, enough for a diff.
           fetch-depth: 2
       - name: Review new dependencies
         # Fails only when this pull request adds a known high or critical vulnerability.
         if: github.event_name == 'pull_request'
-        uses: actions/dependency-review-action@v5
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: high
       - name: Detect changed areas
@@ -53,7 +54,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup-project
         with:
           directory: website
@@ -70,7 +73,9 @@ jobs:
       run:
         working-directory: starters/react-vite
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup-project
         with:
           directory: starters/react-vite
@@ -92,12 +97,16 @@ jobs:
       run:
         working-directory: starters/node-fastify
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup-project
         with:
           directory: starters/node-fastify
       - run: pnpm typecheck
       - run: pnpm lint
+      - name: Every schema change has its migration
+        run: pnpm db:check
       - run: pnpm test
       - run: pnpm build
       - name: Start the local development database
@@ -126,7 +135,9 @@ jobs:
       run:
         working-directory: starters/react-vite
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup-project
         with:
           directory: starters/react-vite
@@ -145,7 +156,9 @@ jobs:
       run:
         working-directory: labs/react-vite/workbench
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: ./.github/actions/setup-project
         with:
           directory: labs/react-vite/workbench
