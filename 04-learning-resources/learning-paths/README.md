@@ -19,4 +19,4 @@ Learning paths turn the approved standards and cookbooks into progressive practi
 5. Submit reviewable work and explain the trade-offs.
 6. Advance based on demonstrated outcomes, not elapsed time or pages read.
 
-Future API, DevOps, AI and system-design paths belong with their own domain packs.
+Future DevOps, AI and system-design paths belong with their own domain packs.

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 — 2027-01-01
+
+- Brought the roadmap up to date and added the open items and hosting questions.
+- Added the database technology selection record.
+- Corrected stale descriptions in ADR-0005 and the backend guide. No decision changed.
+- Added a study path, run instructions, a roadmap diagram and a screenshot to the README.
+- Moved the bundle and continuity note into `docs/`.
+
 ## 0.6.1 — 2027-01-01
 
 - Fixed the React starter being unable to sign in to the backend starter: it now requests the CSRF cookie before login.

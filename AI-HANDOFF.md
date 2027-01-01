@@ -19,7 +19,7 @@ Before editing, inspect current main, file tree, commits, issues/PRs and the lat
 - Branch: `main`
 - Owner: `@codexveer-tech`
 - Mission: public non-confidential engineering standards and learning system.
-- Current technical domains: frontend baseline (React + Vite primary; Next.js 16.5.x secondary when justified, governed by frontend ADR-0002/0003) and Backend Engineering (accepted backend-domain baseline in Backend ADR-0005; not a company-wide framework mandate).
+- Current technical domains: frontend baseline (React + Vite primary; Next.js 16.5.x secondary when justified, governed by frontend ADR-0002/0003) Backend (ADR-0005; not a company-wide framework mandate), Database (ADR-0006/0007) and API (ADR-0008/0009).
 - Documentation website paths: Explore, Learn, Engineering, Reference.
 
 ## React + Vite frontend source of truth

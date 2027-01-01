@@ -2,7 +2,9 @@
 
 # Codexveer Engineering Standard
 
-The architecture decisions, technology selections, cookbooks, starters and reference material behind how Codexveer builds software.
+The architecture decisions, technology selections, cookbooks, starters and reference material behind how Codexveer builds software. Use it two ways: as **study material** and as the **engineering roadmap**.
+
+**[Study it](#study-path)** · **[Run it](#run-the-starters)** · **[Find a decision](#domain-index)** · **[See the roadmap](#roadmap)** · **[Change it](#make-a-change)**
 
 ## Quick links
 
@@ -64,25 +66,26 @@ flowchart LR
 
 When two documents disagree, follow the one further left and fix the other. A project may override a default only through its own accepted ADR.
 
-## Start a new project
+## Study path
 
-1. Pick the domains you need from the [domain index](#domain-index).
-2. Read the ADR for each one.
-3. Copy the starter and run its checks.
-4. Follow the cookbook's normative guide as you build.
-5. Read the companion guides when you need advanced practices.
+New here? Follow the stages in order. Each ends with something you can show.
 
-The [kickoff template](05-templates/project-kickoff.md) and [product blueprints](02-project-blueprints/README.md) help with requirements.
+| Stage | Read | Do | You can now |
+|---|---|---|---|
+| 1. Foundations | [Frontend foundations](04-learning-resources/learning-paths/frontend-foundations.md) | Run both starters | Explain how a request travels from screen to database |
+| 2. Frontend | [React + Vite path](04-learning-resources/learning-paths/react-vite-professional.md) · [ADR-0002](03-architecture-decisions/0002-frontend-architecture.md) | Add a feature with its own tests | Place code in the right layer |
+| 3. Backend | [Backend path](04-learning-resources/learning-paths/backend-engineering.md) · [exercises](04-learning-resources/learning-paths/backend-exercises.md) | Add a route with schemas | Validate input and return safe errors |
+| 4. Data | [Database cookbook](01-cookbooks/database/README.md) | Add a table and migration | Change a schema without breaking the running app |
+| 5. Contract | [API cookbook](01-cookbooks/api/README.md) | Regenerate the OpenAPI file | Change an API without surprising its clients |
+| 6. Judgement | [Blueprints](02-project-blueprints/README.md) · companion guides | Write an [ADR](05-templates/architecture-decision-record.md) | Defend a trade-off |
 
-**Frontend**, from `starters/react-vite/`:
+Starting a real project? Use the [kickoff template](05-templates/project-kickoff.md), read the ADR for each domain you need, then copy the starters.
 
-```bash
-corepack enable
-pnpm install --frozen-lockfile
-pnpm dev
-```
+## Run the starters
 
-**Backend**, from `starters/node-fastify/` (Node.js 26 and a local PostgreSQL 18 database):
+You need Node.js 26, pnpm and a local PostgreSQL 18 database.
+
+**1. Backend**, in `starters/node-fastify/`, on port 4000. Set `DATABASE_URL` in `.env` before migrating.
 
 ```bash
 corepack enable
@@ -91,6 +94,27 @@ cp .env.example .env
 pnpm db:migrate
 pnpm dev
 ```
+
+**2. Frontend**, in `starters/react-vite/`, on port 3000:
+
+```bash
+pnpm install --frozen-lockfile
+cp .env.example .env
+pnpm dev
+```
+
+Sign in with the local demo account from the [backend starter](starters/node-fastify/README.md).
+
+![The React starter's dashboard after signing in to the Fastify starter](docs/assets/starter-dashboard.png)
+
+## Roadmap
+
+```mermaid
+flowchart LR
+  F["Frontend ✓"] --> B["Backend ✓"] --> D["Database ✓"] --> A["API ✓"] --> O["DevOps and cloud<br/>next"] --> R["Security · System design<br/>AI · Mobile<br/>reserved"]
+```
+
+✓ means accepted and documented, not deployed. Open work is listed in the [roadmap](ROADMAP.md).
 
 ## Make a change
 
@@ -104,7 +128,7 @@ node scripts/verify.mjs             # every gate, in parallel
 node scripts/verify.mjs --changed   # only what differs from origin/main
 ```
 
-CI runs the same gates on pull requests, and only for the areas you touched. Backend database tests need Docker locally.
+CI runs the same gates on pull requests, and only for the areas you touched. Backend database tests need Docker locally; the sign-in test across both starters needs PostgreSQL 18.
 
 See [CONTRIBUTING](CONTRIBUTING.md) and [GOVERNANCE](GOVERNANCE.md) for the full process.
 
@@ -133,7 +157,7 @@ See [CONTRIBUTING](CONTRIBUTING.md) and [GOVERNANCE](GOVERNANCE.md) for the full
 
 - [Frontend standard](00-approved-standards/frontend-standard.md) · [technology selection](00-approved-standards/frontend-technology-selection.md)
 - [Backend standard](00-approved-standards/backend-standard.md) · [technology selection](00-approved-standards/backend-technology-selection.md)
-- [Database standard](00-approved-standards/database-standard.md)
+- [Database standard](00-approved-standards/database-standard.md) · [technology selection](00-approved-standards/database-technology-selection.md)
 - [API standard](00-approved-standards/api-standard.md) · [technology selection](00-approved-standards/api-technology-selection.md)
 - [Production quality gates](00-approved-standards/production-quality-gates.md)
 
@@ -188,7 +212,7 @@ See [CONTRIBUTING](CONTRIBUTING.md) and [GOVERNANCE](GOVERNANCE.md) for the full
 <summary>Project and governance</summary>
 
 - [Project context](PROJECT_CONTEXT.md) · [roadmap](ROADMAP.md) · [changelog](CHANGELOG.md) · [repository map](docs/repository-map.md)
-- [Agent instructions](AGENTS.md) · [AI handoff](AI-HANDOFF.md) · [bundle and continuity](BUNDLE-AND-CONTINUITY.md)
+- [Agent instructions](AGENTS.md) · [AI handoff](AI-HANDOFF.md) · [bundle and continuity](docs/bundle-and-continuity.md)
 - [Governance](GOVERNANCE.md) · [contributing](CONTRIBUTING.md) · [security](SECURITY.md) · [code of conduct](CODE_OF_CONDUCT.md)
 
 </details>

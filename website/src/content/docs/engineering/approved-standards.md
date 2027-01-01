@@ -10,6 +10,7 @@ Approved standards are the company policy layer. They define defaults and requir
 - [Backend standard](/source/00-approved-standards/backend-standard/)
 - [Database standard](/source/00-approved-standards/database-standard/)
 - [API standard](/source/00-approved-standards/api-standard/)
+- [Database technology selection](/source/00-approved-standards/database-technology-selection/)
 - [Production quality gates](/source/00-approved-standards/production-quality-gates/)
 
 A cookbook may describe optional tools or alternatives. Mention in a cookbook does not make a tool mandatory.

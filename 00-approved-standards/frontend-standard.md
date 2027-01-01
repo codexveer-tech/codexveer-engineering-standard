@@ -1,1 +1,3 @@
+# Frontend Standard
+
 The React + Vite frontend standard is defined by ADR-0002 (03-architecture-decisions/0002-frontend-architecture.md) and its two canonical guides. Next.js is the secondary framework when product requirements justify server rendering, SEO metadata or integrated server capabilities; its framework-specific decisions are defined by ADR-0003 (03-architecture-decisions/0003-frontend-nextjs.md). Do not restate the stack here.

@@ -9,7 +9,7 @@ git clone https://github.com/codexveer-tech/codexveer-engineering-standard.git
 cd codexveer-engineering-standard
 ```
 
-Start with `README.md`, then `PROJECT_CONTEXT.md`, `ROADMAP.md`, `AI-HANDOFF.md` and `AGENTS.md`.
+Start with [README](../README.md), then [project context](../PROJECT_CONTEXT.md), [roadmap](../ROADMAP.md), [AI handoff](../AI-HANDOFF.md) and [agent instructions](../AGENTS.md).
 
 ## Four documentation paths
 
@@ -25,6 +25,7 @@ The website source is `website/`; canonical Markdown remains in the root folders
 - Canonical React + Vite frontend starter: `starters/react-vite/`.
 - Astro + Starlight portal: `website/`.
 - Backend Engineering: `03-architecture-decisions/0005-backend-architecture.md`, `01-cookbooks/backend/node-fastify/` and `starters/node-fastify/`.
+- API architecture: `03-architecture-decisions/0008-api-contract-openapi.md` and `01-cookbooks/api/`.
 - Database Engineering: `03-architecture-decisions/0006-database-default-postgresql.md`, `03-architecture-decisions/0007-database-mongodb-alternative.md` and `01-cookbooks/database/`.
 - Reserved, not-yet-accepted engineering domains: `08-future-domains/`.
 - Reusable template for opening a domain: `05-templates/domain-pack/`.
@@ -34,15 +35,11 @@ The frontend starter deliberately does not choose a backend, database or hosting
 ## Quality commands
 
 ```bash
-node scripts/verify.mjs   # everything below, in parallel
-node scripts/check-links.mjs
-node scripts/sync-website-content.mjs
-cd website && pnpm install --frozen-lockfile && pnpm build
-cd ../starters/react-vite && pnpm install --frozen-lockfile && pnpm typecheck && pnpm lint && pnpm test:run && pnpm build
-cd ../node-fastify && pnpm install --frozen-lockfile && pnpm typecheck && pnpm lint && pnpm test:run && pnpm build
+node scripts/verify.mjs             # every CI gate
+node scripts/verify.mjs --changed   # only what differs from origin/main
 ```
 
-For Playwright, install Chromium with `pnpm exec playwright install chromium` and run `pnpm test:e2e`.
+Backend tests need Docker. The sign-in test across both starters needs PostgreSQL 18 at `DATABASE_URL`.
 
 ## Public / private boundary
 

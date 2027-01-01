@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" role="img" aria-labelledby="t d">
   <title id="t">Codexveer Engineering Standard</title>
-  <desc id="d">Architecture decisions, standards, cookbooks and starters for frontend, backend and database engineering.</desc>
+  <desc id="d">Architecture decisions, standards, cookbooks and starters for frontend, backend, database and API engineering.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#090d12"/><stop offset="1" stop-color="#121b25"/></linearGradient>
     <linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#7fe0d3"/><stop offset="1" stop-color="#75b7f3"/></linearGradient>
