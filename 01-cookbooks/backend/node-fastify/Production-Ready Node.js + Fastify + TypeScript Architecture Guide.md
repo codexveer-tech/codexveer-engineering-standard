@@ -4,6 +4,12 @@
 **Authority:** Backend ADR-0005 is the accepted decision record. This guide defines how to implement it. Where a sentence conflicts with ADR-0005, ADR-0005 wins.  
 **Companion:** [Distributed Backend & Runtime Engineering Practices](Distributed%20Backend%20%26%20Runtime%20Engineering%20Practices.md) is educational only and does not add mandatory defaults.
 
+## How to read this guide
+
+**Why it exists.** So that every backend service is built the same way: a person who has read one can find their way around the next.
+
+Read sections 1 to 4 for the shape of a service, then the section for what you are changing. Section 15 is the checklist before review.
+
 ## 1. Purpose and decision hierarchy
 
 This is the implementation source of truth for Codexveer Node.js backend services covered by Backend ADR-0005. It turns the accepted runtime, framework, feature boundaries, contracts, security requirements and quality gates into a repeatable implementation approach.
@@ -399,3 +405,21 @@ Before approving a backend change, confirm:
 - [ ] Timeouts, resource limits, health, shutdown and rollback have been considered.
 - [ ] No database, identity, hosting or future-domain decision is smuggled into the backend change.
 - [ ] README, ADR, cookbook and operational handover are aligned.
+
+## Common mistakes
+
+| Mistake | What goes wrong | Do instead |
+|---|---|---|
+| Reading `process.env` inside a feature | Bad values show up on a user's request instead of at startup | Validate once and pass the configuration in (section 5) |
+| Leaving out the response schema | Internal fields can reach the client | Declare a schema for every response (section 6) |
+| Running the session check before the rate limit | Requests without a session are never counted | Keep the hook order in section 3 |
+| Querying the database from a route | Rules cannot be tested without a server | Route to use case to repository (section 4) |
+| Importing another feature's internals | Changing one feature breaks another | Share through a contract, enforced by lint (section 4) |
+
+## References
+
+Official sources. Where one disagrees with an accepted decision here, the decision applies until it is changed.
+
+- [Fastify documentation](https://fastify.dev/docs/latest/)
+- [TypeBox](https://github.com/sinclairzx81/typebox)
+- [Pino](https://getpino.io/)

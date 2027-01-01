@@ -24,7 +24,7 @@ flowchart LR
 | P1 | React + Vite architecture | ADR-0002 and two canonical architecture guides | Complete; guide examples to be rechecked |
 | P2 | Canonical React + Vite starter | Auth, session and protected-route example | Passing in CI; manual reviews open |
 | P3 | Four-path documentation portal | Explore, Learn, Engineering and Reference website | Builds in CI; not deployed |
-| P4 | Learning library | Learning paths, sources and exercises | Initial paths; enrichment open |
+| P4 | Learning library | Learning paths, sources and exercises | Paths and front-end packs; video timestamps and a few sources open |
 | P5 | Professional reference library | Pointers, checklists, troubleshooting and migrations | Initial pages; enrichment open |
 | P6 | Project blueprints and governance | Product-specific starting points | Outlines; needs project evidence |
 | P7 | Reference applications | Admin, CRM and AI products validate standards | Planned |

@@ -4,6 +4,12 @@
 **Precedence:** Database ADR-0006 > [Database cookbook shared rules](README.md) > this guide.  
 **Default:** PostgreSQL 18.x with Drizzle ORM and node-postgres through @fastify/postgres.
 
+## How to read this guide
+
+**Why it exists.** Data outlives code. A careless schema change or a missing backup costs far more than a bug in a page.
+
+Read sections 1 to 6 before your first schema change. Section 17 is the release checklist and section 19 records the decisions.
+
 ## 1. Purpose and baseline
 
 This guide implements Database ADR-0006. The default stack is PostgreSQL 18.x, Drizzle ORM using its node-postgres adapter, pg through Fastify's @fastify/postgres plugin, Drizzle Kit migrations, Vitest and Testcontainers.
@@ -361,3 +367,21 @@ MongoDB is not a runtime fallback or automatic read store. A project that meets 
 | RLS | Situational, not universal | Shared multi-tenant table/security review |
 | MongoDB | Documented alternative; project ADR required | Evidence satisfies ADR-0007 criteria |
 
+## Common mistakes
+
+| Mistake | What goes wrong | Do instead |
+|---|---|---|
+| Editing a migration that has already run | Environments drift apart | Add a new corrective migration (section 5) |
+| Renaming a column in one release | The previous version stops working and rollback fails | Expand, migrate, then contract (section 6) |
+| Calling another service inside a transaction | Locks and connections are held while you wait | Keep transactions short (section 7) |
+| Checking for a duplicate, then inserting | Two requests can both pass the check | Use a unique constraint and map the error (sections 7 and 15) |
+| Running the app with the owner role | A flaw in the app can change or drop tables | Use the runtime role (section 5) |
+| Adding indexes by guesswork | Slower writes, no faster reads | Check the query plan on realistic data (section 8) |
+
+## References
+
+Official sources. Where one disagrees with an accepted decision here, the decision applies until it is changed.
+
+- [PostgreSQL 18 manual](https://www.postgresql.org/docs/18/index.html)
+- [Drizzle ORM documentation](https://orm.drizzle.team/docs/overview)
+- [Use The Index, Luke: how indexes work](https://use-the-index-luke.com/)

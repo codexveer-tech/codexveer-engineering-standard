@@ -216,6 +216,7 @@ See [CONTRIBUTING](CONTRIBUTING.md) and [GOVERNANCE](GOVERNANCE.md) for the full
 
 - Products: [SaaS](02-project-blueprints/saas/README.md) · [ecommerce](02-project-blueprints/ecommerce/README.md) · [dashboard](02-project-blueprints/dashboard/README.md) · [CRM](02-project-blueprints/crm/README.md) · [AI platform](02-project-blueprints/ai-platform/README.md)
 - Services: [modular monolith API](02-project-blueprints/backend/modular-monolith-api.md) · [async worker](02-project-blueprints/backend/async-worker.md)
+- [Learning packs](04-learning-resources/packs/README.md) for the front-end tools
 - Paths: [frontend foundations](04-learning-resources/learning-paths/frontend-foundations.md) · [React + Vite](04-learning-resources/learning-paths/react-vite-professional.md) · [backend](04-learning-resources/learning-paths/backend-engineering.md) · [backend exercises](04-learning-resources/learning-paths/backend-exercises.md) · [AI-assisted engineering](04-learning-resources/learning-paths/ai-assisted-engineering.md) · [DevOps and cloud](04-learning-resources/learning-paths/devops-cloud.md) · [database](04-learning-resources/learning-paths/database.md) · [API](04-learning-resources/learning-paths/api.md) · [security](04-learning-resources/learning-paths/security.md)
 
 </details>
