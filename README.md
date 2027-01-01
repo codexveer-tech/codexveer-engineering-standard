@@ -119,6 +119,16 @@ The React starter signed in against the Fastify back end, with the local demo ac
 |---|---|
 | ![Sign-in form with email and password fields](docs/assets/screenshots/sign-in.png) | ![Dashboard welcoming the signed-in demo account, with a sign-out button](docs/assets/screenshots/dashboard.png) |
 
+<details>
+<summary><b>See more screens</b> (click, then click a picture to open it full size)</summary>
+<br>
+
+| Missing details | Sign in on a phone | Dashboard on a phone |
+|---|---|---|
+| <a href="docs/assets/screenshots/sign-in-validation.png"><img src="docs/assets/screenshots/sign-in-validation.png" width="420" alt="Sign-in form showing a message under each empty field"></a> | <a href="docs/assets/screenshots/phone-sign-in.png"><img src="docs/assets/screenshots/phone-sign-in.png" width="160" alt="Sign-in form on a narrow phone screen"></a> | <a href="docs/assets/screenshots/phone-dashboard.png"><img src="docs/assets/screenshots/phone-dashboard.png" width="160" alt="Dashboard on a narrow phone screen"></a> |
+
+</details>
+
 ## Run the starters
 
 You need Node.js 26, pnpm and PostgreSQL 18. With Docker, `docker compose up -d --wait` in `starters/node-fastify/` starts one that matches `.env.example`.

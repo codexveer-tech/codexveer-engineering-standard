@@ -17,3 +17,7 @@
 | gRPC streaming | Advanced | Needs flow control and reconnection design |
 
 Precedence is unchanged: [ADR-0008](../../03-architecture-decisions/0008-api-contract-openapi.md) > [API README](README.md) > normative guide. [ADR-0009](../../03-architecture-decisions/0009-api-protocol-alternatives.md) governs election.
+
+## Learning example
+
+- [Two people edit the same task](examples/two-people-edit-one-record.md): a version number and a 409, with code and a test.

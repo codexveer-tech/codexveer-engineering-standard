@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.1 — 2027-01-01
+
+- Two learning examples, linked from the companion guides: two people editing one record, and not losing unsaved input. Neither changes a rule or a starter.
+- README: more screenshots of the starters.
+
 ## 1.4.0 — 2027-01-01
 
 - CI actions are pinned to exact commits, and checkout no longer keeps its access token.
