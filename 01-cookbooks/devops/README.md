@@ -21,6 +21,7 @@ This domain covers how the accepted stack is built, released, hosted and recover
 |---|---|
 | New to deployment | [Principles](principles.md), then the [learning path](../../04-learning-resources/learning-paths/devops-cloud.md) |
 | Choosing a host | [Hosting options and costs](Hosting%20Options%20and%20Costs.md) |
+| Doing a first release, or rolling one back | [Worked example: first release](examples/first-release.md) |
 | Deploying the free demo | [Render and Neon runbook](Render%20and%20Neon%20Runbook.md) |
 | About to deploy | [Deployment guide](Production-Ready%20Deployment%20Guide.md) and [release checklist](../../07-reference/checklists/deployment-release.md) |
 | Fixing a broken deploy | [Troubleshooting](../../07-reference/troubleshooting/deployment.md) |

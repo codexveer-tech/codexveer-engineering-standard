@@ -17,6 +17,16 @@ Forward `/api/*` with the path unchanged. The rule for `/api/*` comes before the
 
 ## 2. Configuration
 
+```mermaid
+flowchart LR
+  G["Same commit"] --> FB["Front end build<br/>VITE_ values built in"]
+  G --> BB["One backend image"]
+  FB --> FS["Staging files"]
+  FB --> FP["Production files"]
+  BB --> S["Staging<br/>its own secrets"]
+  BB --> P["Production<br/>its own secrets"]
+```
+
 Backend, set in the platform's secret store:
 
 | Variable | Production value |
@@ -76,6 +86,15 @@ A change that removes or renames something takes two releases: add the new form 
 1. Redeploy the previous image by its SHA.
 2. Do not reverse a migration by hand. Expand and contract keeps the old code working.
 3. If data is damaged, restore into a new database, check it, then switch the connection string.
+
+```mermaid
+flowchart TB
+  P["Bad release"] --> D{"Data damaged?"}
+  D -->|no| I["Previous image<br/>database unchanged"]
+  D -->|yes| B["Restore to a new database<br/>check, then switch"]
+```
+
+The [worked example](examples/first-release.md) walks through a first release, a rollback and the common failures.
 
 ## 7. Behind a proxy
 
