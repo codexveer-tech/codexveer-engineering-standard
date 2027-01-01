@@ -24,7 +24,7 @@ jobs:
     outputs:
       areas: ${{ steps.areas.outputs.areas }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # The pull request merge commit and its base, enough for a diff.
           fetch-depth: 2
@@ -53,7 +53,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-project
         with:
           directory: website
@@ -70,7 +70,7 @@ jobs:
       run:
         working-directory: starters/react-vite
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-project
         with:
           directory: starters/react-vite
@@ -92,7 +92,7 @@ jobs:
       run:
         working-directory: starters/node-fastify
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-project
         with:
           directory: starters/node-fastify
@@ -124,7 +124,7 @@ jobs:
       run:
         working-directory: starters/react-vite
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-project
         with:
           directory: starters/react-vite
@@ -143,7 +143,7 @@ jobs:
       run:
         working-directory: labs/react-vite/workbench
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-project
         with:
           directory: labs/react-vite/workbench
