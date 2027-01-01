@@ -14,6 +14,7 @@ function toSession(row: SessionRow): AuthSession {
     refreshTokenHash: row.refreshTokenHash,
     expiresAt: row.expiresAt.getTime(),
     refreshExpiresAt: row.refreshExpiresAt.getTime(),
+    createdAt: row.createdAt.getTime(),
   };
 }
 
@@ -39,6 +40,7 @@ export class DrizzleSessionRepository implements SessionRepository {
         refreshTokenHash: session.refreshTokenHash,
         expiresAt: new Date(session.expiresAt),
         refreshExpiresAt: new Date(session.refreshExpiresAt),
+        createdAt: new Date(session.createdAt),
       }).onConflictDoUpdate({
         target: sessions.id,
         set: {
@@ -50,6 +52,10 @@ export class DrizzleSessionRepository implements SessionRepository {
       });
       await tx.insert(auditLogs).values(auditRow(auditEvent));
     });
+  }
+
+  async record(auditEvent: AuthAuditEvent): Promise<void> {
+    await this.db.insert(auditLogs).values(auditRow(auditEvent));
   }
 
   async findByCredentialHash(hash: string): Promise<AuthSession | undefined> {

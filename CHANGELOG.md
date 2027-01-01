@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.0 — 2027-01-01
+
+- Cookie sessions end 30 days after sign-in at the latest.
+- Failed sign-ins are recorded in `audit_logs`, without email or password.
+- The Render static site sends a content security policy and other security headers. **A project that loads scripts, styles or APIs from another address must add it to the policy.**
+
 ## 0.12.1 — 2027-01-01
 
 - Fixed three code-scanning alerts in the link checker.

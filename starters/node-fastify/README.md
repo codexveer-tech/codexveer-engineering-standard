@@ -4,6 +4,10 @@
 
 This is the existing Codexveer backend starter, extended in place. It demonstrates Node.js 26, TypeScript strict mode, Fastify 5.12.10, TypeBox route schemas, Pino, cookie-first/bearer-fallback authentication, CSRF, credentialed CORS and PostgreSQL 18 persistence through Drizzle ORM and the shared @fastify/postgres pool. MongoDB is documented as an elected alternative but is not installed or shipped here.
 
+## Session lifetime
+
+A cookie session lasts 14 days from the last refresh and never more than 30 days from sign-in (`SESSION_MAX_AGE_MS`). Failed sign-ins are recorded in `audit_logs`.
+
 ## Requirements and start
 
 Requirements: Node.js 26 LTS, pnpm 10 and PostgreSQL 18.x. Use pnpm only. Create a local PostgreSQL database and runtime user before starting.
