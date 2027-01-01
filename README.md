@@ -119,6 +119,54 @@ The React starter signed in against the Fastify back end, with the local demo ac
 |---|---|
 | ![Sign-in form with email and password fields](docs/assets/screenshots/sign-in.png) | ![Dashboard welcoming the signed-in demo account, with a sign-out button](docs/assets/screenshots/dashboard.png) |
 
+<details>
+<summary><b>More sign-in and phone screens</b></summary>
+<br>
+
+Click a picture to open it full size.
+
+| Missing details | Wrong password |
+|---|---|
+| <a href="docs/assets/screenshots/sign-in-validation.png"><img src="docs/assets/screenshots/sign-in-validation.png" width="280" alt="Sign-in form with a message under each empty field"></a> | <a href="docs/assets/screenshots/sign-in-refused.png"><img src="docs/assets/screenshots/sign-in-refused.png" width="280" alt="Sign-in form saying the email address or password is incorrect"></a> |
+
+| Phone: sign in | Phone: dashboard |
+|---|---|
+| <a href="docs/assets/screenshots/phone-sign-in.png"><img src="docs/assets/screenshots/phone-sign-in.png" width="140" alt="Sign-in form on a phone"></a> | <a href="docs/assets/screenshots/phone-dashboard.png"><img src="docs/assets/screenshots/phone-dashboard.png" width="140" alt="Dashboard on a phone"></a> |
+
+</details>
+
+<details>
+<summary><b>The learning workbench (practice labs, not the standard)</b></summary>
+<br>
+
+A separate app for studying: [what it is and how to run it](labs/react-vite/README.md).
+
+| Feature boundaries | React patterns | Error recovery |
+|---|---|---|
+| <a href="docs/assets/screenshots/lab-home.png"><img src="docs/assets/screenshots/lab-home.png" width="280" alt="Projects table in the workbench"></a> | <a href="docs/assets/screenshots/lab-react.png"><img src="docs/assets/screenshots/lab-react.png" width="280" alt="React patterns lab"></a> | <a href="docs/assets/screenshots/lab-errors.png"><img src="docs/assets/screenshots/lab-errors.png" width="280" alt="Error recovery lab"></a> |
+
+| Between tabs | Memory leaks | Offline drafts |
+|---|---|---|
+| <a href="docs/assets/screenshots/lab-tabs.png"><img src="docs/assets/screenshots/lab-tabs.png" width="280" alt="Cross-tab messaging lab"></a> | <a href="docs/assets/screenshots/lab-memory.png"><img src="docs/assets/screenshots/lab-memory.png" width="280" alt="Memory diagnosis lab"></a> | <a href="docs/assets/screenshots/lab-offline.png"><img src="docs/assets/screenshots/lab-offline.png" width="280" alt="Offline drafts lab"></a> |
+
+| Lazy loading |
+|---|
+| <a href="docs/assets/screenshots/lab-reports.png"><img src="docs/assets/screenshots/lab-reports.png" width="280" alt="Lazy loaded reports lab"></a> |
+
+</details>
+
+<details>
+<summary><b>The documentation website, run locally</b></summary>
+<br>
+
+Built from this repository by `website/`.
+
+| Home | A topic page |
+|---|---|
+| <a href="docs/assets/screenshots/site-home.png"><img src="docs/assets/screenshots/site-home.png" width="420" alt="Documentation website home page"></a> | <a href="docs/assets/screenshots/site-database.png"><img src="docs/assets/screenshots/site-database.png" width="420" alt="Database page on the documentation website"></a> |
+
+</details>
+
 ## Run the starters
 
 You need Node.js 26, pnpm and PostgreSQL 18. With Docker, `docker compose up -d --wait` in `starters/node-fastify/` starts one that matches `.env.example`.

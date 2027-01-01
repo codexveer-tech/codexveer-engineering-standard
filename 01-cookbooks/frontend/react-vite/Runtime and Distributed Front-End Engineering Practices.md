@@ -1219,3 +1219,9 @@ Use this as a **self-assessment of breadth**. Checked means "I know this and cou
 - [ ] OPFS choice documented: plain VFS with COOP/COEP, or SAH pool without.
 - [ ] Module Federation has a clear organizational owner.
 - [ ] CRDT adoption has an explicit offline-collaboration requirement.
+
+---
+
+## Learning example
+
+- [Do not lose what the user typed](examples/unsaved-input-and-new-releases.md): ask before leaving, and hold back an automatic reload while input is unsaved.

@@ -82,3 +82,19 @@ describe("ApiService cookie refresh", () => {
     ).rejects.toThrow("API request failed (401).");
   });
 });
+
+describe("ApiService error messages", () => {
+  it("shows the API's message, and a fallback when there is none", async () => {
+    server.use(
+      http.post("http://localhost:4000/api/v1/explained", () =>
+        HttpResponse.json({ message: "Email or password is incorrect.", code: "X" }, { status: 400 }),
+      ),
+      http.post("http://localhost:4000/api/v1/unexplained", () =>
+        new HttpResponse("<html>", { status: 502 }),
+      ),
+    );
+
+    await expect(apiService.post("explained")).rejects.toThrow("Email or password is incorrect.");
+    await expect(apiService.post("unexplained")).rejects.toThrow("API request failed (502).");
+  });
+});
