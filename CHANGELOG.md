@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.0 — 2027-01-01
+
+- The backend starter can be deployed: container image, release migration, separate database roles, first-user creation, proxy trust (`TRUST_PROXY`) and expired-session cleanup.
+- CI builds the image and rehearses a release when the backend changes.
+
 ## 0.8.0 — 2027-01-01
 
 - Accepted DevOps ADR-0010 (vendor-neutral deployment) and ADR-0011 (hosting options, free first).

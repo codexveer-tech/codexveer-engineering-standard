@@ -10,4 +10,4 @@ Any host works if it serves static files, runs a container, connects to PostgreS
 - [ADR-0011 — Hosting options](/source/03-architecture-decisions/0011-hosting-options/)
 - [DevOps cookbook](/source/01-cookbooks/devops/)
 
-The starters are not yet deployable and nothing is deployed.
+The backend starter builds as a container. Platform configuration is still to come and nothing is deployed.

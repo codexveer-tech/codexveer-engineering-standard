@@ -1,4 +1,5 @@
 import { randomBytes } from 'node:crypto';
+import { isIP } from 'node:net';
 import type { AuthMode } from '../types/auth.js';
 
 export type AppConfig = {
@@ -12,6 +13,7 @@ export type AppConfig = {
   corsOrigins: string[];
   cookieSecure: boolean;
   csrfSecret: string;
+  trustProxy: false | string[];
   databaseUrl: string;
   databasePoolMax: number;
   databaseIdleTimeoutMs: number;
@@ -35,6 +37,24 @@ function boundedInteger(value: string | undefined, fallback: number, min: number
     throw new Error(`${name} must be an integer between ${min} and ${max}.`);
   }
   return parsed;
+}
+
+const namedRanges = new Set(['loopback', 'linklocal', 'uniquelocal']);
+
+/** Which proxy addresses may set X-Forwarded-For. There is deliberately no "everyone". */
+function proxyTrust(value: string | undefined): false | string[] {
+  const text = value?.trim();
+  if (!text || text === 'false') return false;
+  const addresses = text.split(',').map((item) => item.trim()).filter(Boolean);
+  const valid = addresses.every((item) => {
+    if (namedRanges.has(item)) return true;
+    const [address = '', bits, ...rest] = item.split('/');
+    const family = isIP(address);
+    if (!family || rest.length) return false;
+    return bits === undefined || (/^\d+$/.test(bits) && Number(bits) >= 1 && Number(bits) <= (family === 4 ? 32 : 128));
+  });
+  if (!valid) throw new Error('TRUST_PROXY must list proxy addresses, CIDR ranges, loopback, linklocal or uniquelocal.');
+  return addresses;
 }
 
 export function readConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
@@ -84,6 +104,7 @@ export function readConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     corsOrigins,
     cookieSecure,
     csrfSecret,
+    trustProxy: proxyTrust(env.TRUST_PROXY),
     databaseUrl,
     databasePoolMax: boundedInteger(env.DB_POOL_MAX, 10, 1, 100, 'DB_POOL_MAX'),
     databaseIdleTimeoutMs: boundedInteger(env.DB_IDLE_TIMEOUT_MS, 10_000, 1_000, 120_000, 'DB_IDLE_TIMEOUT_MS'),

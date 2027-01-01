@@ -12,5 +12,6 @@ Likely causes, worked out from the starter's configuration and accepted design. 
 | Frontend calls `localhost` | `VITE_API_URL` was not set when it was built |
 | Everyone is rate limited together | Proxy trust is not configured |
 | First request takes a long time | A free backend or database was asleep |
-| Migration step cannot find `drizzle-kit` | It ran in an image without development dependencies |
+| Migration step cannot find `drizzle-kit` | In the image, run `node dist/cli/migrate.js` |
+| Migration fails with permission denied | It used the runtime role; set `MIGRATION_DATABASE_URL` |
 | Too many database connections | Pool size times instances exceeds the limit |

@@ -2,6 +2,7 @@ import Fastify, { type FastifyServerOptions } from 'fastify';
 import postgres from '@fastify/postgres';
 import helmet from '@fastify/helmet';
 import rateLimit from '@fastify/rate-limit';
+import { startSessionCleanup } from '../features/auth/application/session-cleanup.js';
 import { authRoutes } from '../features/auth/http/auth-routes.js';
 import { DrizzleUserRepository } from '../features/auth/infrastructure/drizzle-user-repository.js';
 import { DrizzleSessionRepository } from '../features/auth/infrastructure/drizzle-session-repository.js';
@@ -49,7 +50,7 @@ const apiError = (code: string, message: string) => ({ code, message });
 
 export async function buildApp(options: BuildAppOptions = {}) {
   const config = options.config ?? readConfig();
-  const app = Fastify({ logger: options.logger ?? false, bodyLimit: 1_048_576, requestTimeout: 15_000 });
+  const app = Fastify({ logger: options.logger ?? false, bodyLimit: 1_048_576, requestTimeout: 15_000, trustProxy: config.trustProxy });
 
   await registerOpenApi(app);
   await app.register(helmet);
@@ -130,7 +131,10 @@ export async function buildApp(options: BuildAppOptions = {}) {
     }
   }
 
-  const authService = new AuthService(userRepository, new DrizzleSessionRepository(db));
+  const sessionRepository = new DrizzleSessionRepository(db);
+  startSessionCleanup(app, sessionRepository);
+
+  const authService = new AuthService(userRepository, sessionRepository);
   const taskService = new TaskService(new DrizzleTaskRepository(db));
 
   await app.register(healthRoutes);

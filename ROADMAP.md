@@ -32,7 +32,7 @@ flowchart LR
 | P9 | Backend Engineering | Node.js + Fastify domain and starter | Accepted; passing in CI |
 | P10 | Database Engineering | PostgreSQL default and MongoDB alternative | Accepted; starter uses PostgreSQL |
 | P11 | API architecture | REST + OpenAPI contract and alternatives | Accepted; passing in CI |
-| P12 | DevOps and cloud | Vendor-neutral deployment and hosting | Accepted and documented; starters not deployable yet |
+| P12 | DevOps and cloud | Vendor-neutral deployment and hosting | Accepted; backend deployable, nothing deployed |
 | P13 | Other engineering domains | Security, system design, AI, mobile | Reserved; no technical choices approved |
 
 ## P0 — Repository foundation
@@ -127,8 +127,8 @@ The Node 26 + Fastify 5.12.x baseline applies to the backend domain, not every c
 
 - [x] Accept ADR-0006 and ADR-0007 and publish the database cookbook and comparison record.
 - [x] Persist users, sessions, audit records and tasks in PostgreSQL with committed migrations.
-- [ ] Delete expired sessions.
-- [ ] Use separate runtime and migration database roles, as ADR-0006 requires.
+- [x] Delete expired sessions.
+- [x] Use separate runtime and migration database roles, as ADR-0006 requires.
 
 ## P11 — API architecture
 
@@ -141,7 +141,7 @@ The Node 26 + Fastify 5.12.x baseline applies to the backend domain, not every c
 
 - [x] Accept ADR-0010 and ADR-0011.
 - [x] Publish the standard, cookbook, checklist, troubleshooting and learning path.
-- [ ] Add a container file, proxy trust, separate database roles, expired-session cleanup and first-user creation to the starters.
+- [x] Add a container file, proxy trust, separate database roles, expired-session cleanup and first-user creation to the backend starter.
 - [ ] Deploy the reference demo and prove sign-in through the `/api` rewrite.
 - [ ] Decide which [quality gate](00-approved-standards/production-quality-gates.md) checks CI adds: formatting, dependency and security scanning.
 

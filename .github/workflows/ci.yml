@@ -94,6 +94,8 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
       - run: pnpm build
+      - name: Build the container and run it as a release would
+        run: bash scripts/smoke-container.sh "backend:${{ github.sha }}"
 
   fullstack:
     name: Sign-in across both starters
