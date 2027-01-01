@@ -43,6 +43,16 @@ function resolveMarkdownTarget(sourceFile, target, root) {
   return resolvedFile ? { file: resolvedFile, fragment } : { file: null, fragment };
 }
 
+// Repeats until nothing matches, so removing one match cannot leave a new one behind.
+function removeAll(text, pattern) {
+  let previous;
+  do {
+    previous = text;
+    text = text.replace(pattern, '');
+  } while (text !== previous);
+  return text;
+}
+
 function removeFencedCode(source) {
   const kept = [];
   let fence = null;
@@ -71,7 +81,7 @@ function removeFencedCode(source) {
     kept.push(line);
   }
 
-  return kept.join('\n').replace(/<!--[\s\S]*?-->/g, '');
+  return removeAll(kept.join('\n'), /<!--[\s\S]*?-->/g);
 }
 
 function removeInlineCode(text) {
@@ -79,11 +89,10 @@ function removeInlineCode(text) {
 }
 
 function headingSlug(heading) {
-  return removeInlineCode(heading)
+  return removeAll(removeInlineCode(heading)
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-    .replace(/<[^>]*>/g, '')
-    .replace(/<escape>|<\/escape>/gi, '')
+    , /<[^>]*>/g)
     .normalize('NFKD')
     .replace(/\p{Diacritic}/gu, '')
     .toLowerCase()
@@ -134,7 +143,7 @@ export function collectAnchors(source) {
 function collectInlineLinks(source) {
   const visibleMarkdown = removeInlineCode(removeFencedCode(source));
   const links = [];
-  const pattern = /!?\[([^\]]*)\]\((<[^>]+>|(?:\\.|[^)\s])+)(?:\s+(?:"[^"]*"|'[^']*'))?\)/g;
+  const pattern = /!?\[([^\]]*)\]\((<[^>]+>|(?:\\.|[^)\s\\])+)(?:\s+(?:"[^"]*"|'[^']*'))?\)/g;
   for (const match of visibleMarkdown.matchAll(pattern)) {
     links.push({ label: match[1], target: match[2].replace(/^<|>$/g, '') });
   }

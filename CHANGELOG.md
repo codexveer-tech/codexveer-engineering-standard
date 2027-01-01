@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.1 — 2027-01-01
+
+- Fixed three code-scanning alerts in the link checker.
+- Website: forced patched `css-select` and `css-what` under `svgo`; remove the override once `svgo` requires them.
+
 ## 0.12.0 — 2027-01-01
 
 - CI rejects a pull request that adds a high or critical vulnerable dependency.

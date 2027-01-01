@@ -90,3 +90,12 @@ test('recognises explicit heading IDs', () => {
   fs.writeFileSync(path.join(root, 'docs/part.md'), '# Part Three {#part-iii}\n');
   assert.deepEqual(checkRepositoryLinks(root), []);
 });
+
+test('stays fast on a long run of backslashes and drops nested comment markers', () => {
+  const root = createFixture();
+  fs.writeFileSync(path.join(root, 'docs/a.md'), '[](' + '\\!'.repeat(40) + '\n');
+  const started = Date.now();
+  assert.deepEqual(checkRepositoryLinks(root), []);
+  assert.ok(Date.now() - started < 1000);
+  assert.deepEqual([...collectAnchors('<!<!-- -->-- x -->\n# Kept')], ['kept']);
+});
