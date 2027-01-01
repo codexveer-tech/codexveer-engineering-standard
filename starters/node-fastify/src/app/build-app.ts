@@ -29,10 +29,17 @@ function isRateLimitError(error: unknown): boolean {
   return typeof error === 'object' && error !== null && 'statusCode' in error && error.statusCode === 429;
 }
 
+function clientErrorStatus(error: unknown): number | undefined {
+  if (typeof error !== 'object' || error === null || !('statusCode' in error)) return undefined;
+  const status = error.statusCode;
+  return typeof status === 'number' && status >= 400 && status < 500 ? status : undefined;
+}
+
 function postgresErrorCode(error: unknown): string | undefined {
-  if (typeof error !== 'object' || error === null || !('code' in error)) return undefined;
-  const code = (error as { code?: unknown }).code;
-  return typeof code === 'string' ? code : undefined;
+  if (typeof error !== 'object' || error === null) return undefined;
+  if ('code' in error && typeof error.code === 'string' && /^[0-9A-Z]{5}$/.test(error.code)) return error.code;
+  // Drizzle wraps the driver error and keeps it as the cause.
+  return 'cause' in error ? postgresErrorCode(error.cause) : undefined;
 }
 
 /** Every application route is served under this prefix; clients put it in their base URL. */
@@ -65,7 +72,8 @@ export async function buildApp(options: BuildAppOptions = {}) {
       reply.header('access-control-allow-origin', origin);
       reply.header('access-control-allow-credentials', 'true');
       reply.header('access-control-allow-methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');
-      reply.header('access-control-allow-headers', 'Content-Type, Authorization, X-CSRF-Token');
+      reply.header('access-control-allow-headers', 'Content-Type, Authorization, X-CSRF-Token, Idempotency-Key');
+      reply.header('access-control-expose-headers', 'Retry-After, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset, X-Request-Id');
       reply.header('access-control-max-age', '600');
       reply.header('vary', 'Origin');
     }
@@ -95,9 +103,14 @@ export async function buildApp(options: BuildAppOptions = {}) {
     // @fastify/rate-limit has already set the limit and Retry-After headers.
     if (isRateLimitError(error)) return reply.code(429).send(apiError('RATE_LIMIT_EXCEEDED', 'Too many requests. Try again later.'));
     const sqlState = postgresErrorCode(error);
+    // Text that PostgreSQL cannot read as the column type, such as a task id that is not a UUID.
+    if (sqlState === '22P02') return reply.code(400).send(apiError('REQUEST_VALIDATION_FAILED', 'The request did not match the required schema.'));
     if (sqlState === '23505') return reply.code(409).send(apiError('DATABASE_CONFLICT', 'A resource with these details already exists.'));
     if (sqlState === '23503') return reply.code(400).send(apiError('DATABASE_REFERENCE_INVALID', 'A referenced resource is invalid.'));
     if (sqlState === '23502' || sqlState === '23514') return reply.code(400).send(apiError('DATABASE_CONSTRAINT_VIOLATION', 'The submitted data violates a data constraint.'));
+    // Fastify's own rejections of a request: malformed JSON, unsupported media type, oversized body.
+    const status = clientErrorStatus(error);
+    if (status) return reply.code(status).send(apiError('REQUEST_INVALID', 'The request could not be processed.'));
     request.log.error({ err: error, requestId: request.id }, 'Unhandled request error');
     return reply.code(500).send(apiError('INTERNAL_SERVER_ERROR', 'An unexpected error occurred.'));
   });

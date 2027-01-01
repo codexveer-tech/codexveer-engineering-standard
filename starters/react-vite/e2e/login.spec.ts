@@ -8,6 +8,7 @@ test("user can sign in and reach the protected dashboard", async ({ page }) => {
   await page.route("**/api/auth/me", (route) =>
     route.fulfill({ status: 401, contentType: "application/json", body: '{"message":"Unauthenticated"}' }),
   );
+  await page.route("**/api/auth/csrf", (route) => route.fulfill({ status: 204 }));
   await page.route("**/api/auth/refresh", (route) =>
     route.fulfill({ status: 401, contentType: "application/json", body: '{"message":"Refresh unavailable"}' }),
   );

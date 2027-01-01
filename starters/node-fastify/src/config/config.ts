@@ -38,7 +38,7 @@ function boundedInteger(value: string | undefined, fallback: number, min: number
 }
 
 export function readConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
-  const port = boundedInteger(env.PORT, 3000, 1, 65535, 'PORT');
+  const port = boundedInteger(env.PORT, 4000, 1, 65535, 'PORT');
   const logLevel = env.LOG_LEVEL ?? 'info';
   if (!levels.has(logLevel as AppConfig['logLevel'])) throw new Error('LOG_LEVEL must be a supported Pino log level.');
   const authMode = env.AUTH_MODE ?? 'cookie';
@@ -53,7 +53,7 @@ export function readConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   if (env.NODE_ENV === 'production' && seedDemoUser) throw new Error('SEED_DEMO_USER must be false in production.');
 
   const cookieSecure = booleanValue(env.COOKIE_SECURE, env.NODE_ENV === 'production', 'COOKIE_SECURE');
-  const corsOrigins = (env.CORS_ORIGINS ?? 'http://localhost:5173,http://127.0.0.1:5173,http://localhost:3001')
+  const corsOrigins = (env.CORS_ORIGINS ?? 'http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173,http://127.0.0.1:5173,http://localhost:3001')
     .split(',').map((item) => item.trim()).filter(Boolean);
   if (corsOrigins.includes('*')) throw new Error('CORS_ORIGINS must be an explicit origin allowlist; wildcard is not supported.');
   for (const origin of corsOrigins) {

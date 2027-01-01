@@ -22,7 +22,7 @@ The default API style is REST described by **OpenAPI 3.1**.
 
 ### 2. Versioning
 
-- The major version is part of the path, and the `/api/v1/` prefix belongs to the **base URL**, not to individual route paths. Example: `VITE_API_URL=http://localhost:3000/api/v1/`, with the trailing slash.
+- The major version is part of the path, and the `/api/v1/` prefix belongs to the **base URL**, not to individual route paths. Example: `VITE_API_URL=http://localhost:4000/api/v1/`, with the trailing slash.
 - The backend mounts its application routes under that prefix. Route paths, including the auth paths in ADR-0005, are relative to it, so frontend code does not change.
 - Operational endpoints (`/health/live`, `/health/ready`) are not versioned.
 - Additive changes stay within a major version. Breaking changes require `/api/v2/`.
@@ -97,7 +97,6 @@ The Node + Fastify starter generates `src/api/openapi.json`, serves its applicat
 
 Not yet met:
 
-- A malformed JSON body, and a task id that is not a UUID, return 500 instead of 400.
 - No endpoint implements idempotency keys or pagination; each is added when an endpoint needs it.
 
 ## Review triggers

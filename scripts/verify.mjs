@@ -16,6 +16,8 @@ export const AREAS = {
   website: { dir: 'website', steps: [install, 'pnpm build'] },
   frontend: { dir: 'starters/react-vite', steps: [install, 'pnpm exec tsc -b', 'pnpm lint', 'pnpm test', 'pnpm analyze', chromium, 'pnpm exec playwright test'] },
   backend: { dir: 'starters/node-fastify', steps: [install, 'pnpm typecheck', 'pnpm lint', 'pnpm test', 'pnpm build'] },
+  // Real frontend against real backend. Needs PostgreSQL 18 at DATABASE_URL.
+  fullstack: { dir: 'starters/react-vite', steps: [install, `pnpm --dir ../node-fastify ${install.slice(5)}`, chromium, 'pnpm test:fullstack'] },
   labs: { dir: 'labs/react-vite/workbench', steps: [install, 'pnpm typecheck', 'pnpm lint', 'pnpm test:run', 'pnpm build', chromium, 'pnpm test:e2e'] },
 };
 
@@ -25,8 +27,8 @@ const LANES = [['docs'], ['website'], ['frontend', 'labs'], ['backend']];
 const RULES = [
   // A CI or verifier change can affect every gate.
   [/^(\.github\/|scripts\/verify\.mjs$)/, Object.keys(AREAS)],
-  [/^starters\/react-vite\//, ['frontend']],
-  [/^starters\/node-fastify\//, ['backend']],
+  [/^starters\/react-vite\//, ['frontend', 'fullstack']],
+  [/^starters\/node-fastify\//, ['backend', 'fullstack']],
   [/^labs\/react-vite\/workbench\/(?!.*\.md$)/, ['labs']],
   // Everything the website mirrors, plus its own source and sync script.
   [/^(0\d-[^/]+|labs|website)\//, ['website']],
@@ -92,6 +94,8 @@ async function main(args) {
   await Promise.all(LANES.map(async (lane) => {
     for (const name of lane.filter((area) => selected.includes(area))) if (!(await runArea(name))) failed.push(name);
   }));
+  // Last, because it installs into both starters.
+  if (selected.includes('fullstack') && !(await runArea('fullstack'))) failed.push('fullstack');
   console.log(failed.length ? `\nFailed: ${failed.join(', ')}` : `\nAll passed: ${selected.join(', ')}`);
   if (failed.length) process.exitCode = 1;
 }

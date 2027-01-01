@@ -17,8 +17,8 @@ test('content mirrored by the website also builds the website', () => {
 });
 
 test('each starter runs only its own checks', () => {
-  assert.deepEqual(areasFor(['starters/react-vite/src/main.tsx']), ['docs', 'frontend']);
-  assert.deepEqual(areasFor(['starters/node-fastify/src/server.ts']), ['docs', 'backend']);
+  assert.deepEqual(areasFor(['starters/react-vite/src/main.tsx']), ['docs', 'frontend', 'fullstack']);
+  assert.deepEqual(areasFor(['starters/node-fastify/src/server.ts']), ['docs', 'backend', 'fullstack']);
 });
 
 test('workflow and verifier changes run everything', () => {

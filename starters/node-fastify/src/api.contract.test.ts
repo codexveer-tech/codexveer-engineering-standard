@@ -102,6 +102,8 @@ describe('OpenAPI contract', () => {
     // The spec names the path as a template; the request uses a real id.
     await call('get', '/api/v1/tasks/{id}', 200, { url: `/api/v1/tasks/${task.id}` });
     await call('get', '/api/v1/tasks/{id}', 404, { url: '/api/v1/tasks/01900000-0000-7000-8000-000000000000' });
+    await call('get', '/api/v1/tasks/{id}', 400, { url: '/api/v1/tasks/not-a-uuid' });
+    await call('post', '/api/v1/auth/login', 400, { payload: '{bad' as unknown as object, headers: { 'content-type': 'application/json' } });
     await call('post', '/api/v1/auth/logout', 204, { headers });
 
     expect([...seen].sort()).toEqual(operations(app.swagger() as unknown as Spec).sort());
