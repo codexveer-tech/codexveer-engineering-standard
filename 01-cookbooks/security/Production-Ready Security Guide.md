@@ -2,6 +2,25 @@
 
 **Authority:** normative, under [ADR-0013](../../03-architecture-decisions/0013-security-baseline.md). Code references are to the starters.
 
+Every private request passes these checks. A failure at any one stops it.
+
+```mermaid
+flowchart TB
+  R["Request"] --> L{"Within the rate limit?"}
+  L -->|no| E1["429"]
+  L -->|yes| A{"Who is asking?<br/>valid session"}
+  A -->|no| E2["401"]
+  A -->|yes| I{"Input matches the schema?"}
+  I -->|no| E3["400"]
+  I -->|yes| C{"CSRF token on changes?<br/>cookie mode"}
+  C -->|no| E4["403"]
+  C -->|yes| P{"May this person do this<br/>to this record?"}
+  P -->|no| E5["403 or 404"]
+  P -->|yes| OK["Do it, and record what matters"]
+```
+
+The last question is the one a framework cannot answer for you. See the [worked example](examples/someone-elses-record.md).
+
 ## 1. Who is asking
 
 - Call `authenticate` on every private route. A redirect in the browser is not protection.
@@ -39,6 +58,11 @@
 - Run the app with the `app_runtime` database role, not the owner ([deployment guide](../devops/Production-Ready%20Deployment%20Guide.md)).
 - Secrets live in the host's settings. Never in Git, logs or chat.
 - If a secret is exposed, replace it first and clean up after.
+
+```mermaid
+flowchart TB
+  F["Secret exposed"] --> R["Replace it"] --> D["Deploy the new value"] --> V["Check the old one fails"] --> C["Clean up and review"]
+```
 
 ## 7. Record and respond
 

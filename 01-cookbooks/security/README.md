@@ -13,6 +13,7 @@ This domain covers how accounts, data, code and releases are protected.
 | Not technical | [Plain-language guide](../../docs/plain-language-guide.md#6-security) |
 | New to security | [Principles](principles.md), then the [learning path](../../04-learning-resources/learning-paths/security.md) |
 | Building a feature | [Security guide](Production-Ready%20Security%20Guide.md) |
+| Learning how one user can read another's data, and the fix | [Worked example](examples/someone-elses-record.md) |
 | About to release | [Release checklist](../../07-reference/checklists/security-release.md) |
 | Looking at a blocked or failing request | [Troubleshooting](../../07-reference/troubleshooting/security.md) |
 | Setting up a repository | [Repository settings](repository-settings.md) |
