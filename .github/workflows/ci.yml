@@ -28,6 +28,12 @@ jobs:
         with:
           # The pull request merge commit and its base, enough for a diff.
           fetch-depth: 2
+      - name: Review new dependencies
+        # Fails only when this pull request adds a known high or critical vulnerability.
+        if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@v5
+        with:
+          fail-on-severity: high
       - name: Detect changed areas
         id: areas
         env:

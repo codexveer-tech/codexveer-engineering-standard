@@ -5,6 +5,7 @@
 ## Work so far
 
 - [Starter threat model and gap list](threat-model.md) (review draft; no policy approved).
+- [Repository security settings](repository-settings.md) for an administrator to switch on.
 
 ## Purpose
 
