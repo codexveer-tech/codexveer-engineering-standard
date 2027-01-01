@@ -50,7 +50,14 @@ const apiError = (code: string, message: string) => ({ code, message });
 
 export async function buildApp(options: BuildAppOptions = {}) {
   const config = options.config ?? readConfig();
-  const app = Fastify({ logger: options.logger ?? false, bodyLimit: 1_048_576, requestTimeout: 15_000, trustProxy: config.trustProxy });
+  const app = Fastify({
+    logger: options.logger ?? false,
+    bodyLimit: 1_048_576,
+    requestTimeout: 15_000,
+    trustProxy: config.trustProxy,
+    // Fastify's default silently drops unknown fields. Refuse the request instead.
+    ajv: { customOptions: { removeAdditional: false } },
+  });
 
   await registerOpenApi(app);
   await app.register(helmet);
