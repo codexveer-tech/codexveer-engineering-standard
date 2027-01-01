@@ -11,6 +11,16 @@ Service structure and framework rules are in the [backend guide](../backend/node
 - Commit the output at `src/api/openapi.json`. Never edit it; regenerate it and review the diff.
 - Where a route's runtime schema differs by configuration, document all variants.
 
+```mermaid
+flowchart TB
+  T["TypeBox route schemas"] --> V["Runtime validation<br/>and response serialization"]
+  T --> O["openapi.json<br/>generated and committed"]
+  O --> C["Contract tests<br/>real responses must match"]
+  O --> F["Front end<br/>keeps Zod schemas aligned"]
+```
+
+One description, written once, drives the server, the tests and the client.
+
 ## 2. Versioning
 
 - Mount application routes with the prefix `/api/v1`. Route files use paths without it.
@@ -42,6 +52,18 @@ An error handler must keep the status a framework plugin chose, such as 429. Do 
 - Offset (small datasets needing page numbers): `?page=&pageSize=` returns `{ items, page, pageSize, total }`.
 - Always cap `limit` and `pageSize` in the schema.
 
+```mermaid
+sequenceDiagram
+  participant C as Client
+  participant A as API
+  C->>A: GET /notes?limit=20
+  A-->>C: items, nextCursor = "abc"
+  C->>A: GET /notes?limit=20&cursor=abc
+  A-->>C: items, nextCursor = null
+```
+
+The client passes the cursor back unchanged and stops at `null`.
+
 ## 5. Idempotency
 
 Applies to non-idempotent `POST` creation and financial requests only, never `/auth/*`, `PUT` or `DELETE`.
@@ -52,6 +74,19 @@ Applies to non-idempotent `POST` creation and financial requests only, never `/a
 4. Same key, different payload: 422.
 5. Same key while the first request is still running: 409.
 6. Expire records after a documented retention period.
+
+```mermaid
+flowchart TB
+  A["POST with a key"] --> B{"Key seen before?"}
+  B -->|no| C["Claim it, do the work,<br/>store the response"] --> R["201"]
+  B -->|yes| D{"Same payload?"}
+  D -->|no| E["422"]
+  D -->|yes| F{"Finished?"}
+  F -->|no| G["409"]
+  F -->|yes| H["Replay the stored response"]
+```
+
+The [worked example](examples/notes.md) implements sections 3 to 5.
 
 ## 6. Rate limiting
 
