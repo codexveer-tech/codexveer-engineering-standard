@@ -51,6 +51,13 @@ describe('deployment support', () => {
     await expect(runtime.query('DROP TABLE users')).rejects.toMatchObject({ code: '42501' });
   });
 
+  it('lets the runtime role add and read audit rows but never change or remove them', async () => {
+    await expect(runtime.query("INSERT INTO audit_logs (event) VALUES ('probe')")).resolves.toBeDefined();
+    await expect(runtime.query('SELECT count(*) FROM audit_logs')).resolves.toBeDefined();
+    await expect(runtime.query("UPDATE audit_logs SET event = 'changed'")).rejects.toMatchObject({ code: '42501' });
+    await expect(runtime.query('DELETE FROM audit_logs')).rejects.toMatchObject({ code: '42501' });
+  });
+
   it('creates the first administrator once', async () => {
     const users = new DrizzleUserRepository(createDatabase(runtime));
     const input = { email: 'First@Example.test', password: 'a-long-first-password', name: '' };

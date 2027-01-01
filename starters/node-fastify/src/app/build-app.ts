@@ -3,7 +3,7 @@ import postgres from '@fastify/postgres';
 import helmet from '@fastify/helmet';
 import rateLimit from '@fastify/rate-limit';
 import { startSessionCleanup } from '../features/auth/application/session-cleanup.js';
-import { authRoutes } from '../features/auth/http/auth-routes.js';
+import { authRoutes, currentCredential, signedIn } from '../features/auth/http/auth-routes.js';
 import { DrizzleUserRepository } from '../features/auth/infrastructure/drizzle-user-repository.js';
 import { DrizzleSessionRepository } from '../features/auth/infrastructure/drizzle-session-repository.js';
 import { hashPassword } from '../features/auth/infrastructure/password-hasher.js';
@@ -144,7 +144,10 @@ export async function buildApp(options: BuildAppOptions = {}) {
     prefix: API_PREFIX,
     service: authService, mode: config.authMode, csrfSecret: config.csrfSecret, cookieSecure: config.cookieSecure,
   });
-  await app.register(taskRoutes(taskService), { prefix: API_PREFIX });
+  await app.register(taskRoutes(taskService, {
+    security: signedIn,
+    isSignedIn: async (request) => Boolean(await authService.authenticate(currentCredential(request, config.authMode), config.authMode)),
+  }), { prefix: API_PREFIX });
 
   app.get('/openapi.json', { schema: { hide: true } }, async () => app.swagger());
 

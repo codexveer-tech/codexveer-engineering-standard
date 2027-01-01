@@ -18,7 +18,7 @@ export const BearerLoginResponseSchema = Type.Object({ user: UserSchema, accessT
 export const LoginResponseSchema = Type.Union([UserResponseSchema, BearerLoginResponseSchema]);
 export const AccessResponseSchema = Type.Object({ accessToken: Type.String() });
 
-const signedIn: { [name: string]: string[] }[] = [{ cookieSession: [] }, { bearerAuth: [] }];
+export const signedIn: { [name: string]: string[] }[] = [{ cookieSession: [] }, { bearerAuth: [] }];
 const NoContent = Type.Null({ description: 'No response body' });
 
 export type AuthRouteOptions = { service: AuthService; mode: AuthMode; csrfSecret: string; cookieSecure: boolean };
