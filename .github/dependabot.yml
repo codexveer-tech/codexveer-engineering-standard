@@ -1,5 +1,6 @@
 # Monthly and grouped, to keep pull requests and CI runs few.
-# Major versions are left alone: they can change an accepted decision.
+# Major npm and Docker versions are left alone: they can change an accepted decision.
+# GitHub Actions may move to a new major version; CI shows whether it still works.
 # Security updates are switched on separately, in the repository settings.
 version: 2
 updates:
