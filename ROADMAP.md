@@ -143,7 +143,7 @@ The Node 26 + Fastify 5.12.x baseline applies to the backend domain, not every c
 - [x] Publish the standard, cookbook, checklist, troubleshooting and learning path.
 - [x] Add a container file, proxy trust, separate database roles, expired-session cleanup and first-user creation to the backend starter.
 - [x] Write the Render Blueprint and runbook for the reference demo.
-- [ ] Deploy the reference demo and prove sign-in through the `/api` rewrite.
+- [ ] Deploy the reference demo and prove sign-in through the `/api` rewrite. Deferred by the owner on 1 January 2027; the [runbook](01-cookbooks/devops/Render%20and%20Neon%20Runbook.md#what-is-expected-to-work) records what is expected.
 - [ ] Decide which [quality gate](00-approved-standards/production-quality-gates.md) checks CI adds: formatting, dependency and security scanning.
 
 ## P13 — Other future engineering domains (reserved)

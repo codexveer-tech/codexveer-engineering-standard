@@ -108,6 +108,23 @@ describe('deployment support', () => {
     await expect(limitRemaining('10.0.0.0/8', addresses)).resolves.toEqual([9, 8]);
   });
 
+  it('tells proxies and browsers not to store API responses', async () => {
+    const app = await buildApp({
+      config: readConfig({
+        DATABASE_URL: runtimeUrl, SEED_DEMO_USER: 'false',
+        CSRF_SECRET: 'test-csrf-secret-that-is-more-than-32-characters',
+      }),
+    });
+    try {
+      for (const url of ['/api/v1/auth/me', '/api/v1/auth/csrf', '/health/live', '/missing']) {
+        const response = await app.inject({ method: 'GET', url });
+        expect(response.headers['cache-control']).toBe('no-store');
+      }
+    } finally {
+      await app.close();
+    }
+  });
+
   it('rejects trusting everyone or an unreadable proxy list', () => {
     for (const value of ['true', '1', 'proxy.example.test', '10.0.0.0/0', '10.0.0.0/40']) {
       expect(() => readConfig({ TRUST_PROXY: value })).toThrow(/TRUST_PROXY/);

@@ -95,6 +95,8 @@ export async function buildApp(options: BuildAppOptions = {}) {
 
   app.addHook('onSend', async (request, reply, payload) => {
     reply.header('x-request-id', request.id);
+    // A CDN or proxy in front must never keep one user's response and serve it to another.
+    reply.header('cache-control', 'no-store');
     return payload;
   });
 
