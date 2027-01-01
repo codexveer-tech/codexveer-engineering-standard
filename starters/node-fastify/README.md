@@ -36,6 +36,25 @@ pnpm build
 
 `pnpm test` runs Vitest once with V8 coverage and a 70% statement threshold. The database integration tests use Testcontainers and require Docker locally (Docker Desktop or an equivalent daemon). GitHub Actions Ubuntu runners provide Docker. CI installs with `pnpm install --frozen-lockfile`.
 
+## Release
+
+The same steps work on any host that runs containers ([deployment guide](../../01-cookbooks/devops/Production-Ready%20Deployment%20Guide.md)).
+
+```bash
+docker build -t backend:$(git rev-parse HEAD) .
+```
+
+| Step | Command | Role |
+|---|---|---|
+| Once per database | Run [`db/roles.sql`](db/roles.sql) and set both passwords | Database owner |
+| Each release | `node dist/cli/migrate.js` with `MIGRATION_DATABASE_URL` | `app_migrator` |
+| Each release | `node dist/server.js` (the image default) with `DATABASE_URL` | `app_runtime` |
+| First release | `node dist/cli/create-user.js` with `DATABASE_URL`, `FIRST_USER_EMAIL`, `FIRST_USER_PASSWORD` | `app_runtime` |
+
+Outside a container, after `pnpm build`, the same two tools are `pnpm release:migrate` and `pnpm user:create`. Remove `FIRST_USER_PASSWORD` from the environment once the user exists.
+
+`bash scripts/smoke-container.sh` builds the image and rehearses all of this. It needs Docker and port 4000, and CI runs it when the backend changes.
+
 ## Select one auth mode
 
 Set `AUTH_MODE=cookie` (default) or `AUTH_MODE=bearer`. Do not run the two flows simultaneously for one client configuration.
@@ -91,11 +110,12 @@ See `.env.example`.
 - `AUTH_MODE`: `cookie` or `bearer`.
 - `AUTH_DEMO_EMAIL` / `AUTH_DEMO_PASSWORD`: local demo account. The default password is rejected in production.
 - `SEED_DEMO_USER`: defaults true outside production; production must keep it false.
-- `SEED_DEMO_USER`: defaults true outside production and false in production.
 - `CORS_ORIGINS`: comma-separated exact origins; wildcard is rejected.
 - `COOKIE_SECURE`: set true for HTTPS deployments; defaults to true in production.
 - `CSRF_SECRET`: stable random secret of at least 32 characters; mandatory in production. Local development gets an ephemeral secret if omitted.
 - `HOST`, `PORT`, `LOG_LEVEL`: process settings.
+- `TRUST_PROXY`: addresses or CIDR ranges of the proxies in front, or `loopback`, `linklocal`, `uniquelocal`. Blank trusts none.
+- `MIGRATION_DATABASE_URL`: used only by the release migration.
 
 Credentialed CORS reflects only exact allowlisted browser origins. Server-to-server requests without an Origin header are supported and still require auth on protected routes. CORS is not authorization.
 
@@ -126,15 +146,15 @@ src/
   server.ts
 ```
 
-The auth feature uses repository ports with Drizzle/PostgreSQL user and session repositories; the tasks feature uses a Drizzle/PostgreSQL repository. Audit events for session creation, refresh and revocation are written in the same transaction as the corresponding session operation.
+The auth feature uses repository ports with Drizzle/PostgreSQL user and session repositories; the tasks feature uses a Drizzle/PostgreSQL repository. Audit events for session creation, refresh and revocation are written in the same transaction as the corresponding session operation. Sessions that can no longer be used or refreshed are deleted at start-up and hourly.
 
 ## Persistence and production limitations
 
-PostgreSQL 18.x is the only database engine shipped by this starter, under Database ADR-0006. Drizzle Kit configuration lives at the starter root; schemas are in `src/db/schema/`, migrations in `src/db/migrations/`, and the shared client in `src/db/client.ts`. Do not use MongoDB in this starter; projects must first elect it through a reviewed ADR under Database ADR-0007. Production still requires separate least-privilege runtime/migration roles, TLS, secret delivery, backup/restore drills, retention and RPO/RTO ownership.
+PostgreSQL 18.x is the only database engine shipped by this starter, under Database ADR-0006. Drizzle Kit configuration lives at the starter root; schemas are in `src/db/schema/`, migrations in `src/db/migrations/`, and the shared client in `src/db/client.ts`. Do not use MongoDB in this starter; projects must first elect it through a reviewed ADR under Database ADR-0007. `db/roles.sql` separates the runtime and migration roles. Production still requires TLS, secret delivery, backup/restore drills, retention and RPO/RTO ownership.
 
 The demo uses a minimal cookie parser/serializer and CORS hook to keep the starter's dependency graph small. Production services should prefer the official Fastify cookie/CORS plugins where their full capabilities are needed, and the Swagger plugin for the complete API spec. The starter's native Argon2id password hashing requires Node 26; do not downgrade the runtime.
 
-Before real deployment, replace the local demo bootstrap account with the project's approved identity/provisioning flow; provide stable secrets; verify HTTPS, cookie domain and SameSite settings for actual frontend origins; use separate least-privilege runtime and migration roles; verify backup/restore and retention; decide multi-instance rate-limit storage; finish resource-level authorization and tenant isolation; configure monitoring, privacy/retention, deployment, rollback and operations. This starter selects no external identity provider, cloud host or observability vendor.
+Before real deployment, replace the local demo bootstrap account with the project's approved identity/provisioning flow; provide stable secrets; verify HTTPS, cookie domain and SameSite settings for actual frontend origins; apply the separate database roles; verify backup/restore and retention; decide multi-instance rate-limit storage; finish resource-level authorization and tenant isolation; configure monitoring, privacy/retention, deployment, rollback and operations. This starter selects no external identity provider, cloud host or observability vendor.
 
 ## Database commands
 

@@ -30,6 +30,7 @@ Backend, set in the platform's secret store:
 | `SEED_DEMO_USER` | `false` |
 | `COOKIE_SECURE` | `true` (the default in production) |
 | `CORS_ORIGINS` | `https://app.example.com` |
+| `TRUST_PROXY` | The proxy addresses or ranges (section 7) |
 
 Frontend, fixed at build time:
 
@@ -49,6 +50,8 @@ Anything starting with `VITE_` is public. Because the address is built in, stagi
 - Tag the image with the commit SHA.
 - Keep `.env` and test files out with `.dockerignore`.
 
+The starter's [Dockerfile](../../starters/node-fastify/Dockerfile) does this.
+
 ## 4. Database
 
 - Use two roles: a migration role that may change the schema, and a runtime role that may only read and write data.
@@ -64,7 +67,7 @@ flowchart LR
   R -->|no| K["Keep previous version"]
 ```
 
-Migration tooling must be present in the release step. `drizzle-kit` is a development dependency, so the production image alone cannot run `pnpm db:migrate`.
+Migration tooling must be present in the release step. `drizzle-kit` is a development dependency, so the starter's image runs `node dist/cli/migrate.js` instead, which applies the same committed migrations.
 
 A change that removes or renames something takes two releases: add the new form and move the data, then remove the old form once nothing reads it.
 
@@ -76,7 +79,7 @@ A change that removes or renames something takes two releases: add the new form 
 
 ## 7. Behind a proxy
 
-Configure Fastify's `trustProxy` for the proxies actually in front of it. Without it, every visitor appears to share one address and one rate limit. Trusting every source lets a caller fake its address.
+Set `TRUST_PROXY` to the addresses or CIDR ranges of the proxies actually in front of the backend. Without it, every visitor appears to share one address and one rate limit. The starter has no "trust everyone" setting, because that lets a caller fake its address. Each platform documents, or can be observed to use, its own ranges; check with a request after deploying.
 
 ## 8. Before calling it working
 
@@ -91,10 +94,10 @@ Configure Fastify's `trustProxy` for the proxies actually in front of it. Withou
 |---|---|
 | Graceful shutdown, health checks, log redaction | Present |
 | Production configuration checks | Present |
-| `Dockerfile` and `.dockerignore` | Missing |
-| Proxy trust setting | Missing |
-| Separate migration and runtime roles | Missing |
-| Expired-session cleanup | Missing |
-| Way to create the first user without demo seeding | Missing |
+| `Dockerfile` and `.dockerignore` | Present; built and run in CI |
+| Proxy trust setting | Present (`TRUST_PROXY`) |
+| Separate migration and runtime roles | Present (`db/roles.sql`) |
+| Expired-session cleanup | Present |
+| First user without demo seeding | Present (`create-user`) |
 | Platform configuration and `/api` forwarding | Missing |
 | Sign-in proven through a hosted rewrite | Not tested |

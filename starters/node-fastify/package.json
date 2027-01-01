@@ -9,7 +9,7 @@
   },
   "scripts": {
     "dev": "node --env-file-if-exists=.env --import tsx --watch src/server.ts",
-    "build": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json && node -e \"fs.cpSync('src/db/migrations', 'dist/db/migrations', { recursive: true })\"",
     "start": "node --env-file-if-exists=.env dist/server.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint .",
@@ -20,7 +20,9 @@
     "test:watch": "vitest",
     "openapi:generate": "vitest run -u contract",
     "db:generate": "node --env-file-if-exists=.env ./node_modules/drizzle-kit/bin.cjs generate",
-    "db:migrate": "node --env-file-if-exists=.env ./node_modules/drizzle-kit/bin.cjs migrate"
+    "db:migrate": "node --env-file-if-exists=.env ./node_modules/drizzle-kit/bin.cjs migrate",
+    "release:migrate": "node --env-file-if-exists=.env dist/cli/migrate.js",
+    "user:create": "node --env-file-if-exists=.env dist/cli/create-user.js"
   },
   "dependencies": {
     "@fastify/helmet": "13.2.1",

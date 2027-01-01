@@ -4,7 +4,7 @@
 
 This domain covers how the accepted stack is built, released, hosted and recovered. It works with any provider, for study or for a real service.
 
-> **What exists today:** decisions and guides. The starters do not yet ship a container file or platform configuration, and nothing is deployed. See [readiness](Production-Ready%20Deployment%20Guide.md#starter-readiness).
+> **What exists today:** decisions and guides. The backend starter ships a container file and release tools. There is no platform configuration yet, and nothing is deployed. See [readiness](Production-Ready%20Deployment%20Guide.md#starter-readiness).
 
 ## Boundary
 

@@ -1,4 +1,4 @@
-import { eq } from 'drizzle-orm';
+import { and, eq, lt } from 'drizzle-orm';
 import type { Database } from '../../../db/client.js';
 import { auditLogs, sessions } from '../../../db/schema/auth.schema.js';
 import type { AuthAuditEvent, AuthSession, SessionRepository } from '../domain/auth-types.js';
@@ -60,6 +60,12 @@ export class DrizzleSessionRepository implements SessionRepository {
   async findByRefreshTokenHash(hash: string): Promise<AuthSession | undefined> {
     const rows = await this.db.select().from(sessions).where(eq(sessions.refreshTokenHash, hash)).limit(1);
     return rows[0] ? toSession(rows[0]) : undefined;
+  }
+
+  /** Removes sessions that can no longer be used or refreshed. Safe to run from several instances. */
+  async deleteExpired(now: Date): Promise<number> {
+    const result = await this.db.delete(sessions).where(and(lt(sessions.expiresAt, now), lt(sessions.refreshExpiresAt, now)));
+    return result.rowCount ?? 0;
   }
 
   async deleteById(id: string, auditEvent: AuthAuditEvent): Promise<void> {
