@@ -4,6 +4,8 @@ Use official documentation for current behavior and the two approved React + Vit
 
 ## React + Vite architecture learning
 
+- [Learning packs](packs/README.md): reading, video and an exercise for each front-end default.
+- [Learning packs](packs/README.md): reading, video and an exercise for each front-end default.
 - [ADR-0002](../03-architecture-decisions/0002-frontend-architecture.md) — mandatory architecture decisions.
 - [Production-Ready React + Vite + TypeScript Architecture Guide](../01-cookbooks/frontend/react-vite/Production-Ready%20React%20%2B%20Vite%20%2B%20TypeScript%20Architecture%20Guide.md) — normative guide.
 - [Runtime and Distributed Front-End Engineering Practices](../01-cookbooks/frontend/react-vite/Runtime%20and%20Distributed%20Front-End%20Engineering%20Practices.md) — educational companion only.

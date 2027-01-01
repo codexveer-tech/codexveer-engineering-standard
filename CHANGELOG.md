@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 — 2027-01-01
+
+- The backend, database, API, deployment and security guides now share a layout: how to read them, common mistakes, a checklist and official references. No rule changed.
+- Learning packs for the front-end defaults, in `04-learning-resources/packs/`.
+- Issue and pull request templates, and code owners.
+
 ## 1.2.0 — 2027-01-01
 
 - Behaviour change: the back end now answers 400 to a body with unknown fields instead of silently dropping them. Clients must send only documented fields. Copied projects can add `ajv: { customOptions: { removeAdditional: false } }` to `Fastify()` in `build-app.ts`.

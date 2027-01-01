@@ -2,6 +2,12 @@
 
 **Authority:** normative, beneath [ADR-0010](../../03-architecture-decisions/0010-deployment-architecture.md). Applies to any provider. Examples use `example.com`.
 
+## How to read this guide
+
+**Why it exists.** So that a release is a routine step that can be undone, not an evening of guessing.
+
+Read sections 1 and 2 to see the shape, sections 5 and 6 before any release, and the Starter readiness table for what is proven and what is not.
+
 ## 1. The shape
 
 ```mermaid
@@ -120,3 +126,26 @@ Set `TRUST_PROXY` to the addresses or CIDR ranges of the proxies actually in fro
 | First user without demo seeding | Present (`create-user`) |
 | Platform configuration and `/api` forwarding | Render Blueprint written; not yet applied |
 | Sign-in proven through a hosted rewrite | Not tested |
+
+## Common mistakes
+
+| Mistake | What goes wrong | Do instead |
+|---|---|---|
+| Leaving `HOST` at `127.0.0.1` in a container | The platform cannot reach the app | Set `HOST` to `0.0.0.0` (section 2) |
+| Putting a secret in a `VITE_` variable | It is published to every visitor | Keep secrets on the back end (section 2) |
+| Migrating with the app's own role | It fails, or the app is given too much power | Use the migration role (section 4) |
+| Reversing a migration to roll back | Data can be lost | Redeploy the previous image (section 6) |
+| Not setting `TRUST_PROXY` | All visitors share one rate limit | List your proxies (section 7) |
+
+## Checklist
+
+Use the [deployment release checklist](../../07-reference/checklists/deployment-release.md) for every release.
+
+## References
+
+Official sources. Where one disagrees with an accepted decision here, the decision applies until it is changed.
+
+- [Docker: multi-stage builds](https://docs.docker.com/build/building/multi-stage/)
+- [The Twelve-Factor App](https://12factor.net/)
+- [Render Blueprint reference](https://render.com/docs/blueprint-spec)
+- [Neon documentation](https://neon.com/docs/introduction)

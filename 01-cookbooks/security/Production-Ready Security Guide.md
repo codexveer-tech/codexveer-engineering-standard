@@ -21,6 +21,12 @@ flowchart TB
 
 The last question is the one a framework cannot answer for you. See the [worked example](examples/someone-elses-record.md).
 
+## How to read this guide
+
+**Why it exists.** Most breaches come from a few ordinary gaps: a route nobody protected, a record anyone could open, a password committed to Git.
+
+Start with the diagram below, then read sections 1 to 3 before writing a route and sections 6 to 8 before a release.
+
 ## 1. Who is asking
 
 - Call `authenticate` on every private route. A redirect in the browser is not protection.
@@ -74,3 +80,26 @@ flowchart TB
 - Commit lockfiles and install with `--frozen-lockfile`.
 - Do not merge an update whose checks fail.
 - Follow the [repository settings](repository-settings.md).
+
+## Common mistakes
+
+| Mistake | What goes wrong | Do instead |
+|---|---|---|
+| Hiding a button and calling it protection | Anyone can call the API directly | Check on the server (section 1) |
+| Checking the role but not the owner | One user can read another's records | Compare the owner (section 2) |
+| Trusting a price or user id from the body | The caller chooses their own values | Derive them on the server (section 2) |
+| Building SQL from text | SQL injection | Use parameters (section 3) |
+| Deleting a leaked secret from Git and stopping there | It is still valid and already copied | Replace it first (section 6) |
+
+## Checklist
+
+Use the [security release checklist](../../07-reference/checklists/security-release.md).
+
+## References
+
+Official sources. Where one disagrees with an accepted decision here, the decision applies until it is changed.
+
+- [OWASP API Security Top 10 (2023)](https://owasp.org/API-Security/editions/2023/en/0x11-t10/)
+- [OWASP: session management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
+- [OWASP: password storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
+- [OWASP: cross-site request forgery](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)

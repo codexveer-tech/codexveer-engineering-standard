@@ -4,6 +4,12 @@
 
 Service structure and framework rules are in the [backend guide](../backend/node-fastify/Production-Ready%20Node.js%20%2B%20Fastify%20%2B%20TypeScript%20Architecture%20Guide.md).
 
+## How to read this guide
+
+**Why it exists.** The API is the promise between the back end and everything that calls it. Once a client depends on it, changing it is expensive.
+
+Read sections 1 to 3 before adding any endpoint, sections 4 to 6 for lists, retries and limits, and section 9 for the decisions.
+
 ## 1. Specification
 
 - Write TypeBox schemas for params, query, body and **every response status** a route can return.
@@ -116,3 +122,24 @@ Use Helmet. Allow exact origins only, with `credentials: true`. CORS is not auth
 | Drift control | Committed specification plus contract tests |
 
 Change a row only by first changing ADR-0008.
+
+## Common mistakes
+
+| Mistake | What goes wrong | Do instead |
+|---|---|---|
+| Editing `openapi.json` by hand | The file stops describing the real server | Change the schema and regenerate (section 1) |
+| Removing or renaming a field in `/api/v1` | Existing clients break | Add the new field, or publish `/api/v2` (section 2) |
+| Returning 200 with an error inside | Clients treat a failure as success | Use the status and `ApiError` (section 3) |
+| Accepting any `limit` | One request can read the whole table | Cap it in the schema (section 4) |
+| Reusing an idempotency key for different data | The second request is silently lost | Store a hash of the payload and answer 422 (section 5) |
+
+## Checklist
+
+Before review, use the [API change checklist](../../07-reference/checklists/api-change.md).
+
+## References
+
+Official sources. Where one disagrees with an accepted decision here, the decision applies until it is changed.
+
+- [OpenAPI Specification 3.1](https://spec.openapis.org/oas/v3.1.0.html)
+- [RFC 9110: HTTP methods and status codes](https://www.rfc-editor.org/rfc/rfc9110)
