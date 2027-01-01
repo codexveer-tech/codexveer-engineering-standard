@@ -24,11 +24,11 @@
 - TypeScript strict:
 - pnpm:
 - Feature-first hybrid architecture:
-- React Router Data Mode (Vite):
-- nuqs for substantial URL state:
+- TanStack Router (Vite):
+- URL search params with Zod, for shareable state:
 - TanStack Query:
 - React Hook Form + Zod:
-- Tailwind + shadcn/ui + Base UI:
+- Tailwind + shadcn/ui + Radix:
 - Vitest + Testing Library + MSW + Playwright:
 - Storybook needed? Why?
 - Single repo or monorepo? Why?

@@ -1,0 +1,43 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+---
+
+<Default><slot /></Default>
+
+<script>
+  // GitHub draws ```mermaid blocks itself; the website has to do it in the browser.
+  // The library is only downloaded on pages that contain a diagram.
+  const blocks = [...document.querySelectorAll<HTMLElement>('pre[data-language="mermaid"]')];
+
+  if (blocks.length) {
+    const diagrams = blocks.map((pre) => {
+      const source = [...pre.querySelectorAll('.ec-line .code')].map((line) => line.textContent ?? '').join('\n');
+      const figure = document.createElement('div');
+      figure.className = 'mermaid-diagram not-content';
+      const wrapper = pre.closest('.expressive-code') ?? pre;
+      return { source, figure, wrapper };
+    });
+
+    const { default: mermaid } = await import('mermaid');
+    let run = 0;
+
+    const draw = async () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: dark ? 'dark' : 'default' });
+      run += 1;
+      for (const [index, { source, figure, wrapper }] of diagrams.entries()) {
+        try {
+          const { svg } = await mermaid.render(`mermaid-${run}-${index}`, source);
+          figure.innerHTML = svg;
+          if (wrapper.isConnected) wrapper.replaceWith(figure);
+        } catch (error) {
+          // Leave the code block in place so the content is still readable.
+          console.error('Diagram could not be drawn.', error);
+        }
+      }
+    };
+
+    await draw();
+    new MutationObserver(draw).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+  }
+</script>

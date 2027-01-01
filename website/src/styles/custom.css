@@ -85,3 +85,13 @@
   .portal-card { transition: none; }
   .portal-card:hover { transform: none; }
 }
+
+.mermaid-diagram {
+  margin-block: 1.5rem;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.mermaid-diagram svg {
+  height: auto;
+}

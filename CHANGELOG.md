@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2 — 2027-01-01
+
+- The documentation website now draws diagrams instead of showing their source.
+- New README banner covering all six areas.
+- The kickoff template and website exercises name the accepted router, URL state and UI tools (ADR-0002).
+
 ## 1.0.1 — 2027-01-01
 
 - Fixed: without a `.env` file the React starter called `/api/` instead of `/api/v1/`, so it could not reach the backend.

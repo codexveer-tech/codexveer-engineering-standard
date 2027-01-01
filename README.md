@@ -1,4 +1,4 @@
-![Codexveer Engineering Standard: how we decide, build and verify software](docs/assets/banner.svg)
+![Six connected areas: front end, back end, database, API, DevOps and security](docs/assets/banner.svg)
 
 # Codexveer Engineering Standard
 
