@@ -87,6 +87,14 @@ New here? Follow the stages in order. Each ends with something you can show.
 
 **Starting a real project?** [Create it with one command](docs/start-a-new-project.md): it asks the questions that are real choices and keeps the rules that are not. Also use the [kickoff template](05-templates/project-kickoff.md), read the ADR for each domain you need, then copy the starters.
 
+## What the starters look like
+
+The React starter signed in against the Fastify back end, with the local demo account. Deliberately plain: it is the place to start your own design.
+
+| Sign in | Dashboard |
+|---|---|
+| ![Sign-in form with email and password fields](docs/assets/screenshots/sign-in.png) | ![Dashboard welcoming the signed-in demo account, with a sign-out button](docs/assets/screenshots/dashboard.png) |
+
 ## Run the starters
 
 You need Node.js 26, pnpm and PostgreSQL 18. With Docker, `docker compose up -d --wait` in `starters/node-fastify/` starts one that matches `.env.example`.
