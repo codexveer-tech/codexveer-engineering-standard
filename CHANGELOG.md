@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.0 — 2027-01-01
+
+- Added a Render Blueprint and a Render and Neon runbook for the free demo. Nothing is deployed.
+
 ## 0.9.0 — 2027-01-01
 
 - The backend starter can be deployed: container image, release migration, separate database roles, first-user creation, proxy trust (`TRUST_PROXY`) and expired-session cleanup.

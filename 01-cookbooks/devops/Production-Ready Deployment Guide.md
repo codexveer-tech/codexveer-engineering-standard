@@ -99,5 +99,5 @@ Set `TRUST_PROXY` to the addresses or CIDR ranges of the proxies actually in fro
 | Separate migration and runtime roles | Present (`db/roles.sql`) |
 | Expired-session cleanup | Present |
 | First user without demo seeding | Present (`create-user`) |
-| Platform configuration and `/api` forwarding | Missing |
+| Platform configuration and `/api` forwarding | Render Blueprint written; not yet applied |
 | Sign-in proven through a hosted rewrite | Not tested |

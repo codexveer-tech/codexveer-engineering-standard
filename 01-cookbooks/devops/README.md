@@ -4,7 +4,7 @@
 
 This domain covers how the accepted stack is built, released, hosted and recovered. It works with any provider, for study or for a real service.
 
-> **What exists today:** decisions and guides. The backend starter ships a container file and release tools. There is no platform configuration yet, and nothing is deployed. See [readiness](Production-Ready%20Deployment%20Guide.md#starter-readiness).
+> **What exists today:** decisions and guides. The backend starter ships a container file and release tools. A Render Blueprint for the free demo is written but not yet applied; nothing is deployed. See [readiness](Production-Ready%20Deployment%20Guide.md#starter-readiness).
 
 ## Boundary
 
@@ -21,6 +21,7 @@ This domain covers how the accepted stack is built, released, hosted and recover
 |---|---|
 | New to deployment | [Principles](principles.md), then the [learning path](../../04-learning-resources/learning-paths/devops-cloud.md) |
 | Choosing a host | [Hosting options and costs](Hosting%20Options%20and%20Costs.md) |
+| Deploying the free demo | [Render and Neon runbook](Render%20and%20Neon%20Runbook.md) |
 | About to deploy | [Deployment guide](Production-Ready%20Deployment%20Guide.md) and [release checklist](../../07-reference/checklists/deployment-release.md) |
 | Fixing a broken deploy | [Troubleshooting](../../07-reference/troubleshooting/deployment.md) |
 
@@ -31,6 +32,7 @@ This domain covers how the accepted stack is built, released, hosted and recover
 | [Deployment guide](Production-Ready%20Deployment%20Guide.md) | Normative |
 | [Principles](principles.md) | Summary of ADR-0010 |
 | [Hosting options and costs](Hosting%20Options%20and%20Costs.md) | Explains ADR-0011 |
+| [Render and Neon runbook](Render%20and%20Neon%20Runbook.md) | Worked example of the reference hosts |
 | [Operations and scale](Operations%20and%20Scale%20Practices.md) | Educational only |
 | [Technology selection](../../00-approved-standards/devops-technology-selection.md) | Comparison record |
 
