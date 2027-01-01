@@ -73,7 +73,7 @@ describe('PostgreSQL-backed Fastify application', () => {
     await postgresContainer?.stop();
   });
 
-  async function makeApp(mode: 'cookie' | 'bearer' = 'cookie') {
+  async function makeApp(mode: 'cookie' | 'bearer' = 'cookie', rateLimitMax = 500) {
     const config = readConfig({
       AUTH_MODE: mode,
       CSRF_SECRET: 'test-csrf-secret-that-is-more-than-32-characters',
@@ -81,7 +81,7 @@ describe('PostgreSQL-backed Fastify application', () => {
       DATABASE_URL: testDatabaseUrl,
       DB_POOL_MAX: '4',
     });
-    const app = await buildApp({ config, rateLimitMax: 500 });
+    const app = await buildApp({ config, rateLimitMax });
     apps.push(app);
     return app;
   }
@@ -329,6 +329,15 @@ describe('PostgreSQL-backed Fastify application', () => {
     expect(refused.statusCode).toBe(403);
     expect(refused.json()).toMatchObject({ code: 'FORBIDDEN' });
     await testPool!.query("UPDATE users SET role = 'admin'");
+  });
+
+  it('counts requests without a valid session against the rate limit', async () => {
+    const app = await makeApp('bearer', 2);
+    const statuses: number[] = [];
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      statuses.push((await app.inject({ url: '/api/v1/tasks', headers: { authorization: 'Bearer nonsense' } })).statusCode);
+    }
+    expect(statuses).toEqual([401, 401, 429]);
   });
 
   it('allows credentialed CORS only for the explicit origin allowlist', async () => {
