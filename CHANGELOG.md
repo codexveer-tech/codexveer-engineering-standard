@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.1 — 2027-01-01
+
+- The backend sends `Cache-Control: no-store`, so a proxy in front never stores a user's response.
+- Recorded what is expected to work on Render. The live deployment is deferred.
+
 ## 0.10.0 — 2027-01-01
 
 - Added a Render Blueprint and a Render and Neon runbook for the free demo. Nothing is deployed.

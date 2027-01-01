@@ -2,7 +2,20 @@
 
 Deploys the two starters as the free reference demo from [ADR-0011](../../03-architecture-decisions/0011-hosting-options.md), using [render.yaml](../../render.yaml).
 
-> **Not yet run against Render or Neon.** The configuration follows Render's documentation, and the one-address layout was rehearsed locally on 1 January 2027 (sign-in, deep link, sign-out). Update this page with what the first real run shows. Use invented data only.
+> **Not yet run end to end on Render.** See [what is expected to work](#what-is-expected-to-work). Update this page with what a real run shows. Use invented data only.
+
+## What is expected to work
+
+Assessed on 1 January 2027 from documentation and a local rehearsal. It is a judgement, not a test of Render.
+
+| Part | Assessment | Basis |
+|---|---|---|
+| Sign-in through one address | Proven locally | Sign-in, deep link and sign-out with production settings |
+| Container build and release steps | Proven in CI | The container smoke test |
+| `/api/*` rewrite to another service | Expected to work | Render [documents rewrites](https://render.com/docs/redirects-rewrites) to full URLs |
+| Cookies through that rewrite | Likely, unconfirmed | The cookies set no `Domain`, so they belong to the address the browser used; Render does not document `Set-Cookie` forwarding |
+| API responses staying uncached | Expected to work | The backend sends `Cache-Control: no-store` |
+| Rate limits per visitor | Unknown | Depends on the proxy addresses Render shows |
 
 ## What gets created
 
@@ -30,7 +43,7 @@ ALTER ROLE app_migrator PASSWORD '<first password>';
 ALTER ROLE app_runtime PASSWORD '<second password>';
 ```
 
-4. Copy the direct (not pooled) connection string, once for each role. Keep `sslmode=require`.
+4. Copy the direct (not pooled) host. Build one connection string per role: `postgresql://<role>:<password>@<host>/<database>?sslmode=require`.
 
 ## 2. Migrate and create the first user
 
