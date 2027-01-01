@@ -31,6 +31,10 @@ export interface SessionRepository {
   record(auditEvent: AuthAuditEvent): Promise<void>;
   /** Replaces the refresh token only if it is still `usedHash`; false means another request got there first. */
   rotateRefresh(session: AuthSession, usedHash: string, auditEvent: AuthAuditEvent): Promise<boolean>;
+  /** Atomically adds one attempt, starting a new window if the old one has passed. */
+  countLoginAttempt(emailHash: string, now: number, windowMs: number): Promise<{ attempts: number; windowStartedAt: number }>;
+  clearLoginAttempts(emailHash: string): Promise<void>;
+  countAuditEvents(event: string, since: number): Promise<number>;
   findByUsedRefreshTokenHash(hash: string): Promise<AuthSession | undefined>;
   findByCredentialHash(hash: string): Promise<AuthSession | undefined>;
   findByRefreshTokenHash(hash: string): Promise<AuthSession | undefined>;
@@ -41,4 +45,6 @@ export const CSRF_COOKIE_NAME = 'csrf_token';
 export const ACCESS_TOKEN_TTL_MS = 15 * 60 * 1000;
 export const SESSION_TTL_MS = 14 * 24 * 60 * 60 * 1000;
 /** No session outlives this, however often it is refreshed. */
+export const LOGIN_MAX_ATTEMPTS = 10;
+export const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 export const SESSION_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;

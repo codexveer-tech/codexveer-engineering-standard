@@ -1,6 +1,6 @@
-import { and, eq, lt } from 'drizzle-orm';
+import { and, count, eq, gte, lt, sql } from 'drizzle-orm';
 import type { Database } from '../../../db/client.js';
-import { auditLogs, sessions, usedRefreshTokens } from '../../../db/schema/auth.schema.js';
+import { auditLogs, loginAttempts, sessions, usedRefreshTokens } from '../../../db/schema/auth.schema.js';
 import type { AuthAuditEvent, AuthSession, SessionRepository } from '../domain/auth-types.js';
 
 type SessionRow = typeof sessions.$inferSelect;
@@ -54,6 +54,30 @@ export class DrizzleSessionRepository implements SessionRepository {
     });
   }
 
+  async countLoginAttempt(emailHash: string, now: number, windowMs: number): Promise<{ attempts: number; windowStartedAt: number }> {
+    const started = new Date(now);
+    const passed = sql`${loginAttempts.windowStartedAt} <= ${new Date(now - windowMs).toISOString()}::timestamptz`;
+    const [row] = await this.db.insert(loginAttempts).values({ emailHash, attempts: 1, windowStartedAt: started })
+      .onConflictDoUpdate({
+        target: loginAttempts.emailHash,
+        set: {
+          attempts: sql`CASE WHEN ${passed} THEN 1 ELSE ${loginAttempts.attempts} + 1 END`,
+          windowStartedAt: sql`CASE WHEN ${passed} THEN ${started.toISOString()}::timestamptz ELSE ${loginAttempts.windowStartedAt} END`,
+        },
+      }).returning();
+    return { attempts: row!.attempts, windowStartedAt: row!.windowStartedAt.getTime() };
+  }
+
+  async clearLoginAttempts(emailHash: string): Promise<void> {
+    await this.db.delete(loginAttempts).where(eq(loginAttempts.emailHash, emailHash));
+  }
+
+  async countAuditEvents(event: string, since: number): Promise<number> {
+    const [row] = await this.db.select({ total: count() }).from(auditLogs)
+      .where(and(eq(auditLogs.event, event), gte(auditLogs.createdAt, new Date(since))));
+    return row?.total ?? 0;
+  }
+
   async record(auditEvent: AuthAuditEvent): Promise<void> {
     await this.db.insert(auditLogs).values(auditRow(auditEvent));
   }
@@ -91,6 +115,8 @@ export class DrizzleSessionRepository implements SessionRepository {
 
   /** Removes sessions that can no longer be used or refreshed. Safe to run from several instances. */
   async deleteExpired(now: Date): Promise<number> {
+    // Attempt windows older than a day can no longer block anyone.
+    await this.db.delete(loginAttempts).where(lt(loginAttempts.windowStartedAt, new Date(now.getTime() - 86_400_000)));
     const result = await this.db.delete(sessions).where(and(lt(sessions.expiresAt, now), lt(sessions.refreshExpiresAt, now)));
     return result.rowCount ?? 0;
   }

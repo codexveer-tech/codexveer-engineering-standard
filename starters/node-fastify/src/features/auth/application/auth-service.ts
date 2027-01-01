@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { AppError } from '../../../shared/errors/app-error.js';
 import type { AuthAuditEvent, AuthMode, AuthSession, PublicUser, SessionRepository, UserRepository } from '../domain/auth-types.js';
-import { ACCESS_TOKEN_TTL_MS, SESSION_MAX_AGE_MS, SESSION_TTL_MS } from '../domain/auth-types.js';
+import { ACCESS_TOKEN_TTL_MS, LOGIN_MAX_ATTEMPTS, LOGIN_WINDOW_MS, SESSION_MAX_AGE_MS, SESSION_TTL_MS } from '../domain/auth-types.js';
 import { hashPassword, verifyPassword } from '../infrastructure/password-hasher.js';
 
 const digest = (value: string) => createHash('sha256').update(value, 'utf8').digest('hex');
@@ -20,13 +20,26 @@ export class AuthService {
   constructor(private readonly users: UserRepository, private readonly sessions: SessionRepository, private readonly now: () => number = Date.now) {}
 
   async login(email: string, password: string, mode: AuthMode) {
-    const account = await this.users.findByEmail(email.trim().toLowerCase());
+    const address = email.trim().toLowerCase();
+    // Counted before the password is checked, so parallel guesses cannot slip past.
+    // Unknown addresses are counted the same way, so the limit reveals nothing.
+    const emailHash = digest(address);
+    const { attempts, windowStartedAt } = await this.sessions.countLoginAttempt(emailHash, this.now(), LOGIN_WINDOW_MS);
+    const account = await this.users.findByEmail(address);
+    if (attempts > LOGIN_MAX_ATTEMPTS) {
+      if (attempts === LOGIN_MAX_ATTEMPTS + 1) {
+        await this.sessions.record({ event: 'auth.login.throttled', actorUserId: account?.id ?? null, sessionIdHash: null, metadata: { mode } });
+      }
+      const wait = Math.ceil((windowStartedAt + LOGIN_WINDOW_MS - this.now()) / 1000);
+      throw new AppError(429, 'LOGIN_THROTTLED', 'Too many sign-in attempts for this account. Try again later.', Math.max(1, wait));
+    }
     const matches = await verifyPassword(password, account?.passwordHash ?? await decoyHash());
     if (!account || !matches) {
       // No email or password is stored; the user is named only when the account exists.
       await this.sessions.record({ event: 'auth.login.failed', actorUserId: account?.id ?? null, sessionIdHash: null, metadata: { mode } });
       throw new AppError(401, 'INVALID_CREDENTIALS', 'The email address or password is incorrect.');
     }
+    await this.sessions.clearLoginAttempts(emailHash);
     const credential = opaque();
     const refreshToken = mode === 'bearer' ? opaque() : null;
     const now = this.now();
@@ -44,6 +57,15 @@ export class AuthService {
     };
     await this.sessions.save(session, audit('auth.session.created', account.id, session.id, { mode }));
     return { user: toPublicUser(account), credential, refreshToken };
+  }
+
+  async securitySummary() {
+    const since = this.now() - 24 * 60 * 60 * 1000;
+    const [failedSignIns, throttledAccounts] = await Promise.all([
+      this.sessions.countAuditEvents('auth.login.failed', since),
+      this.sessions.countAuditEvents('auth.login.throttled', since),
+    ]);
+    return { failedSignIns, throttledAccounts };
   }
 
   async authenticate(credential: string | undefined, mode: AuthMode): Promise<PublicUser | undefined> {

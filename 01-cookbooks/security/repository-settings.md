@@ -1,6 +1,6 @@
 # Repository Security Settings
 
-**Status:** Draft, 1 January 2027. Only a repository administrator can change these. Each is free for a public repository on GitHub at the time of writing; check before relying on it.
+**Status:** Applied to this repository on 1 January 2027; use it for your own. Only a repository administrator can change these. Each is free for a public repository on GitHub at the time of writing; check before relying on it.
 
 ## Settings > Advanced Security
 

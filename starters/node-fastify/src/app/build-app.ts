@@ -101,7 +101,10 @@ export async function buildApp(options: BuildAppOptions = {}) {
   });
 
   app.setErrorHandler((error, request, reply) => {
-    if (error instanceof AppError) return reply.code(error.statusCode).send(apiError(error.code, error.message));
+    if (error instanceof AppError) {
+      if (error.retryAfterSeconds) reply.header('retry-after', error.retryAfterSeconds);
+      return reply.code(error.statusCode).send(apiError(error.code, error.message));
+    }
     if (isValidationError(error)) return reply.code(400).send(apiError('REQUEST_VALIDATION_FAILED', 'The request did not match the required schema.'));
     // @fastify/rate-limit has already set the limit and Retry-After headers.
     if (isRateLimitError(error)) return reply.code(429).send(apiError('RATE_LIMIT_EXCEEDED', 'Too many requests. Try again later.'));

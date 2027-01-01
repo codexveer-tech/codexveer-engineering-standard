@@ -64,11 +64,11 @@ Frontend guidance may specify browser-side request/response contracts, runtime v
 
 ### 4.4 Future separate domains
 
-Backend, Database, API and DevOps and cloud have been accepted and promoted into the top-level folders. These remain separate and reserved in `08-future-domains/` until requirements and owner approval justify them:
+Backend, Database, API, DevOps and cloud, and Security (ADR-0013) have been accepted and promoted into the top-level folders. These remain separate and reserved in `08-future-domains/` until requirements and owner approval justify them:
 
 1. AI engineering: LLMs, agents, RAG, embeddings, vector search, MCP, evaluations, safety and cost.
 2. System design: distributed systems, caching, queues, consistency, scalability and reliability.
-3. Security engineering and observability.
+3. Observability: monitoring, alerting and incident response.
 4. Mobile, desktop and advanced product engineering.
 
 ### 4.5 Backend Engineering — accepted domain baseline

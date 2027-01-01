@@ -61,7 +61,7 @@ describe('PostgreSQL-backed Fastify application', () => {
 
   beforeEach(async () => {
     if (!testPool) throw new Error('PostgreSQL Testcontainer did not start.');
-    await testPool.query('TRUNCATE TABLE audit_logs, sessions, tasks, users CASCADE');
+    await testPool.query('TRUNCATE TABLE audit_logs, login_attempts, sessions, tasks, users CASCADE');
   });
 
   afterEach(async () => {
@@ -297,6 +297,38 @@ describe('PostgreSQL-backed Fastify application', () => {
     const winner = results.find((result) => result.statusCode === 200)?.json() as { refreshToken: string };
     const after = await app.inject({ method: 'POST', url: '/api/v1/auth/refresh', payload: { refreshToken: winner.refreshToken } });
     expect(after.statusCode).toBe(401);
+  });
+
+  it('limits sign-in attempts per account, even from different addresses', async () => {
+    const app = await makeApp('cookie');
+    const csrf = cookieValue(responseCookies(await app.inject({ method: 'GET', url: '/api/v1/auth/csrf' })), 'csrf_token');
+    let address = 0;
+    const attempt = (email: string, password: string) => app.inject({
+      method: 'POST', url: '/api/v1/auth/login', payload: { email, password },
+      headers: { cookie: `csrf_token=${csrf}`, 'x-csrf-token': csrf }, remoteAddress: `10.0.0.${(address += 1)}`,
+    });
+    for (const email of [demo.email, 'nobody@example.test']) {
+      for (let i = 0; i < 10; i += 1) expect((await attempt(email, 'wrong-password')).statusCode).toBe(401);
+      const blocked = await attempt(email, demo.password);
+      expect(blocked.statusCode).toBe(429);
+      expect(blocked.json()).toMatchObject({ code: 'LOGIN_THROTTLED' });
+      expect(Number(blocked.headers['retry-after'])).toBeGreaterThan(0);
+    }
+    await testPool!.query("UPDATE login_attempts SET window_started_at = now() - interval '16 minutes'");
+    expect((await attempt(demo.email, demo.password)).statusCode).toBe(200);
+  });
+
+  it('lets only an administrator read the security summary', async () => {
+    const app = await makeApp('bearer');
+    const token = (await app.inject({ method: 'POST', url: '/api/v1/auth/login', payload: demo })).json() as { accessToken: string };
+    const read = () => app.inject({ method: 'GET', url: '/api/v1/admin/security-summary', headers: { authorization: `Bearer ${token.accessToken}` } });
+    expect((await app.inject({ method: 'GET', url: '/api/v1/admin/security-summary' })).statusCode).toBe(401);
+    expect((await read()).json()).toEqual({ failedSignIns: 0, throttledAccounts: 0 });
+    await testPool!.query("UPDATE users SET role = 'user'");
+    const refused = await read();
+    expect(refused.statusCode).toBe(403);
+    expect(refused.json()).toMatchObject({ code: 'FORBIDDEN' });
+    await testPool!.query("UPDATE users SET role = 'admin'");
   });
 
   it('allows credentialed CORS only for the explicit origin allowlist', async () => {

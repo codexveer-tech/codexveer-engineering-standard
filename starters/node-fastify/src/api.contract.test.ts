@@ -97,6 +97,8 @@ describe('OpenAPI contract', () => {
     await call('get', '/api/v1/dashboard', 200, { headers });
     await call('post', '/api/v1/dashboard/echo', 200, { headers, payload: { hello: 'world' } });
 
+    await call('get', '/api/v1/admin/security-summary', 401);
+    await call('get', '/api/v1/admin/security-summary', 200, { headers });
     await call('get', '/api/v1/tasks', 401);
     await call('post', '/api/v1/tasks', 401, { payload: { title: 'Signed out' } });
     await call('get', '/api/v1/tasks/{id}', 401, { url: '/api/v1/tasks/01900000-0000-7000-8000-000000000000' });

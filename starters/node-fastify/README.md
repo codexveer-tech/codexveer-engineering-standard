@@ -6,7 +6,7 @@ This is the existing Codexveer backend starter, extended in place. It demonstrat
 
 ## Session lifetime
 
-A cookie session lasts 14 days from the last refresh and never more than 30 days from sign-in (`SESSION_MAX_AGE_MS`). Failed sign-ins are recorded in `audit_logs`.
+A cookie session lasts 14 days from the last refresh and never more than 30 days from sign-in (`SESSION_MAX_AGE_MS`). Failed sign-ins are recorded in `audit_logs`. Each account allows 10 attempts in 15 minutes, then answers 429.
 
 ## Requirements and start
 
@@ -97,6 +97,7 @@ Application routes are served under `/api/v1`, so clients use the base URL `http
 | GET | `/openapi.json` | Generated OpenAPI 3.1 specification |
 | GET | `/health/live` | Process liveness |
 | GET | `/health/ready` | Database-backed readiness check |
+| GET | `/api/v1/admin/security-summary` | Failed sign-in counts (administrators only) |
 | GET | `/api/v1/tasks` | List demo tasks (signed in) |
 | GET | `/api/v1/tasks/:id` | Find a task (signed in) |
 | POST | `/api/v1/tasks` | Create a demo task (signed in; cookie mode requires CSRF) |

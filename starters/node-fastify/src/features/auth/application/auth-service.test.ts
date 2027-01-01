@@ -17,7 +17,7 @@ const noUsers: UserRepository = {
 describe('AuthService.login', () => {
   it('does the same password work for an unknown email, so timing does not reveal accounts', async () => {
     const record = vi.fn(async () => {});
-    const service = new AuthService(noUsers, { record } as unknown as SessionRepository);
+    const service = new AuthService(noUsers, { record, countLoginAttempt: async () => ({ attempts: 1, windowStartedAt: 0 }) } as unknown as SessionRepository);
     await expect(service.login('nobody@example.test', 'some-password', 'cookie'))
       .rejects.toMatchObject({ code: 'INVALID_CREDENTIALS' });
     expect(hasher.verifyPassword).toHaveBeenCalledWith('some-password', expect.stringMatching(/^argon2id\$/));

@@ -7,7 +7,7 @@
 
 ## Context
 
-In bearer mode a refresh token works any number of times until 14 days after sign-in (tested; gap G5 in the [threat model](../08-future-domains/security-observability/threat-model.md)). A stolen copy gives an attacker access for that long, and nothing notices. The frontend keeps the token in `localStorage`, where an injected script can read it.
+In bearer mode a refresh token works any number of times until 14 days after sign-in (tested; gap G5 in the [threat model](../01-cookbooks/security/threat-model.md)). A stolen copy gives an attacker access for that long, and nothing notices. The frontend keeps the token in `localStorage`, where an injected script can read it.
 
 [RFC 9700 §4.14.2](https://www.rfc-editor.org/rfc/rfc9700.html#section-4.14.2), the OAuth 2.0 security best practice, requires public clients' refresh tokens to be either bound to the client or rotated. These starters are not an OAuth server; the same risk applies.
 
