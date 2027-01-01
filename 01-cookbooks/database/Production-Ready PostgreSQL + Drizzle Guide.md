@@ -72,6 +72,26 @@ Keep the real URL in the environment or approved secret-injection platform. Neve
 
 Use Drizzle's PostgreSQL schema primitives and strongly typed columns. Name database columns explicitly in snake_case and map them to TypeScript properties consistently.
 
+### The starter's tables
+
+```mermaid
+erDiagram
+  users ||--o{ sessions : has
+  sessions ||--o{ used_refresh_tokens : remembers
+  users |o--o{ audit_logs : "acted in"
+  tasks {
+    uuid id PK
+    varchar title
+    boolean completed
+  }
+  login_attempts {
+    varchar email_hash PK
+    integer attempts
+  }
+```
+
+Deleting a user removes their sessions; audit rows stay, with the actor left empty. `tasks` and `login_attempts` are linked to no other table: the example tasks have no owner. To add a related table, follow the [worked example](examples/task-comments.md).
+
 ### Users, sessions and audit
 
 - users.id is UUIDv7. PostgreSQL 18's uuidv7() may be used as the database default; the application may provide UUIDv7 for portable fixtures.
@@ -134,6 +154,18 @@ pnpm db:migrate
 - Test the complete migration sequence against an empty PostgreSQL 18 container and the immediately prior schema version.
 - Do not use db:push in staging or production. No db:push script is provided by the starter.
 
+### Who changes what
+
+```mermaid
+flowchart LR
+  G["Schema change"] --> M["Generated SQL<br/>reviewed and committed"]
+  M --> R["Release step<br/>role: app_migrator"]
+  R --> D[("PostgreSQL")]
+  A["Running application<br/>role: app_runtime"] -->|"reads and writes rows"| D
+```
+
+The running application cannot change tables, so a flaw in it cannot either.
+
 ## 6. Expand → migrate → contract
 
 For a schema change that must coexist with running application versions:
@@ -143,6 +175,16 @@ For a schema change that must coexist with running application versions:
 3. **Migrate:** backfill in small bounded batches; monitor lag, locks and errors.
 4. **Switch:** move reads/writes to the new representation after verification.
 5. **Contract:** remove obsolete columns/tables only after old code is gone and rollback is no longer needed.
+
+```mermaid
+flowchart TB
+  E["1. Expand<br/>add the new"] --> C["2. Deploy<br/>compatible code"]
+  C --> M["3. Migrate<br/>backfill in batches"]
+  M --> S["4. Switch<br/>use the new"]
+  S --> T["5. Contract<br/>remove the old"]
+```
+
+Up to step 4 you can go back to the previous version, because the old data is still there.
 
 Avoid long table rewrites or blocking index builds during peak load. Use CREATE INDEX CONCURRENTLY when justified; because it cannot run inside a normal transaction block, configure and review the migration accordingly.
 
@@ -160,6 +202,20 @@ await db.transaction(async (tx) => {
   });
 });
 ~~~
+
+```mermaid
+sequenceDiagram
+  participant A as Application
+  participant D as PostgreSQL
+  A->>D: BEGIN
+  A->>D: insert session
+  A->>D: insert audit record
+  alt both succeed
+    A->>D: COMMIT
+  else either fails
+    A->>D: ROLLBACK, neither is kept
+  end
+```
 
 For refresh, update the credential hash and expiry and write the refresh audit event within the same transaction. For logout, hard-delete the session and write its audit event within one transaction. Keep transactions short; do not perform network requests or password hashing while holding a transaction open.
 
