@@ -11,6 +11,8 @@ This directory records material, owner-approved engineering decisions. Accepted 
 - [ADR-0007 — MongoDB alternative](0007-database-mongodb-alternative.md) — by project election only.
 - [ADR-0008 — API contract: REST and OpenAPI 3.1](0008-api-contract-openapi.md) — accepted default for API architecture.
 - [ADR-0009 — API protocol alternatives](0009-api-protocol-alternatives.md) — GraphQL, gRPC and WebSockets by project election only.
+- [ADR-0010 — Deployment architecture](0010-deployment-architecture.md) — proposed; vendor-neutral requirements for any host.
+- [ADR-0011 — Hosting options, free first](0011-hosting-options.md) — proposed; choices by situation, with terms and limits.
 
 ## Historical decisions
 
@@ -28,7 +30,7 @@ All domains share one global sequence. Backend and database records were renumbe
 | Database ADR-0001 | ADR-0006 |
 | Database ADR-0002 | ADR-0007 |
 
-The next record is ADR-0010.
+The next record is ADR-0012.
 
 ## Decision policy
 
