@@ -67,6 +67,8 @@ Use Helmet. Allow exact origins only, with `credentials: true`. CORS is not auth
 - Test every operation in the specification with `fastify.inject()` and validate the actual body against its schema.
 - Fail the build when the generated specification differs from the committed file.
 
+**What the starter does not show yet.** Its task routes are a small example: `GET /api/v1/tasks` returns the whole list without pagination, and `POST /api/v1/tasks` does not accept `Idempotency-Key`. Apply sections 4 and 5 before building a real feature on that pattern.
+
 ## 9. Decisions log
 
 | Decision | Choice |

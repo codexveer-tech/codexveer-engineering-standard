@@ -35,7 +35,7 @@ The existing `starters/node-fastify/` project is the reference implementation an
 | Database | Define repository ports and transaction needs | Engine, schema model, indexes, migrations, backup and recovery belong to Database Engineering |
 | API architecture | Implement selected API contracts safely | Cross-service REST/GraphQL/webhook/event governance belongs to API Architecture |
 | DevOps/cloud | Expose health, readiness and runtime configuration needs | Hosting, cloud, containers, infrastructure and organisation-wide CI/CD remain separate |
-| Security/observability | Apply service-level controls and safe telemetry | Enterprise threat governance, platform observability and incident response remain separate |
+| Security/observability | Apply service-level controls and safe telemetry | The [Security domain](../../security/README.md) owns threats and rules; platform observability and incident response remain separate |
 
 ## Verification and status
 

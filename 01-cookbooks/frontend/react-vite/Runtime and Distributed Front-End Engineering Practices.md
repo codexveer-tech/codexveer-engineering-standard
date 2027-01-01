@@ -616,7 +616,7 @@ export function refreshAccessToken(): Promise<string> {
     // Chain .finally on the assigned promise so rejection propagates
     // through `inFlight` itself instead of an orphaned derived promise.
     inFlight = ky
-      .post(`${env.apiUrl}/auth/refresh`, {
+      .post(`${env.apiUrl}auth/refresh`, {
         json: { refreshToken: tokens.refresh() },
       })
       .json<{ accessToken: string; refreshToken: string }>()
@@ -631,6 +631,8 @@ export function refreshAccessToken(): Promise<string> {
   return inFlight;
 }
 ```
+
+**Working version.** The starter's [`src/lib/refreshBearer.ts`](../../../starters/react-vite/src/lib/refreshBearer.ts) is a tested implementation that does the jobs of both this section and §3.2 in one file.
 
 **In-tab only.** This dedupes parallel `401` responses *within a single tab*. For cross-tab coordination, wrap it with `refreshTokenSingleFlight` from §3.2.
 

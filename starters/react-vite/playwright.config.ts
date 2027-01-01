@@ -17,7 +17,7 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 30_000,
     env: {
-      VITE_API_URL: "http://127.0.0.1:4173/api/",
+      VITE_API_URL: "http://127.0.0.1:4173/api/v1/",
     },
   },
 });

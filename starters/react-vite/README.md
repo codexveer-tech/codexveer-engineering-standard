@@ -26,6 +26,7 @@ pnpm test
 pnpm build
 pnpm analyze
 pnpm exec playwright test
+pnpm test:fullstack   # against the real backend; needs PostgreSQL and DATABASE_URL
 ```
 
 The test command explicitly enables V8 coverage and enforces a 70% statement threshold. Playwright uses Chromium and serves the app through Vite.
@@ -43,6 +44,7 @@ VITE_AUTH_MODE=cookie
 
 | Endpoint | Cookie mode (default) | Bearer mode |
 |---|---|---|
+| `GET /auth/csrf` (before login) | `204 No Content`, sets the `csrf_token` cookie | Not needed |
 | `POST /auth/login` | `{ user }` plus HttpOnly session cookies | `{ user, accessToken, refreshToken }` |
 | `GET /auth/me` | `{ user }` | `{ user }` |
 | `POST /auth/refresh` | `204 No Content`, rotated cookies | `{ accessToken, refreshToken }` |
@@ -50,7 +52,7 @@ VITE_AUTH_MODE=cookie
 
 In cookie mode the backend must issue a JavaScript-readable, non-HttpOnly `csrf_token` cookie before the first login and refresh, and rotate it on refresh. The frontend reads it from `document.cookie` and sends `X-CSRF-Token` on state-changing requests. Session/refresh cookies remain HttpOnly. Cookie-mode refresh returns 204 and the frontend does not parse a response body. In bearer mode, the refresh token is sent in the request body and access/refresh tokens are stored by `src/lib/tokenManager.ts`.
 
-The frontend does not supply a backend. Configure `VITE_API_URL` for the API contract described above.
+The matching backend is the [Node + Fastify starter](../node-fastify/README.md). To use a different backend, point `VITE_API_URL` at one that follows the contract above.
 
 ## Source layout
 

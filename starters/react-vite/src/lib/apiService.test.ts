@@ -10,7 +10,7 @@ describe("ApiService cookie refresh", () => {
 
     document.cookie = "csrf_token=initial-csrf; Path=/";
     server.use(
-      http.post("http://localhost:4000/api/records", async ({ request }) => {
+      http.post("http://localhost:4000/api/v1/records", async ({ request }) => {
         expect(request.headers.get("X-CSRF-Token")).toBe("initial-csrf");
         attempts += 1;
         const body: unknown = await request.json();
@@ -18,7 +18,7 @@ describe("ApiService cookie refresh", () => {
         replayedBody = body;
         return HttpResponse.json({ accepted: true, body });
       }),
-      http.post("http://localhost:4000/api/auth/refresh", () =>
+      http.post("http://localhost:4000/api/v1/auth/refresh", () =>
         new HttpResponse(null, { status: 204 }),
       ),
     );
@@ -36,19 +36,19 @@ describe("ApiService cookie refresh", () => {
 
   it("supports GET, PUT, PATCH, DELETE and empty POST requests", async () => {
     server.use(
-      http.get("http://localhost:4000/api/records", () =>
+      http.get("http://localhost:4000/api/v1/records", () =>
         HttpResponse.json({ method: "GET" }),
       ),
-      http.put("http://localhost:4000/api/records/1", async ({ request }) =>
+      http.put("http://localhost:4000/api/v1/records/1", async ({ request }) =>
         HttpResponse.json({ method: "PUT", body: await request.json() }),
       ),
-      http.patch("http://localhost:4000/api/records/1", async ({ request }) =>
+      http.patch("http://localhost:4000/api/v1/records/1", async ({ request }) =>
         HttpResponse.json({ method: "PATCH", body: await request.json() }),
       ),
-      http.delete("http://localhost:4000/api/records/1", () =>
+      http.delete("http://localhost:4000/api/v1/records/1", () =>
         HttpResponse.json({ method: "DELETE" }),
       ),
-      http.post("http://localhost:4000/api/empty", () =>
+      http.post("http://localhost:4000/api/v1/empty", () =>
         new HttpResponse(null, { status: 204 }),
       ),
     );
@@ -68,10 +68,10 @@ describe("ApiService cookie refresh", () => {
 
   it("normalizes API errors and does not refresh a request already retried", async () => {
     server.use(
-      http.get("http://localhost:4000/api/failure", () =>
+      http.get("http://localhost:4000/api/v1/failure", () =>
         new HttpResponse(null, { status: 418 }),
       ),
-      http.get("http://localhost:4000/api/unauthorized", () =>
+      http.get("http://localhost:4000/api/v1/unauthorized", () =>
         new HttpResponse(null, { status: 401 }),
       ),
     );

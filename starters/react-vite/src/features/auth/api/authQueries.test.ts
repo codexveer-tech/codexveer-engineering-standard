@@ -11,7 +11,7 @@ describe("authMeQuery", () => {
 
   it("maps an unauthenticated response to an empty session", async () => {
     server.use(
-      http.get("http://localhost:4000/api/auth/me", () =>
+      http.get("http://localhost:4000/api/v1/auth/me", () =>
         new HttpResponse(null, { status: 401 }),
       ),
     );
@@ -20,7 +20,7 @@ describe("authMeQuery", () => {
 
   it("rethrows server errors rather than treating them as signed out", async () => {
     server.use(
-      http.get("http://localhost:4000/api/auth/me", () =>
+      http.get("http://localhost:4000/api/v1/auth/me", () =>
         new HttpResponse(null, { status: 503 }),
       ),
     );
