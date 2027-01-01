@@ -9,5 +9,7 @@
 - [Backend technology selection (evaluation record)](backend-technology-selection.md)
 - [Database standard (PostgreSQL default; MongoDB by project election)](database-standard.md)
 - [Database technology selection](database-technology-selection.md)
+- [DevOps and cloud standard](devops-standard.md)
+- [DevOps technology selection](devops-technology-selection.md)
 
 This section defines Codexveer defaults. Cookbooks explain options; a documented default is not a mandate to install every package in every project.

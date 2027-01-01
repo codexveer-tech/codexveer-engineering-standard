@@ -43,7 +43,8 @@ Next.js is the secondary React framework, selected only when the product needs s
 - `01-cookbooks/backend/node-fastify/`: Backend ADR-0005 baseline guides (normative guide, educational companion, proposed principles).
 - `01-cookbooks/database/`: Database ADR-0006 PostgreSQL 18.x default, Database ADR-0007 MongoDB alternative election, shared cookbook rules, both engine guides and distributed-data companion.
 - `starters/node-fastify/`: PostgreSQL-backed Fastify reference implementation for the backend and database domains.
-- `08-future-domains/`: only domains not yet accepted. DevOps/AI/system-design/security/mobile remain reserved; no technology choices approved.
+- `08-future-domains/`: only domains not yet accepted. AI/system-design/security/mobile remain reserved; no technology choices approved.
+- `01-cookbooks/devops/`: DevOps ADR-0010 and ADR-0011 guides. Starters are not yet deployable; nothing is deployed.
 - `starters/react-vite/`: canonical auth/dashboard starter on `main`; PR #6 merged after product, documentation and advanced-workbench checks passed. No Next.js starter exists yet.
 - `website/`: Astro + Starlight documentation website source with four-path navigation.
 - `docs/`: repository navigation and portal information-architecture diagram.

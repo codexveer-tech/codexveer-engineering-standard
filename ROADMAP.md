@@ -7,7 +7,7 @@
 
 ```mermaid
 flowchart LR
-  F["Frontend<br/>done"] --> B["Backend<br/>done"] --> D["Database<br/>done"] --> A["API<br/>done"] --> O["DevOps and cloud<br/>next, not started"] --> R["Security, system design,<br/>AI, mobile<br/>reserved"]
+  F["Frontend<br/>done"] --> B["Backend<br/>done"] --> D["Database<br/>done"] --> A["API<br/>done"] --> O["DevOps and cloud<br/>documented, not deployed"] --> R["Security, system design,<br/>AI, mobile<br/>reserved"]
   classDef done fill:#d8f3dc,stroke:#2d6a4f,color:#081c15
   classDef next fill:#fff3bf,stroke:#b08900,color:#3d2f00
   class F,B,D,A done
@@ -32,7 +32,8 @@ flowchart LR
 | P9 | Backend Engineering | Node.js + Fastify domain and starter | Accepted; passing in CI |
 | P10 | Database Engineering | PostgreSQL default and MongoDB alternative | Accepted; starter uses PostgreSQL |
 | P11 | API architecture | REST + OpenAPI contract and alternatives | Accepted; passing in CI |
-| P12 | Other engineering domains | DevOps and cloud first, then the rest | Reserved; no technical choices approved |
+| P12 | DevOps and cloud | Vendor-neutral deployment and hosting | Accepted and documented; starters not deployable yet |
+| P13 | Other engineering domains | Security, system design, AI, mobile | Reserved; no technical choices approved |
 
 ## P0 — Repository foundation
 
@@ -136,16 +137,17 @@ The Node 26 + Fastify 5.12.x baseline applies to the backend domain, not every c
 - [x] Return 400, not 500, for malformed JSON and non-UUID ids.
 - [ ] Implement pagination and idempotency keys when an endpoint needs them.
 
-## P12 — Other future engineering domains (reserved)
+## P12 — DevOps and cloud
 
-DevOps and cloud is the next candidate; it opens only when its [entry gate](08-future-domains/devops-cloud/README.md#entry-gate) is met. AI engineering, system design, security and observability, and mobile and desktop stay reserved.
+- [x] Accept ADR-0010 and ADR-0011.
+- [x] Publish the standard, cookbook, checklist, troubleshooting and learning path.
+- [ ] Add a container file, proxy trust, separate database roles, expired-session cleanup and first-user creation to the starters.
+- [ ] Deploy the reference demo and prove sign-in through the `/api` rewrite.
+- [ ] Decide which [quality gate](00-approved-standards/production-quality-gates.md) checks CI adds: formatting, dependency and security scanning.
 
-Questions the hosting decision has to answer:
+## P13 — Other future engineering domains (reserved)
 
-- The frontend reads the CSRF cookie, so app and API need a layout where it can, not unrelated subdomains.
-- Behind a proxy, configure proxy trust so rate limits apply per client.
-- Where migrations run, and with which database role.
-- Which checks from the [quality gates](00-approved-standards/production-quality-gates.md) CI adds: formatting, dependency and security scanning.
+AI engineering, system design, security and observability, and mobile and desktop stay reserved; each opens only through the [domain pack](05-templates/domain-pack/README.md).
 
 ## Execution rules
 

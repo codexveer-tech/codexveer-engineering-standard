@@ -1,6 +1,6 @@
 # DevOps ADR-0011: Hosting options, free first
 
-- **Status:** Proposed
+- **Status:** Accepted (owner merged pull request 17, 1 January 2027)
 - **Date:** 1 January 2027
 - **Owner:** Codexveer engineering leadership
 - **Builds on:** [ADR-0010](0010-deployment-architecture.md)

@@ -14,5 +14,6 @@ Engineering is the authoritative practitioner area.
 - [Backend Engineering — accepted Node.js + Fastify baseline](/engineering/backend/)
 - [API Architecture — REST and OpenAPI](/engineering/api/)
 - [Database Engineering — PostgreSQL default](/engineering/database/)
+- [DevOps and Cloud — vendor-neutral, free first](/engineering/devops/)
 
 Policy lives in approved standards and ADRs. For React + Vite, ADR-0002 controls the architecture; the Architecture Guide is normative and the companion is educational only.

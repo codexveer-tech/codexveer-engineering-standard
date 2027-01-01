@@ -14,6 +14,7 @@ The architecture decisions, technology selections, cookbooks, starters and refer
 | Backend architecture | [ADR-0005 Node.js + Fastify](03-architecture-decisions/0005-backend-architecture.md) |
 | Database architecture | [ADR-0006 PostgreSQL](03-architecture-decisions/0006-database-default-postgresql.md) · [ADR-0007 MongoDB alternative](03-architecture-decisions/0007-database-mongodb-alternative.md) |
 | API contract | [ADR-0008 REST + OpenAPI](03-architecture-decisions/0008-api-contract-openapi.md) · [ADR-0009 alternatives](03-architecture-decisions/0009-api-protocol-alternatives.md) |
+| Deployment and hosting | [ADR-0010 requirements](03-architecture-decisions/0010-deployment-architecture.md) · [ADR-0011 options](03-architecture-decisions/0011-hosting-options.md) |
 | The frontend/backend contract | [Frontend side](07-reference/frontend-api-boundary.md) · [Backend side](07-reference/backend-api-contract.md) |
 | Code to start from | [Starters index](06-examples-and-starters/README.md) |
 | Every decision | [Architecture decision records](03-architecture-decisions/README.md) |
@@ -28,7 +29,7 @@ The architecture decisions, technology selections, cookbooks, starters and refer
 | Database (PostgreSQL) | Accepted, default | [ADR-0006](03-architecture-decisions/0006-database-default-postgresql.md) | [database](01-cookbooks/database/README.md) | Inside [node-fastify](starters/node-fastify/README.md) |
 | Database (MongoDB) | Accepted, by project election | [ADR-0007](03-architecture-decisions/0007-database-mongodb-alternative.md) | [database](01-cookbooks/database/README.md) | None |
 | API architecture | Accepted | [ADR-0008](03-architecture-decisions/0008-api-contract-openapi.md) | [api](01-cookbooks/api/README.md) | Inside [node-fastify](starters/node-fastify/README.md) |
-| DevOps and cloud | Future | None yet | [Reserved](08-future-domains/devops-cloud/README.md) | None |
+| DevOps and cloud | Accepted; nothing deployed | [ADR-0010](03-architecture-decisions/0010-deployment-architecture.md) · [ADR-0011](03-architecture-decisions/0011-hosting-options.md) | [devops](01-cookbooks/devops/README.md) | Not yet |
 | Security and observability | Future | None yet | [Reserved](08-future-domains/security-observability/README.md) | None |
 | AI engineering | Future | None yet | [Reserved](08-future-domains/ai-engineering/README.md) | None |
 | System design | Future | None yet | [Reserved](08-future-domains/system-design/README.md) | None |
@@ -77,7 +78,8 @@ New here? Follow the stages in order. Each ends with something you can show.
 | 3. Backend | [Backend path](04-learning-resources/learning-paths/backend-engineering.md) · [exercises](04-learning-resources/learning-paths/backend-exercises.md) | Add a route with schemas | Validate input and return safe errors |
 | 4. Data | [Database cookbook](01-cookbooks/database/README.md) | Add a table and migration | Change a schema without breaking the running app |
 | 5. Contract | [API cookbook](01-cookbooks/api/README.md) | Regenerate the OpenAPI file | Change an API without surprising its clients |
-| 6. Judgement | [Blueprints](02-project-blueprints/README.md) · companion guides | Write an [ADR](05-templates/architecture-decision-record.md) | Defend a trade-off |
+| 6. Delivery | [DevOps path](04-learning-resources/learning-paths/devops-cloud.md) | Put both starters behind one address | Release and recover a service |
+| 7. Judgement | [Blueprints](02-project-blueprints/README.md) · companion guides | Write an [ADR](05-templates/architecture-decision-record.md) | Defend a trade-off |
 
 Starting a real project? Use the [kickoff template](05-templates/project-kickoff.md), read the ADR for each domain you need, then copy the starters.
 
@@ -111,7 +113,7 @@ Sign in with the local demo account from the [backend starter](starters/node-fas
 
 ```mermaid
 flowchart LR
-  F["Frontend ✓"] --> B["Backend ✓"] --> D["Database ✓"] --> A["API ✓"] --> O["DevOps and cloud<br/>next"] --> R["Security · System design<br/>AI · Mobile<br/>reserved"]
+  F["Frontend ✓"] --> B["Backend ✓"] --> D["Database ✓"] --> A["API ✓"] --> O["DevOps and cloud ✓"] --> R["Security · System design<br/>AI · Mobile<br/>reserved"]
 ```
 
 ✓ means accepted and documented, not deployed. Open work is listed in the [roadmap](ROADMAP.md).
@@ -159,6 +161,7 @@ See [CONTRIBUTING](CONTRIBUTING.md) and [GOVERNANCE](GOVERNANCE.md) for the full
 - [Backend standard](00-approved-standards/backend-standard.md) · [technology selection](00-approved-standards/backend-technology-selection.md)
 - [Database standard](00-approved-standards/database-standard.md) · [technology selection](00-approved-standards/database-technology-selection.md)
 - [API standard](00-approved-standards/api-standard.md) · [technology selection](00-approved-standards/api-technology-selection.md)
+- [DevOps standard](00-approved-standards/devops-standard.md) · [technology selection](00-approved-standards/devops-technology-selection.md)
 - [Production quality gates](00-approved-standards/production-quality-gates.md)
 
 </details>
@@ -171,6 +174,7 @@ See [CONTRIBUTING](CONTRIBUTING.md) and [GOVERNANCE](GOVERNANCE.md) for the full
 - Node + Fastify: [normative guide](01-cookbooks/backend/node-fastify/Production-Ready%20Node.js%20%2B%20Fastify%20%2B%20TypeScript%20Architecture%20Guide.md) · [companion](01-cookbooks/backend/node-fastify/Distributed%20Backend%20%26%20Runtime%20Engineering%20Practices.md) · [principles (proposed)](01-cookbooks/backend/node-fastify/backend-engineering-principles.md)
 - API: [overview](01-cookbooks/api/README.md) · [normative guide](01-cookbooks/api/Production-Ready%20REST%20%2B%20OpenAPI%20%2B%20TypeScript%20API%20Guide.md) · [principles](01-cookbooks/api/principles.md) · [alternatives](01-cookbooks/api/API%20Protocol%20Alternatives%20Guide.md) · [companion](01-cookbooks/api/API%20Contract%20%26%20Distributed%20Practices.md)
 - Database: [shared rules](01-cookbooks/database/README.md) · [PostgreSQL guide](01-cookbooks/database/Production-Ready%20PostgreSQL%20%2B%20Drizzle%20Guide.md) · [MongoDB guide](01-cookbooks/database/MongoDB%20Alternative%20Guide.md) · [companion](01-cookbooks/database/Distributed%20Data%20%26%20High-Scale%20Practices.md)
+- DevOps: [overview](01-cookbooks/devops/README.md) · [deployment guide](01-cookbooks/devops/Production-Ready%20Deployment%20Guide.md) · [principles](01-cookbooks/devops/principles.md) · [hosting and costs](01-cookbooks/devops/Hosting%20Options%20and%20Costs.md) · [companion](01-cookbooks/devops/Operations%20and%20Scale%20Practices.md)
 
 </details>
 
@@ -186,6 +190,8 @@ See [CONTRIBUTING](CONTRIBUTING.md) and [GOVERNANCE](GOVERNANCE.md) for the full
 - [ADR-0007 MongoDB alternative](03-architecture-decisions/0007-database-mongodb-alternative.md)
 - [ADR-0008 API contract](03-architecture-decisions/0008-api-contract-openapi.md)
 - [ADR-0009 API protocol alternatives](03-architecture-decisions/0009-api-protocol-alternatives.md)
+- [ADR-0010 Deployment architecture](03-architecture-decisions/0010-deployment-architecture.md)
+- [ADR-0011 Hosting options](03-architecture-decisions/0011-hosting-options.md)
 
 </details>
 
@@ -194,15 +200,15 @@ See [CONTRIBUTING](CONTRIBUTING.md) and [GOVERNANCE](GOVERNANCE.md) for the full
 
 - Products: [SaaS](02-project-blueprints/saas/README.md) · [ecommerce](02-project-blueprints/ecommerce/README.md) · [dashboard](02-project-blueprints/dashboard/README.md) · [CRM](02-project-blueprints/crm/README.md) · [AI platform](02-project-blueprints/ai-platform/README.md)
 - Services: [modular monolith API](02-project-blueprints/backend/modular-monolith-api.md) · [async worker](02-project-blueprints/backend/async-worker.md)
-- Paths: [frontend foundations](04-learning-resources/learning-paths/frontend-foundations.md) · [React + Vite](04-learning-resources/learning-paths/react-vite-professional.md) · [backend](04-learning-resources/learning-paths/backend-engineering.md) · [backend exercises](04-learning-resources/learning-paths/backend-exercises.md) · [AI-assisted engineering](04-learning-resources/learning-paths/ai-assisted-engineering.md)
+- Paths: [frontend foundations](04-learning-resources/learning-paths/frontend-foundations.md) · [React + Vite](04-learning-resources/learning-paths/react-vite-professional.md) · [backend](04-learning-resources/learning-paths/backend-engineering.md) · [backend exercises](04-learning-resources/learning-paths/backend-exercises.md) · [AI-assisted engineering](04-learning-resources/learning-paths/ai-assisted-engineering.md) · [DevOps and cloud](04-learning-resources/learning-paths/devops-cloud.md)
 
 </details>
 
 <details>
 <summary>Reference and templates</summary>
 
-- Checklists: [frontend release](07-reference/checklists/frontend-release.md) · [backend release](07-reference/checklists/backend-release.md) · [pull request review](07-reference/checklists/pull-request-review.md)
-- Troubleshooting: [React + Vite](07-reference/troubleshooting/react-vite.md) · [Node + Fastify](07-reference/troubleshooting/node-fastify.md)
+- Checklists: [frontend release](07-reference/checklists/frontend-release.md) · [backend release](07-reference/checklists/backend-release.md) · [pull request review](07-reference/checklists/pull-request-review.md) · [deployment release](07-reference/checklists/deployment-release.md)
+- Troubleshooting: [React + Vite](07-reference/troubleshooting/react-vite.md) · [Node + Fastify](07-reference/troubleshooting/node-fastify.md) · [deployment](07-reference/troubleshooting/deployment.md)
 - Upgrades: [Vite](07-reference/migrations/vite-upgrades.md) · [Node + Fastify](07-reference/migrations/node-fastify-upgrades.md)
 - Templates: [ADR](05-templates/architecture-decision-record.md) · [kickoff](05-templates/project-kickoff.md) · [code review](05-templates/code-review.md) · [handover](05-templates/project-handover.md) · [domain pack](05-templates/domain-pack/README.md)
 

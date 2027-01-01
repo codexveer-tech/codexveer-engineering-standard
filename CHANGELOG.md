@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.0 — 2027-01-01
+
+- Accepted DevOps ADR-0010 (vendor-neutral deployment) and ADR-0011 (hosting options, free first).
+- Added the DevOps standard, cookbook, release checklist, troubleshooting, learning path and website page. No code changed and nothing is deployed.
+
 ## 0.7.0 — 2027-01-01
 
 - Brought the roadmap up to date and added the open items and hosting questions.
