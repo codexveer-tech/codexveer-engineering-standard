@@ -36,7 +36,14 @@ Terms and prices change. Read them again before relying on a row.
 
 ### Vercel
 
-Students and individuals learning fit the Hobby wording. For Codexveer's own learning and testing, with no sales, advertising or client work, the repository owner reports that Vercel staff confirmed the use. That report does not extend to other organisations, products or client projects, which need their own confirmation or a paid plan.
+| Use | Vercel plan |
+|---|---|
+| Non-commercial learning, testing and demos, with no money made | Hobby (free) |
+| Production, client work or anything commercial or money-making | A paid plan such as Pro, or another host that permits commercial use |
+
+For Codexveer's non-commercial learning, testing and demo deployments, Hobby is approved. The repository owner confirmed this directly with Vercel by phone. It is settled for that use.
+
+Move to the second row before a deployment becomes commercial. Readers outside Codexveer apply Vercel's terms to their own use.
 
 ## Domains
 
@@ -50,7 +57,7 @@ Use `name.example.com` for a product and `name-staging.example.com` for its stag
 ## Consequences
 
 - The free path has cold starts and small limits, and holds no real personal data.
-- Vercel is an option, not the default, because its free plan depends on the use.
+- Vercel is an option, not the default, because its free plan does not cover commercial use.
 
 ## Review triggers
 
