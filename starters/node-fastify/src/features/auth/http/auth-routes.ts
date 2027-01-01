@@ -16,7 +16,7 @@ export const RefreshSchema = Type.Object({ refreshToken: Type.String({ minLength
 export const UserResponseSchema = Type.Object({ user: UserSchema });
 export const BearerLoginResponseSchema = Type.Object({ user: UserSchema, accessToken: Type.String(), refreshToken: Type.String() });
 export const LoginResponseSchema = Type.Union([UserResponseSchema, BearerLoginResponseSchema]);
-export const AccessResponseSchema = Type.Object({ accessToken: Type.String() });
+export const TokenPairSchema = Type.Object({ accessToken: Type.String(), refreshToken: Type.String() });
 
 export const signedIn: { [name: string]: string[] }[] = [{ cookieSession: [] }, { bearerAuth: [] }];
 const NoContent = Type.Null({ description: 'No response body' });
@@ -65,13 +65,13 @@ export const authRoutes: FastifyPluginAsync<AuthRouteOptions> = async (fastify, 
   });
 
   app.post('/auth/refresh', {
-    schema: { body: options.mode === 'bearer' ? RefreshSchema : Type.Any(), response: { 200: AccessResponseSchema, 204: NoContent, ...errorResponses(400, 401, 403) } },
+    schema: { body: options.mode === 'bearer' ? RefreshSchema : Type.Any(), response: { 200: TokenPairSchema, 204: NoContent, ...errorResponses(400, 401, 403) } },
     config: {
       rateLimit: { max: 20, timeWindow: '1 minute' },
       openapi: {
         description: 'Bearer mode sends refreshToken and receives 200. Cookie mode sends no body and receives 204.',
         body: Type.Object({ refreshToken: Type.Optional(RefreshSchema.properties.refreshToken) }, { additionalProperties: false }),
-        response: { 200: AccessResponseSchema, 204: NoContent, ...errorResponses(400, 401, 403) },
+        response: { 200: TokenPairSchema, 204: NoContent, ...errorResponses(400, 401, 403) },
       },
     },
   }, async (request, reply) => {

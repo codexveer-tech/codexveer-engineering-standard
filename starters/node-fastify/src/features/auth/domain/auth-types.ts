@@ -29,6 +29,9 @@ export interface SessionRepository {
   save(session: AuthSession, auditEvent: AuthAuditEvent): Promise<void>;
   /** For events with no session change, such as a failed sign-in. */
   record(auditEvent: AuthAuditEvent): Promise<void>;
+  /** Replaces the refresh token only if it is still `usedHash`; false means another request got there first. */
+  rotateRefresh(session: AuthSession, usedHash: string, auditEvent: AuthAuditEvent): Promise<boolean>;
+  findByUsedRefreshTokenHash(hash: string): Promise<AuthSession | undefined>;
   findByCredentialHash(hash: string): Promise<AuthSession | undefined>;
   findByRefreshTokenHash(hash: string): Promise<AuthSession | undefined>;
   deleteById(id: string, auditEvent: AuthAuditEvent): Promise<void>;

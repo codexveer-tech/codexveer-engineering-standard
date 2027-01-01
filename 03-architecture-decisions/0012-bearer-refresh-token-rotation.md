@@ -1,9 +1,9 @@
 # Security ADR-0012: Rotate bearer refresh tokens
 
-- **Status:** Proposed. Nothing changes until the owner accepts it.
+- **Status:** Accepted (owner, 1 January 2027)
 - **Date:** 1 January 2027
 - **Owner:** Codexveer engineering leadership
-- **Would amend:** [ADR-0005](0005-backend-architecture.md) and [ADR-0002](0002-frontend-architecture.md), bearer refresh response only
+- **Amends:** [ADR-0005](0005-backend-architecture.md) and [ADR-0002](0002-frontend-architecture.md), bearer refresh response only
 
 ## Context
 
@@ -22,7 +22,7 @@ Cookie mode, the default, is not affected.
 | C. Bind the token to the client (DPoP, RFC 9449) | Yes | Not needed | Much more code in both starters |
 | D. Keep as now; tell teams to use cookie mode | No | No | None |
 
-## Proposed decision
+## Decision
 
 Option A.
 

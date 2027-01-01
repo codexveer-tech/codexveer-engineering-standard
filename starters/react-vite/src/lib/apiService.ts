@@ -1,5 +1,6 @@
 import ky, { isHTTPError, type KyInstance, type Options } from "ky";
 import { env } from "@/config/env";
+import { refreshBearer } from "@/lib/refreshBearer";
 import { tokens } from "@/lib/tokenManager";
 
 const isCookieMode = env.authMode === "cookie";
@@ -59,11 +60,8 @@ export class ApiService {
                   request.headers.set("X-CSRF-Token", rotatedCsrfToken);
                 }
               } else {
-                const refreshToken = tokens.refresh();
-                const { accessToken } = await ky
-                  .post(`${env.apiUrl}auth/refresh`, { json: { refreshToken } })
-                  .json<{ accessToken: string }>();
-                tokens.setAccess(accessToken);
+                const sent = request.headers.get("Authorization")?.replace(/^Bearer /, "") ?? null;
+                const accessToken = await refreshBearer(sent);
                 request.headers.set("Authorization", `Bearer ${accessToken}`);
               }
 

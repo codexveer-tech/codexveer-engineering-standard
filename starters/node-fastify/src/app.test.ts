@@ -255,7 +255,7 @@ describe('PostgreSQL-backed Fastify application', () => {
 
     const refresh = await app.inject({ method: 'POST', url: '/api/v1/auth/refresh', payload: { refreshToken: credentials.refreshToken } });
     expect(refresh.statusCode).toBe(200);
-    expect(Object.keys(refresh.json())).toEqual(['accessToken']);
+    expect(Object.keys(refresh.json()).sort()).toEqual(['accessToken', 'refreshToken']);
     const nextToken = refresh.json().accessToken as string;
     const replay = await app.inject({
       method: 'POST',
@@ -271,6 +271,32 @@ describe('PostgreSQL-backed Fastify application', () => {
     const logout = await app.inject({ method: 'POST', url: '/api/v1/auth/logout', headers: { authorization: `Bearer ${nextToken}` } });
     expect(logout.statusCode).toBe(204);
     expect(logout.body).toBe('');
+  });
+
+  it('ends the session when a used refresh token comes back', async () => {
+    const app = await makeApp('bearer');
+    const first = (await app.inject({ method: 'POST', url: '/api/v1/auth/login', payload: demo })).json() as { refreshToken: string };
+    const refresh = (refreshToken: string) => app.inject({ method: 'POST', url: '/api/v1/auth/refresh', payload: { refreshToken } });
+    const rotated = (await refresh(first.refreshToken)).json() as { accessToken: string; refreshToken: string };
+    expect(rotated.refreshToken).not.toBe(first.refreshToken);
+
+    expect((await refresh(first.refreshToken)).statusCode).toBe(401);
+    expect((await refresh(rotated.refreshToken)).statusCode).toBe(401);
+    const me = await app.inject({ method: 'GET', url: '/api/v1/auth/me', headers: { authorization: `Bearer ${rotated.accessToken}` } });
+    expect(me.statusCode).toBe(401);
+    const audit = await testPool!.query("SELECT count(*)::int AS n FROM audit_logs WHERE event = 'auth.session.reuse_detected'");
+    expect(audit.rows[0].n).toBe(1);
+  });
+
+  it('lets only one of two simultaneous refreshes with the same token through, then ends the session', async () => {
+    const app = await makeApp('bearer');
+    const { refreshToken } = (await app.inject({ method: 'POST', url: '/api/v1/auth/login', payload: demo })).json() as { refreshToken: string };
+    const send = () => app.inject({ method: 'POST', url: '/api/v1/auth/refresh', payload: { refreshToken } });
+    const results = await Promise.all([send(), send()]);
+    expect(results.map((result) => result.statusCode).sort()).toEqual([200, 401]);
+    const winner = results.find((result) => result.statusCode === 200)?.json() as { refreshToken: string };
+    const after = await app.inject({ method: 'POST', url: '/api/v1/auth/refresh', payload: { refreshToken: winner.refreshToken } });
+    expect(after.statusCode).toBe(401);
   });
 
   it('allows credentialed CORS only for the explicit origin allowlist', async () => {

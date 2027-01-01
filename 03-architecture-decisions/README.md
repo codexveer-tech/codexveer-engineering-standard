@@ -13,7 +13,7 @@ This directory records material, owner-approved engineering decisions. Accepted 
 - [ADR-0009 — API protocol alternatives](0009-api-protocol-alternatives.md) — GraphQL, gRPC and WebSockets by project election only.
 - [ADR-0010 — Deployment architecture](0010-deployment-architecture.md) — accepted; vendor-neutral requirements for any host.
 - [ADR-0011 — Hosting options, free first](0011-hosting-options.md) — accepted; choices by situation, with terms and limits.
-- [ADR-0012 — Rotate bearer refresh tokens](0012-bearer-refresh-token-rotation.md) — **proposed**; not in force.
+- [ADR-0012 — Rotate bearer refresh tokens](0012-bearer-refresh-token-rotation.md) — accepted; bearer mode only.
 
 ## Historical decisions
 

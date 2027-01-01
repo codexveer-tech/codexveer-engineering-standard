@@ -619,9 +619,9 @@ export function refreshAccessToken(): Promise<string> {
       .post(`${env.apiUrl}/auth/refresh`, {
         json: { refreshToken: tokens.refresh() },
       })
-      .json<{ accessToken: string }>()
+      .json<{ accessToken: string; refreshToken: string }>()
       .then((r) => {
-        tokens.setAccess(r.accessToken);
+        tokens.save(r); // the old refresh token no longer works
         return r.accessToken;
       })
       .finally(() => {

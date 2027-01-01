@@ -1,6 +1,6 @@
 import { and, eq, lt } from 'drizzle-orm';
 import type { Database } from '../../../db/client.js';
-import { auditLogs, sessions } from '../../../db/schema/auth.schema.js';
+import { auditLogs, sessions, usedRefreshTokens } from '../../../db/schema/auth.schema.js';
 import type { AuthAuditEvent, AuthSession, SessionRepository } from '../domain/auth-types.js';
 
 type SessionRow = typeof sessions.$inferSelect;
@@ -56,6 +56,27 @@ export class DrizzleSessionRepository implements SessionRepository {
 
   async record(auditEvent: AuthAuditEvent): Promise<void> {
     await this.db.insert(auditLogs).values(auditRow(auditEvent));
+  }
+
+  async rotateRefresh(session: AuthSession, usedHash: string, auditEvent: AuthAuditEvent): Promise<boolean> {
+    return this.db.transaction(async (tx) => {
+      const updated = await tx.update(sessions).set({
+        credentialHash: session.credentialHash,
+        refreshTokenHash: session.refreshTokenHash,
+        expiresAt: new Date(session.expiresAt),
+      }).where(and(eq(sessions.id, session.id), eq(sessions.refreshTokenHash, usedHash))).returning({ id: sessions.id });
+      if (!updated.length) return false;
+      await tx.insert(usedRefreshTokens).values({ tokenHash: usedHash, sessionId: session.id });
+      await tx.insert(auditLogs).values(auditRow(auditEvent));
+      return true;
+    });
+  }
+
+  async findByUsedRefreshTokenHash(hash: string): Promise<AuthSession | undefined> {
+    const rows = await this.db.select({ session: sessions }).from(usedRefreshTokens)
+      .innerJoin(sessions, eq(sessions.id, usedRefreshTokens.sessionId))
+      .where(eq(usedRefreshTokens.tokenHash, hash)).limit(1);
+    return rows[0] ? toSession(rows[0].session) : undefined;
   }
 
   async findByCredentialHash(hash: string): Promise<AuthSession | undefined> {

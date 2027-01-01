@@ -76,7 +76,7 @@ Set `AUTH_MODE=cookie` (default) or `AUTH_MODE=bearer`. Do not run the two flows
 
 1. `POST /auth/login` returns flat `{ user, accessToken, refreshToken }`.
 2. Send `Authorization: Bearer <accessToken>` to protected routes and `/auth/me`.
-3. `POST /auth/refresh` accepts `{ refreshToken }` and returns flat `{ accessToken }`.
+3. `POST /auth/refresh` accepts `{ refreshToken }` and returns flat `{ accessToken, refreshToken }`. Each refresh token works once; sending a used one ends the session ([ADR-0012](../../03-architecture-decisions/0012-bearer-refresh-token-rotation.md)).
 4. `POST /auth/logout` revokes the server-side session and returns 204 with no body.
 
 Both modes use opaque server-side credentials, not JWT. Access tokens expire after 15 minutes; refresh/session credentials expire after 14 days. The repository stores credential digests. Passwords use Node.js 26's asynchronous Argon2id crypto API.
