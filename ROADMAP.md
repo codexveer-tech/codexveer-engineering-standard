@@ -3,22 +3,36 @@
 **Baseline date:** 1 January 2027  
 **Rule:** committed source, local build, remote CI, deployed service and production-proven product are different statuses. Never combine them.
 
+## Where we are
+
+```mermaid
+flowchart LR
+  F["Frontend<br/>done"] --> B["Backend<br/>done"] --> D["Database<br/>done"] --> A["API<br/>done"] --> O["DevOps and cloud<br/>next, not started"] --> R["Security, system design,<br/>AI, mobile<br/>reserved"]
+  classDef done fill:#d8f3dc,stroke:#2d6a4f,color:#081c15
+  classDef next fill:#fff3bf,stroke:#b08900,color:#3d2f00
+  class F,B,D,A done
+  class O next
+```
+
+"Done" means accepted decisions, guides and, where the domain has one, a starter that passes CI. It does not mean deployed or proven in a product.
+
 ## Priority overview
 
 | Priority | Workstream | Outcome | Current status |
 |---|---|---|---|
 | P0 | Repository foundation | Public repo, governance, standards, templates and link checks | Complete |
-| P1 | React + Vite architecture | ADR-0002 and two canonical architecture guides | ADR on main; guide publication/alignment on working branch |
-| P2 | Canonical React + Vite starter | Clean implementation of the approved auth/session contract and protected-route example | Reconstructed on working branch; lockfile and all requested verification pending |
-| P3 | Four-path documentation portal | Explore, Learn, Engineering and Reference website | Source committed; build/accessibility/deployment must be rechecked after content alignment |
-| P4 | Learning library | Progressive learning paths, sources and exercises | Initial paths committed; content enrichment ongoing |
-| P5 | Professional reference library | Pointers, checklists, troubleshooting and migrations | Initial pages aligned; review/enrichment ongoing |
-| P6 | Project blueprints and governance | Product-specific approaches and end-to-end delivery practice | Product-specific guidance exists; further evidence-based expansion planned |
+| P1 | React + Vite architecture | ADR-0002 and two canonical architecture guides | Complete; guide examples to be rechecked |
+| P2 | Canonical React + Vite starter | Auth, session and protected-route example | Passing in CI; manual reviews open |
+| P3 | Four-path documentation portal | Explore, Learn, Engineering and Reference website | Builds in CI; not deployed |
+| P4 | Learning library | Learning paths, sources and exercises | Initial paths; enrichment open |
+| P5 | Professional reference library | Pointers, checklists, troubleshooting and migrations | Initial pages; enrichment open |
+| P6 | Project blueprints and governance | Product-specific starting points | Outlines; needs project evidence |
 | P7 | Reference applications | Admin, CRM and AI products validate standards | Planned |
-| P8 | Developer onboarding and public knowledge | Practical assessments, articles, diagrams and case studies | Planned |
-| P9 | Backend Engineering | Accepted Node.js + Fastify backend domain and PostgreSQL-backed auth/task starter | ADR accepted; database integration implemented with this delivery |
-| P10 | Database Engineering | PostgreSQL 18 default, MongoDB alternative, database guides and PostgreSQL starter path | ADRs and cookbook accepted; starter integration implemented with this delivery |
-| P11 | Other engineering domains | DevOps/AI/system-design/security/mobile packs | Reserved structure; no technical choices approved |
+| P8 | Developer onboarding and public knowledge | Assessments, articles and case studies | Planned |
+| P9 | Backend Engineering | Node.js + Fastify domain and starter | Accepted; passing in CI |
+| P10 | Database Engineering | PostgreSQL default and MongoDB alternative | Accepted; starter uses PostgreSQL |
+| P11 | API architecture | REST + OpenAPI contract and alternatives | Accepted; passing in CI |
+| P12 | Other engineering domains | DevOps and cloud first, then the rest | Reserved; no technical choices approved |
 
 ## P0 — Repository foundation
 
@@ -33,31 +47,22 @@
 - [x] Preserve ADR-0001 as a historical record and mark it superseded without rewriting its body.
 - [x] Adopt the Production-Ready React + Vite + TypeScript Architecture Guide as normative.
 - [x] Adopt Runtime and Distributed Front-End Engineering Practices as educational companion only.
-- [ ] Publish the two supplied guides in the canonical cookbook location and finish repository-wide stale-reference cleanup.
+- [x] Publish the two guides in the canonical cookbook location.
 - [ ] Recheck guide code examples against a fresh project and current supported dependency graph.
 
 The former multi-file React + Vite Masterbook/cookbook is superseded by the two canonical guides. Do not reintroduce its stack instructions or restate architecture rules in other documentation.
 
 ## P2 — Canonical React + Vite starter
 
-### Source reconstruction
+The starter demonstrates login, a server-owned session query, protected route composition and a dashboard.
 
-The starter is being rebuilt from scratch against ADR-0002. Its new vertical slice demonstrates login, a server-owned session query, protected route composition and a dashboard. The guide and ADR are the only sources for detailed stack decisions.
-
-### Remaining acceptance criteria
-
-- [ ] Regenerate and commit `starters/react-vite/pnpm-lock.yaml` from the new package manifest.
-- [ ] Run `pnpm tsc -b`.
-- [ ] Run `pnpm lint`, including all three intentional boundary-violation checks.
-- [ ] Run `pnpm test` with V8 coverage and the 70% statement threshold.
-- [ ] Run `pnpm build`.
-- [ ] Run `pnpm analyze` and confirm `dist/stats.html` exists.
-- [ ] Run `pnpm exec playwright test` and confirm the login journey.
-- [ ] Verify POST-with-body 401 replay, cookie-mode 204 refresh, SPA deep-link fallback and hidden production source maps.
+- [x] Committed lockfile, typecheck, lint, 70% statement coverage, production build, bundle report and browser login journey pass in CI.
+- [x] Signing in works against the real backend starter, checked by a test that runs both.
+- [ ] Run the three intentional boundary-violation checks.
+- [ ] Verify SPA deep-link fallback and hidden production source maps on a deployed build.
 - [ ] Complete keyboard, focus, screen-reader and responsive review.
+- [ ] Generate client types and an `ApiError` type from the OpenAPI file.
 - [ ] Validate the starter against a real project before describing it as production-proven.
-
-**Status rule:** the reconstructed source is not verified or merge-ready until the lockfile is regenerated and every required check has actual passing output.
 
 ## P3 — Four-path documentation portal
 
@@ -67,7 +72,7 @@ Canonical Markdown remains in root repository folders. The website build runs `s
 
 ### Remaining acceptance criteria
 
-- [ ] Run the canonical content sync and website build after the guide and documentation changes.
+- [x] Content sync and website build pass in CI.
 - [ ] Confirm generated pages point to the new canonical sources and contain no superseded forward-looking rules.
 - [ ] Check keyboard focus, keyboard-only navigation, screen-reader landmarks, responsive layout, contrast and reduced motion.
 - [ ] Decide hosting, DNS, analytics and deployment separately; do not imply deployment until completed.
@@ -111,24 +116,36 @@ Use reference projects to validate standards, not to copy optional backend/datab
 
 - [x] Accept Backend ADR-0005 for the backend-domain runtime, framework, modular-monolith structure and frozen frontend auth contract.
 - [x] Consolidate the former seven-chapter cookbook into a normative architecture guide and an educational distributed-runtime companion.
-- [x] Extend the existing Node + Fastify starter in place with cookie/bearer auth, opaque in-memory sessions, Argon2id, CSRF, allowlisted credentialed CORS, protected routes and HTTP integration tests.
-- [x] Raise Fastify to the accepted 5.12.10 security floor and enable V8 coverage with the 70% statements gate.
-- [x] Align AGENTS, handoff, project context, standards index, root README, backend navigation and website-generated source process.
-- [x] Promote backend and database out of `08-future-domains/` into the top-level folders with global ADR numbers.
-- [ ] Confirm backend checks, documentation checks and Astro site build pass on the current pull request before merge.
+- [x] Extend the starter with cookie and bearer auth, opaque server-side sessions, Argon2id, CSRF, allowlisted CORS and protected routes.
+- [x] Raise Fastify to the accepted 5.12.10 security floor and enforce 70% statement coverage.
+- [x] Promote accepted domains into the top-level folders with one ADR number sequence.
 
-The accepted Node 26 + Fastify 5.12.x baseline applies to the backend domain, not every company service. The existing starter remains an in-memory demo, not a production deployment. Database, ORM, external identity, hosting and platform choices remain separate. Do not change frontend ADR-0002/0003 or database-domain files as part of backend adoption.
+The Node 26 + Fastify 5.12.x baseline applies to the backend domain, not every company service. The starter is a reference implementation, not a production deployment.
 
-## P10 — Other future engineering domains (reserved)
+## P10 — Database Engineering
 
-DevOps/cloud, AI engineering, system design, security/observability and mobile/desktop remain reserved. Use the domain-pack template when a domain is formally opened. Do not select technologies in placeholders.
+- [x] Accept ADR-0006 and ADR-0007 and publish the database cookbook and comparison record.
+- [x] Persist users, sessions, audit records and tasks in PostgreSQL with committed migrations.
+- [ ] Delete expired sessions.
+- [ ] Use separate runtime and migration database roles, as ADR-0006 requires.
 
-## API Architecture
+## P11 — API architecture
 
 - [x] Accept ADR-0008 and ADR-0009 and publish the API cookbook.
 - [x] Generate the starter specification, add contract tests and serve under `/api/v1/`.
 - [x] Return 400, not 500, for malformed JSON and non-UUID ids.
 - [ ] Implement pagination and idempotency keys when an endpoint needs them.
+
+## P12 — Other future engineering domains (reserved)
+
+DevOps and cloud is the next candidate; it opens only when its [entry gate](08-future-domains/devops-cloud/README.md#entry-gate) is met. AI engineering, system design, security and observability, and mobile and desktop stay reserved.
+
+Questions the hosting decision has to answer:
+
+- The frontend reads the CSRF cookie, so app and API need a layout where it can, not unrelated subdomains.
+- Behind a proxy, configure proxy trust so rate limits apply per client.
+- Where migrations run, and with which database role.
+- Which checks from the [quality gates](00-approved-standards/production-quality-gates.md) CI adds: formatting, dependency and security scanning.
 
 ## Execution rules
 

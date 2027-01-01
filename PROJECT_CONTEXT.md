@@ -64,17 +64,13 @@ Frontend guidance may specify browser-side request/response contracts, runtime v
 
 ### 4.4 Future separate domains
 
-Create separate standards, cookbooks, starters/blueprints and learning paths for:
-1. Backend engineering and service architecture.
-2. Database engineering and data modelling.
-3. API architecture: REST, GraphQL, webhooks and event contracts.
-4. DevOps, CI/CD, cloud, hosting and infrastructure.
-5. AI engineering: LLMs, agents, RAG, embeddings, vector search, MCP, evaluations, safety and cost.
-6. System design: distributed systems, caching, queues, consistency, scalability and reliability.
-7. Security engineering and observability.
-8. Mobile, desktop and advanced product engineering.
+Backend, Database and API have been accepted and promoted into the top-level folders. These remain separate and reserved in `08-future-domains/` until requirements and owner approval justify them:
 
-Backend and Database Engineering have since been accepted and promoted into the top-level folders. The remaining domains stay in `08-future-domains/`, separate and reserved until requirements and owner approval justify them.
+1. DevOps, CI/CD, cloud, hosting and infrastructure.
+2. AI engineering: LLMs, agents, RAG, embeddings, vector search, MCP, evaluations, safety and cost.
+3. System design: distributed systems, caching, queues, consistency, scalability and reliability.
+4. Security engineering and observability.
+5. Mobile, desktop and advanced product engineering.
 
 ### 4.5 Backend Engineering — accepted domain baseline
 
@@ -182,4 +178,4 @@ Never commit API keys, tokens, credentials, private keys, client personal data, 
 
 ### Next workstream
 
-The frontend fast-path documentation closes after the ADR, cookbook, pointer alignment and website content synchronization are verified. Backend Engineering is active under Backend ADR-0005. Database Engineering is active under Database ADR-0006 (PostgreSQL default) and ADR-0007 (MongoDB alternative election). Read the owning ADR and normative guide before changing either domain; no hosting, external identity or observability vendor is implied.
+Frontend, backend, database and API are accepted; see [ROADMAP](ROADMAP.md) for open items. DevOps and cloud is the next candidate and is not yet approved. Read the owning ADR and normative guide before changing either domain; no hosting, external identity or observability vendor is implied.

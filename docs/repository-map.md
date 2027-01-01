@@ -22,7 +22,7 @@ The repository has three connected layers:
 | `starters/react-vite/` | React + Vite starter source |
 | `starters/node-fastify/` | Node + Fastify + PostgreSQL starter source |
 | `website/` | Astro + Starlight documentation website source |
-| `docs/` | Repository instructions, diagrams and navigation |
+| `docs/` | Repository instructions, diagrams, navigation and [bundle and continuity](bundle-and-continuity.md) |
 | `scripts/` | Quality checks and canonical-content sync |
 | `AGENTS.md`, `AI-HANDOFF.md` | Agent instructions and continuity contract |
 | `PROJECT_CONTEXT.md`, `ROADMAP.md` | Project charter and delivery plan |

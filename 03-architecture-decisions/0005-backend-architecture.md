@@ -59,7 +59,7 @@ The repository's backend starter already pins Node 26 in `.nvmrc`, declares Node
 ### 3. Schemas and OpenAPI contract
 
 - **Backend schema authoring:** TypeBox, using JSON Schema and `@fastify/type-provider-typebox` for route request/response inference. Fastify validates requests and serializes responses from declared schemas.
-- **OpenAPI:** Production services use `@fastify/swagger` to generate the specification from the same TypeBox route schemas used for runtime validation. The starter exposes a deliberately minimal schema-backed demonstration at `/openapi.json`; it is not a substitute for the full production Swagger plugin integration.
+- **OpenAPI:** Production services use `@fastify/swagger` to generate the specification from the same TypeBox route schemas used for runtime validation. The starter generates `src/api/openapi.json` this way and serves it at `/openapi.json` ([ADR-0008](0008-api-contract-openapi.md)).
 - **Frontend validation remains Zod.** Do not switch backend validation to Zod. Do not introduce a second backend schema-authoring library or independently hand-maintain a second API schema.
 - Runtime validation at HTTP trust boundaries is mandatory; TypeScript types alone do not validate incoming requests.
 - Publish response schemas as well as request schemas. Keep internal entities and password/session secrets out of public response schemas.
@@ -181,7 +181,7 @@ This backend decision implements, and does not redesign, the frontend contracts:
 - The starter Fastify pin is now `5.12.10`, meeting the accepted minimum patched version.
 - The starter error handler returns direct `ApiError` bodies, not nested `{ error: ... }` objects.
 - The starter Vitest configuration enables V8 coverage and enforces the 70% statement threshold.
-- The starter uses Node 26's native Argon2id API and narrowly scoped local cookie/CORS adapters. Production services should use the official Fastify cookie, CORS and Swagger plugins as appropriate; the starter's minimal OpenAPI document is not a full production specification.
+- The starter uses Node 26's native Argon2id API and narrowly scoped local cookie/CORS adapters and the official Swagger plugin. Production services should also use the official Fastify cookie and CORS plugins.
 - This ADR does not select additional database, ORM, cloud/hosting, identity provider, broker, Redis cache or tracing platform technology. PostgreSQL/Drizzle is selected separately by Database ADR-0006.
 
 ## Out of scope
@@ -211,7 +211,8 @@ Review this ADR when a real backend project introduces requirements that materia
 
 ## Changelog
 
-- 2027-01-01: Accepted Node.js 26 + Fastify 5.12.x as the Codexveer backend-domain baseline; adopted Option A opaque server-side sessions and the frozen frontend auth/API contract; superseded backend proposal 0001.
+- 2027-01-01: Accepted Node.js 26 + Fastify 5.12.x as the Codexveer backend-domain baseline; adopted Option A opaque server-side sessions and the frozen frontend auth/API contract; superseded backend proposal 0004.
 - 2027-01-01: Extended the existing starter in place with the agreed cookie/bearer auth contract, opaque stateful sessions, native Argon2id hashing, CSRF validation, explicit credentialed CORS, protected dashboard routes, direct ApiError bodies, a minimal OpenAPI demonstration and a V8 coverage gate. Fastify was upgraded to 5.12.10.
 - 2027-01-01: Replaced the starter's in-memory user, session and task repositories with Drizzle/PostgreSQL implementations under Database ADR-0006. The database ADR owns persistence, migrations and operational data policy; the backend auth wire contract remains unchanged.
 - 2027-01-01: Consolidated the former cookbook chapters `01-service-foundations.md`, `02-modular-monolith-and-feature-modules.md`, `03-http-apis-validation-and-errors.md`, `04-authentication-authorization-and-tenancy.md`, `05-security-privacy-and-abuse-controls.md`, `06-testing-and-quality.md` and `07-reliability-observability-and-delivery.md` into the normative Production-Ready Node.js + Fastify + TypeScript Architecture Guide and the educational Distributed Backend & Runtime Engineering Practices companion. The normative guide controls implementation detail; the companion is non-normative.
+- 2027-01-01: Corrected descriptive text about the starter's OpenAPI generation and the superseded proposal's number. No decision changed.

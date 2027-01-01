@@ -13,7 +13,7 @@ Database Engineering owns relational/document data modelling, schema and collect
 | Understand when MongoDB can be elected | [Database ADR-0007 — MongoDB alternative](../../03-architecture-decisions/0007-database-mongodb-alternative.md) |
 | Implement a project that has elected MongoDB | [MongoDB Alternative Guide](MongoDB%20Alternative%20Guide.md) |
 | Study distributed data and high-scale patterns | [Distributed Data & High-Scale Practices](Distributed%20Data%20%26%20High-Scale%20Practices.md) |
-| See shared security and boundary rules | [Database cookbook](README.md) |
+| See shared security and boundary rules | [Shared rules](#shared-rules-for-both-engines) |
 
 ## Accepted default
 

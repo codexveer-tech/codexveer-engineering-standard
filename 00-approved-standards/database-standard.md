@@ -20,6 +20,10 @@
 
 MongoDB 8.x is a documented alternative, not a second default. It may be elected only through an accepted project ADR citing [Database ADR-0007](../03-architecture-decisions/0007-database-mongodb-alternative.md), justifying its workload criteria and documenting trade-offs. The canonical starter ships PostgreSQL only.
 
+## Comparison
+
+See [database technology selection](database-technology-selection.md).
+
 ## Source of truth
 
 1. [Database ADR-0006 — PostgreSQL default](../03-architecture-decisions/0006-database-default-postgresql.md) controls the default.
