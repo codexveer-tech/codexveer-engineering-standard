@@ -51,6 +51,8 @@ export default defineConfig(({ mode }) => {
       exclude: ["e2e/**", "**/node_modules/**", "**/dist/**"],
       environment: "jsdom",
       setupFiles: ["./src/testing/setup.ts"],
+      // Tests set their own sign-in mode, so a local .env cannot change the result.
+      env: { VITE_AUTH_MODE: "cookie" },
       css: true,
       restoreMocks: true,
       clearMocks: true,

@@ -42,7 +42,7 @@ jobs:
           areas="$(node scripts/verify.mjs --list-areas $BASE)"
           echo "areas=$areas" | tee -a "$GITHUB_OUTPUT"
       - name: Test repository scripts
-        run: node --test scripts/check-links.test.mjs scripts/verify.test.mjs
+        run: node --test scripts/check-links.test.mjs scripts/verify.test.mjs scripts/new-project.test.mjs
       - name: Check Markdown links and anchors
         run: node scripts/check-links.mjs
 
@@ -100,6 +100,8 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
       - run: pnpm build
+      - name: Start the local development database
+        run: docker compose up -d --wait && docker compose down -v
       - name: Build the container and run it as a release would
         run: bash scripts/smoke-container.sh "backend:${{ github.sha }}"
 

@@ -12,7 +12,7 @@ const install = 'pnpm install --frozen-lockfile';
 const chromium = 'pnpm exec playwright install --only-shell chromium';
 
 export const AREAS = {
-  docs: { dir: '.', steps: ['node --test scripts/check-links.test.mjs scripts/verify.test.mjs', 'node scripts/check-links.mjs'] },
+  docs: { dir: '.', steps: ['node --test scripts/check-links.test.mjs scripts/verify.test.mjs scripts/new-project.test.mjs', 'node scripts/check-links.mjs'] },
   website: { dir: 'website', steps: [install, 'pnpm build'] },
   frontend: { dir: 'starters/react-vite', steps: [install, 'pnpm exec tsc -b', 'pnpm lint', 'pnpm test', 'pnpm analyze', chromium, 'pnpm exec playwright test'] },
   backend: { dir: 'starters/node-fastify', steps: [install, 'pnpm typecheck', 'pnpm lint', 'pnpm test', 'pnpm build'] },

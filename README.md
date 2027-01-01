@@ -85,11 +85,11 @@ New here? Follow the stages in order. Each ends with something you can show.
 | 7. Security | [Security path](04-learning-resources/learning-paths/security.md) | Break your own copy, then fix it | Protect accounts and data |
 | 8. Judgement | [Blueprints](02-project-blueprints/README.md) · companion guides | Write an [ADR](05-templates/architecture-decision-record.md) | Defend a trade-off |
 
-Starting a real project? Use the [kickoff template](05-templates/project-kickoff.md), read the ADR for each domain you need, then copy the starters.
+**Starting a real project?** [Create it with one command](docs/start-a-new-project.md): it asks the questions that are real choices and keeps the rules that are not. Also use the [kickoff template](05-templates/project-kickoff.md), read the ADR for each domain you need, then copy the starters.
 
 ## Run the starters
 
-You need Node.js 26, pnpm and a local PostgreSQL 18 database.
+You need Node.js 26, pnpm and PostgreSQL 18. With Docker, `docker compose up -d --wait` in `starters/node-fastify/` starts one that matches `.env.example`.
 
 **1. Backend**, in `starters/node-fastify/`, on port 4000. Set `DATABASE_URL` in `.env` before migrating.
 
@@ -233,4 +233,4 @@ See [CONTRIBUTING](CONTRIBUTING.md) and [GOVERNANCE](GOVERNANCE.md) for the full
 
 ---
 
-This is a public repository. Never commit credentials, client data, production identifiers or private runbooks; see [SECURITY](SECURITY.md). Material is distributed under the [LICENSE](LICENSE) unless a file states otherwise. Re-check versions and support windows against official sources before relying on them.
+This is a public repository. Never commit credentials, client data, production identifiers or private runbooks; see [SECURITY](SECURITY.md). Material is distributed under the [LICENSE](LICENSE) unless a file states otherwise: documents under [CC BY-SA 4.0](LICENSE), source code under [MIT](LICENSE-CODE). Re-check versions and support windows against official sources before relying on them.
