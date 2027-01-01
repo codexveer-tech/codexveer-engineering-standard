@@ -3,7 +3,7 @@ import { Type, type TypeBoxTypeProvider } from '@fastify/type-provider-typebox';
 import { AppError } from '../../../shared/errors/app-error.js';
 import { errorResponses } from '../../../shared/errors/error-schema.js';
 import type { AuthService } from '../application/auth-service.js';
-import type { AuthMode } from '../domain/auth-types.js';
+import type { AuthMode, PublicUser } from '../domain/auth-types.js';
 import { CSRF_COOKIE_NAME, SESSION_COOKIE_NAME, SESSION_TTL_MS } from '../domain/auth-types.js';
 import { createCsrfToken, readCookie, serializeCookie, setCookies } from '../../../lib/http-security.js';
 
@@ -27,6 +27,11 @@ const cookieValue = (name: string, value: string, secure: boolean, httpOnly = fa
   serializeCookie(name, value, { maxAge: Math.floor(SESSION_TTL_MS / 1000), secure, httpOnly });
 const sessionCookie = (value: string, secure: boolean) => cookieValue(SESSION_COOKIE_NAME, value, secure, true);
 const csrfCookie = (secret: string, secure: boolean) => cookieValue(CSRF_COOKIE_NAME, createCsrfToken(secret), secure);
+
+/** The role comes from the stored user, never from the request. */
+export function requireRole(user: PublicUser, ...allowed: PublicUser['role'][]): void {
+  if (!allowed.includes(user.role)) throw new AppError(403, 'FORBIDDEN', 'You do not have permission to do this.');
+}
 
 export function currentCredential(request: { headers: { cookie?: string; authorization?: string } }, mode: AuthMode): string | undefined {
   if (mode === 'cookie') return readCookie(request.headers.cookie, SESSION_COOKIE_NAME);
@@ -111,6 +116,20 @@ export const authRoutes: FastifyPluginAsync<AuthRouteOptions> = async (fastify, 
     const user = await options.service.authenticate(currentCredential(request, options.mode), options.mode);
     if (!user) return reply.code(401).send({ message: 'Authentication is required.', code: 'AUTHENTICATION_REQUIRED' });
     return { message: 'Authenticated dashboard demo.', user };
+  });
+
+  // Role check example: signed in is not enough, the server also checks what the user may do.
+  app.get('/admin/security-summary', {
+    schema: {
+      security: signedIn,
+      description: 'Administrators only. Counts for the last 24 hours.',
+      response: { 200: Type.Object({ failedSignIns: Type.Integer(), throttledAccounts: Type.Integer() }), ...errorResponses(401, 403) },
+    },
+  }, async (request, reply) => {
+    const user = await options.service.authenticate(currentCredential(request, options.mode), options.mode);
+    if (!user) return reply.code(401).send({ message: 'Authentication is required.', code: 'AUTHENTICATION_REQUIRED' });
+    requireRole(user, 'admin');
+    return options.service.securitySummary();
   });
 
   const echoBody = Type.Object({}, { additionalProperties: Type.Unknown() });

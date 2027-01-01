@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { check, index, jsonb, pgEnum, pgTable, text, timestamp, uniqueIndex, uuid, varchar } from 'drizzle-orm/pg-core';
+import { check, index, integer, jsonb, pgEnum, pgTable, text, timestamp, uniqueIndex, uuid, varchar } from 'drizzle-orm/pg-core';
 
 export const userRole = pgEnum('user_role', ['admin', 'user', 'manager']);
 
@@ -40,6 +40,13 @@ export const usedRefreshTokens = pgTable('used_refresh_tokens', {
 }, (table) => [
   index('used_refresh_tokens_session_idx').on(table.sessionId),
 ]);
+
+/** Sign-in attempts per account, shared by all instances. Keyed by a digest, so no address is stored. */
+export const loginAttempts = pgTable('login_attempts', {
+  emailHash: varchar('email_hash', { length: 64 }).primaryKey(),
+  attempts: integer('attempts').notNull(),
+  windowStartedAt: timestamp('window_started_at', { withTimezone: true }).notNull(),
+});
 
 export const auditLogs = pgTable('audit_logs', {
   id: uuid('id').primaryKey().default(sql.raw('uuidv7()')),
