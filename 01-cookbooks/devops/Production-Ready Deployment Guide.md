@@ -1,0 +1,100 @@
+# Production-Ready Deployment Guide
+
+**Authority:** normative, beneath [ADR-0010](../../03-architecture-decisions/0010-deployment-architecture.md). Applies to any provider. Examples use `example.com`.
+
+## 1. The shape
+
+```mermaid
+flowchart LR
+  U["Browser"] -->|"https://app.example.com"| E["Static host or reverse proxy"]
+  E -->|"/ and /assets"| S["Built frontend files"]
+  E -->|"/api/*"| B["Backend container"]
+  B --> D[("PostgreSQL 18")]
+  P["Platform"] -->|"/health/live, /health/ready"| B
+```
+
+Forward `/api/*` with the path unchanged. The rule for `/api/*` comes before the rule that serves `index.html` for unknown paths.
+
+## 2. Configuration
+
+Backend, set in the platform's secret store:
+
+| Variable | Production value |
+|---|---|
+| `NODE_ENV` | `production` |
+| `HOST` | `0.0.0.0` (the local default `127.0.0.1` cannot be reached in a container) |
+| `PORT` | What the platform gives |
+| `DATABASE_URL` | Runtime role, TLS required |
+| `CSRF_SECRET` | Random, at least 32 characters, stable across releases |
+| `AUTH_DEMO_PASSWORD` | Not the default; the starter refuses to start otherwise |
+| `SEED_DEMO_USER` | `false` |
+| `COOKIE_SECURE` | `true` (the default in production) |
+| `CORS_ORIGINS` | `https://app.example.com` |
+
+Frontend, fixed at build time:
+
+| Variable | Value |
+|---|---|
+| `VITE_API_URL` | `https://app.example.com/api/v1/` |
+| `VITE_AUTH_MODE` | `cookie` |
+
+Anything starting with `VITE_` is public. Because the address is built in, staging and production need separate frontend builds; the backend image is the same in both.
+
+## 3. Packaging the backend
+
+- Build in one stage and run in another, on Node.js 26.
+- Install with `pnpm install --frozen-lockfile`; ship production dependencies only.
+- Run as a non-root user.
+- Start `node dist/server.js` directly, so `SIGTERM` reaches the process.
+- Tag the image with the commit SHA.
+- Keep `.env` and test files out with `.dockerignore`.
+
+## 4. Database
+
+- Use two roles: a migration role that may change the schema, and a runtime role that may only read and write data.
+- Use the provider's direct connection for migrations, and check its advice on pooled connections for the app.
+- Keep `DB_POOL_MAX` times the number of instances below the database's connection limit.
+
+## 5. Release order
+
+```mermaid
+flowchart LR
+  C["CI passes"] --> I["Build image"] --> M["Apply migrations"] --> N["Start new version"] --> R{"Ready?"}
+  R -->|yes| T["Send traffic"]
+  R -->|no| K["Keep previous version"]
+```
+
+Migration tooling must be present in the release step. `drizzle-kit` is a development dependency, so the production image alone cannot run `pnpm db:migrate`.
+
+A change that removes or renames something takes two releases: add the new form and move the data, then remove the old form once nothing reads it.
+
+## 6. Rollback
+
+1. Redeploy the previous image by its SHA.
+2. Do not reverse a migration by hand. Expand and contract keeps the old code working.
+3. If data is damaged, restore into a new database, check it, then switch the connection string.
+
+## 7. Behind a proxy
+
+Configure Fastify's `trustProxy` for the proxies actually in front of it. Without it, every visitor appears to share one address and one rate limit. Trusting every source lets a caller fake its address.
+
+## 8. Before calling it working
+
+- Sign in, reload and sign out through the public address.
+- Open a deep link directly.
+- Confirm cookies are `Secure` and the session cookie is `HttpOnly`.
+- Confirm `/health/ready` fails when the database is unreachable.
+
+## Starter readiness
+
+| Requirement | Node + Fastify and React starters today |
+|---|---|
+| Graceful shutdown, health checks, log redaction | Present |
+| Production configuration checks | Present |
+| `Dockerfile` and `.dockerignore` | Missing |
+| Proxy trust setting | Missing |
+| Separate migration and runtime roles | Missing |
+| Expired-session cleanup | Missing |
+| Way to create the first user without demo seeding | Missing |
+| Platform configuration and `/api` forwarding | Missing |
+| Sign-in proven through a hosted rewrite | Not tested |

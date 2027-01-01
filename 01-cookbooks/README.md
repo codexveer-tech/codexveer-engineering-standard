@@ -9,3 +9,4 @@ Implementation guides by domain. Each normative guide sits beneath its ADR; comp
 | Backend (Node + Fastify) | [backend/node-fastify](backend/node-fastify/README.md) | [ADR-0005](../03-architecture-decisions/0005-backend-architecture.md) |
 | Database | [database](database/README.md) | [ADR-0006](../03-architecture-decisions/0006-database-default-postgresql.md), [ADR-0007](../03-architecture-decisions/0007-database-mongodb-alternative.md) |
 | API | [api](api/README.md) | [ADR-0008](../03-architecture-decisions/0008-api-contract-openapi.md), [ADR-0009](../03-architecture-decisions/0009-api-protocol-alternatives.md) |
+| DevOps and cloud | [devops](devops/README.md) | [ADR-0010](../03-architecture-decisions/0010-deployment-architecture.md), [ADR-0011](../03-architecture-decisions/0011-hosting-options.md) |

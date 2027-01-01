@@ -9,6 +9,7 @@ Learning paths turn the approved standards and cookbooks into progressive practi
 - [Backend engineering](backend-engineering.md)
 - [Backend exercises](backend-exercises.md)
 - [AI-assisted engineering](ai-assisted-engineering.md)
+- [DevOps and cloud](devops-cloud.md)
 
 ## Learning principles
 
@@ -19,4 +20,4 @@ Learning paths turn the approved standards and cookbooks into progressive practi
 5. Submit reviewable work and explain the trade-offs.
 6. Advance based on demonstrated outcomes, not elapsed time or pages read.
 
-Future DevOps, AI and system-design paths belong with their own domain packs.
+Future AI and system-design paths belong with their own domain packs.

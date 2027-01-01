@@ -13,6 +13,8 @@ This section is the quick-access companion to approved standards and architectur
 - [Node + Fastify troubleshooting](troubleshooting/node-fastify.md) — first-response backend diagnostics.
 - [Node + Fastify upgrade routine](migrations/node-fastify-upgrades.md) — runtime, framework and plugin upgrades.
 - [Vite upgrade guide](migrations/vite-upgrades.md) — safe, version-aware upgrade routine.
+- [Deployment release checklist](checklists/deployment-release.md) — before, during and after a release.
+- [Deployment troubleshooting](troubleshooting/deployment.md) — likely causes by symptom.
 
 ## Frontend authority
 

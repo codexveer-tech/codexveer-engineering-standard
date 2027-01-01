@@ -1,6 +1,6 @@
 # DevOps ADR-0010: Vendor-neutral deployment architecture
 
-- **Status:** Proposed
+- **Status:** Accepted (owner merged pull request 17, 1 January 2027)
 - **Date:** 1 January 2027
 - **Owner:** Codexveer engineering leadership
 - **Related:** [ADR-0005](0005-backend-architecture.md), [ADR-0006](0006-database-default-postgresql.md), [ADR-0008](0008-api-contract-openapi.md), [ADR-0011 hosting options](0011-hosting-options.md)

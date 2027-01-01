@@ -64,13 +64,12 @@ Frontend guidance may specify browser-side request/response contracts, runtime v
 
 ### 4.4 Future separate domains
 
-Backend, Database and API have been accepted and promoted into the top-level folders. These remain separate and reserved in `08-future-domains/` until requirements and owner approval justify them:
+Backend, Database, API and DevOps and cloud have been accepted and promoted into the top-level folders. These remain separate and reserved in `08-future-domains/` until requirements and owner approval justify them:
 
-1. DevOps, CI/CD, cloud, hosting and infrastructure.
-2. AI engineering: LLMs, agents, RAG, embeddings, vector search, MCP, evaluations, safety and cost.
-3. System design: distributed systems, caching, queues, consistency, scalability and reliability.
-4. Security engineering and observability.
-5. Mobile, desktop and advanced product engineering.
+1. AI engineering: LLMs, agents, RAG, embeddings, vector search, MCP, evaluations, safety and cost.
+2. System design: distributed systems, caching, queues, consistency, scalability and reliability.
+3. Security engineering and observability.
+4. Mobile, desktop and advanced product engineering.
 
 ### 4.5 Backend Engineering — accepted domain baseline
 
@@ -178,4 +177,4 @@ Never commit API keys, tokens, credentials, private keys, client personal data, 
 
 ### Next workstream
 
-Frontend, backend, database and API are accepted; see [ROADMAP](ROADMAP.md) for open items. DevOps and cloud is the next candidate and is not yet approved. Read the owning ADR and normative guide before changing either domain; no hosting, external identity or observability vendor is implied.
+Frontend, backend, database, API and DevOps and cloud are accepted; see [ROADMAP](ROADMAP.md) for open items, starting with making the starters deployable. Read the owning ADR and normative guide before changing a domain. Hosting providers are replaceable; no external identity or observability vendor is implied.
