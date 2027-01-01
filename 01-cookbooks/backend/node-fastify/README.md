@@ -12,6 +12,7 @@ It is separate from frontend, database, API architecture, DevOps/cloud, security
 |---|---|
 | Understand the accepted backend architecture | [Backend ADR-0005](../../../03-architecture-decisions/0005-backend-architecture.md) |
 | Implement a Node.js + Fastify service | [Production-Ready Node.js + Fastify + TypeScript Architecture Guide](Production-Ready%20Node.js%20%2B%20Fastify%20%2B%20TypeScript%20Architecture%20Guide.md) |
+| See one feature built from database to test | [Worked example: complete a task](examples/complete-a-task.md) |
 | Study distributed-runtime patterns | [Distributed Backend & Runtime Engineering Practices](Distributed%20Backend%20%26%20Runtime%20Engineering%20Practices.md) |
 | Compare framework alternatives and understand the selection | [Technology selection](../../../00-approved-standards/backend-technology-selection.md) |
 | Start from the existing runnable API | [Node + Fastify starter](../../../starters/node-fastify/README.md) |

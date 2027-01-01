@@ -60,6 +60,30 @@ Health responses must not reveal credentials, environment values, internal hostn
 
 On termination, mark the instance unready, stop accepting new work, allow bounded in-flight requests to complete, close owned resources, and exit before the platform's termination deadline. Close resources in reverse dependency order. A shutdown path must be idempotent.
 
+### The life of a request
+
+What happens to `POST /api/v1/tasks` in the starter, in order. A failure at any step ends the request with an `ApiError`.
+
+```mermaid
+flowchart TB
+  A["Request"] --> B["CORS check"]
+  B -->|"origin denied"| X["ApiError response"]
+  B --> C["Session check<br/>before the body is read"]
+  C -->|401| X
+  C --> L["Rate limit"]
+  L -->|429| X
+  L --> D["Parse and validate<br/>against the route schema"]
+  D -->|400| X
+  D --> E["CSRF check<br/>cookie mode, state changes"]
+  E -->|403| X
+  E --> F["Route handler, service, repository"]
+  F -->|"domain or database error"| X
+  F --> G["Serialize with the response schema"]
+  G --> H["Response, with x-request-id and no-store"]
+```
+
+Note the order on task routes: the session check runs first, so requests it rejects are not counted by the rate limit. Routes without that hook are counted straight after the CORS check.
+
 ## 4. Feature-oriented modular monolith
 
 Start with one deployable application and explicit business-feature boundaries. Use this structure for a feature with enough responsibilities to justify the layers:
@@ -83,6 +107,17 @@ src/
 ```
 
 The existing starter's `src/features/tasks/` is the vertical-slice example. Extend the same project and structure; do not create `src/modules/`, a second starter, or a framework-within-a-framework.
+
+```mermaid
+flowchart LR
+  H["http/<br/>routes and schemas"] --> A["application/<br/>use cases"]
+  I["infrastructure/<br/>database code"] --> P["domain/<br/>types, rules, ports"]
+  A --> P
+  R["app/build-app.ts<br/>wires everything"] -.-> H
+  R -.-> I
+```
+
+Arrows show who may import whom. The domain imports none of the other layers, so you can test its rules without a server or a database. To see all four layers change together, follow the [worked example](examples/complete-a-task.md).
 
 ### Layer responsibilities
 
@@ -221,6 +256,26 @@ The backend must implement the frontend's frozen contract:
 Login request: `{ email, password }`. Bearer refresh request: `{ refreshToken }`. The public user is `{ id, email, name, role }`, where role is one of `admin | user | manager`. Never expose password hashes, session IDs, CSRF material or refresh secrets.
 
 Cookie mode is the default. Bearer mode is a fallback selected as a deployment/client mode; do not run both flows simultaneously for one client configuration. The cookie mode uses opaque, stateful sessions stored behind a repository port. Revocation is server-side and immediate. The starter stores users, sessions, audit events and tasks in PostgreSQL through Drizzle repositories; see [Database ADR-0006](../../../03-architecture-decisions/0006-database-default-postgresql.md).
+
+#### Cookie mode, step by step
+
+```mermaid
+sequenceDiagram
+  participant B as Browser
+  participant A as API
+  participant D as Database
+  B->>A: GET /auth/csrf
+  A-->>B: csrf_token cookie
+  B->>A: POST /auth/login with X-CSRF-Token
+  A->>D: check password, store session hash
+  A-->>B: HttpOnly session cookie, new csrf_token
+  B->>A: GET /auth/me with cookies
+  A->>D: find the session
+  A-->>B: user
+  B->>A: POST /auth/logout with X-CSRF-Token
+  A->>D: revoke the session
+  A-->>B: 204, cookies cleared
+```
 
 ### Cookie and CSRF rules
 
