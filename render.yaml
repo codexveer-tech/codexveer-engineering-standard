@@ -1,0 +1,48 @@
+# Render Blueprint for the reference demo (ADR-0011): free static site plus free container.
+# PostgreSQL 18 is on Neon. Runbook: 01-cookbooks/devops/Render and Neon Runbook.md
+# If Render gives a service a different address, change it in the three places marked ADDRESS.
+services:
+  - type: web
+    name: codexveer-std-api
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: starters/node-fastify
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    # Liveness, not readiness: a database query on every probe would keep Neon awake.
+    healthCheckPath: /health/live
+    # Release by hand, so that migrations run first.
+    autoDeployTrigger: "off"
+    envVars:
+      - key: DATABASE_URL
+        sync: false # the app_runtime connection string, entered in the dashboard
+      - key: CSRF_SECRET
+        generateValue: true
+      - key: AUTH_DEMO_PASSWORD # required by the starter; no demo user is seeded
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://codexveer-std-web.onrender.com # ADDRESS (web)
+
+  - type: web
+    name: codexveer-std-web
+    runtime: static
+    rootDir: starters/react-vite
+    buildCommand: npx --yes pnpm@10.34.9 install --frozen-lockfile && npx --yes pnpm@10.34.9 build
+    staticPublishPath: dist
+    autoDeployTrigger: "off"
+    envVars:
+      - key: NODE_VERSION
+        value: "26"
+      - key: VITE_API_URL
+        value: https://codexveer-std-web.onrender.com/api/v1/ # ADDRESS (web)
+      - key: VITE_AUTH_MODE
+        value: cookie
+    routes:
+      # Order matters: the API rule must come before the single-page fallback.
+      - type: rewrite
+        source: /api/*
+        destination: https://codexveer-std-api.onrender.com/api/* # ADDRESS (api)
+      - type: rewrite
+        source: /*
+        destination: /index.html
