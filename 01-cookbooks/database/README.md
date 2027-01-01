@@ -10,6 +10,7 @@ Database Engineering owns relational/document data modelling, schema and collect
 |---|---|
 | Understand the default relational architecture | [Database ADR-0006 — PostgreSQL default](../../03-architecture-decisions/0006-database-default-postgresql.md) |
 | Implement PostgreSQL with Drizzle | [Production-Ready PostgreSQL + Drizzle Guide](Production-Ready%20PostgreSQL%20%2B%20Drizzle%20Guide.md) |
+| See a related table built with a transaction and an index | [Worked example: comments on a task](examples/task-comments.md) |
 | Understand when MongoDB can be elected | [Database ADR-0007 — MongoDB alternative](../../03-architecture-decisions/0007-database-mongodb-alternative.md) |
 | Implement a project that has elected MongoDB | [MongoDB Alternative Guide](MongoDB%20Alternative%20Guide.md) |
 | Study distributed data and high-scale patterns | [Distributed Data & High-Scale Practices](Distributed%20Data%20%26%20High-Scale%20Practices.md) |
