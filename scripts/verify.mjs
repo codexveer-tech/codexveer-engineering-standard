@@ -15,7 +15,7 @@ export const AREAS = {
   docs: { dir: '.', steps: ['node --test scripts/check-links.test.mjs scripts/verify.test.mjs scripts/new-project.test.mjs', 'node scripts/check-links.mjs'] },
   website: { dir: 'website', steps: [install, 'pnpm build'] },
   frontend: { dir: 'starters/react-vite', steps: [install, 'pnpm exec tsc -b', 'pnpm lint', 'pnpm test', 'pnpm analyze', chromium, 'pnpm exec playwright test'] },
-  backend: { dir: 'starters/node-fastify', steps: [install, 'pnpm typecheck', 'pnpm lint', 'pnpm test', 'pnpm build'] },
+  backend: { dir: 'starters/node-fastify', steps: [install, 'pnpm typecheck', 'pnpm lint', 'pnpm db:check', 'pnpm test', 'pnpm build'] },
   // Real frontend against real backend. Needs PostgreSQL 18 at DATABASE_URL.
   fullstack: { dir: 'starters/react-vite', steps: [install, `pnpm --dir ../node-fastify ${install.slice(5)}`, chromium, 'pnpm test:fullstack'] },
   labs: { dir: 'labs/react-vite/workbench', steps: [install, 'pnpm typecheck', 'pnpm lint', 'pnpm test:run', 'pnpm build', chromium, 'pnpm test:e2e'] },

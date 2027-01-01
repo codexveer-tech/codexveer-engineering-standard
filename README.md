@@ -6,6 +6,17 @@ The architecture decisions, technology selections, cookbooks, starters and refer
 
 **[Not technical? Start here](docs/plain-language-guide.md)** · **[Study it](#study-path)** · **[Run it](#run-the-starters)** · **[Find a decision](#domain-index)** · **[See the roadmap](#roadmap)** · **[Change it](#make-a-change)**
 
+## Start here, by goal
+
+| If you want to… | Start with | Then |
+|---|---|---|
+| Understand this without writing code | [Plain-language guide](docs/plain-language-guide.md) | The [roadmap](#roadmap) |
+| Learn how it is built | [Study path](#study-path) | [Learning packs](04-learning-resources/packs/README.md) |
+| See it working | [Run the starters](#run-the-starters) | Sign in and look around |
+| Start a new project | [Project setup guide](docs/start-a-new-project.md) | Answer its questions; it writes your plan |
+| Know why a tool was chosen | [What we use and why](#what-we-use-and-why) | The linked decision record |
+| Fix or improve something | [Make a change](#make-a-change) | Open a pull request |
+
 ## Quick links
 
 | I need… | Go to |
@@ -60,6 +71,19 @@ flowchart LR
   F --> P
   F -. "only by project ADR" .-> M
 ```
+
+## What we use and why
+
+| Part | Choice | Why, in one line | Decision |
+|---|---|---|---|
+| Screens | React + Vite + TypeScript | Fast feedback while building, and mistakes caught before running | [ADR-0002](03-architecture-decisions/0002-frontend-architecture.md) |
+| Moving between pages | TanStack Router | Addresses and search filters are type-checked | [ADR-0002](03-architecture-decisions/0002-frontend-architecture.md) |
+| Data from the server | TanStack Query | Loading, errors and refreshing handled in one place | [ADR-0002](03-architecture-decisions/0002-frontend-architecture.md) |
+| Forms | React Hook Form + Zod | Input is checked before it is sent | [ADR-0002](03-architecture-decisions/0002-frontend-architecture.md) |
+| Server | Node.js + Fastify | One language on both sides, with a schema on every route | [ADR-0005](03-architecture-decisions/0005-backend-architecture.md) |
+| Database | PostgreSQL + Drizzle | Rules enforced by the database, changes reviewed as SQL | [ADR-0006](03-architecture-decisions/0006-database-default-postgresql.md) |
+| API | REST described by OpenAPI | Widely understood, and the description is generated from the code | [ADR-0008](03-architecture-decisions/0008-api-contract-openapi.md) |
+| Sign-in | Cookies, with a bearer fallback | Scripts in the page cannot read the session cookie | [ADR-0013](03-architecture-decisions/0013-security-baseline.md) |
 
 ## Which document wins
 
