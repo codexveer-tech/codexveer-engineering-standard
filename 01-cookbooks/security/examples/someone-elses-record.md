@@ -113,7 +113,7 @@ import type { DocumentService } from '../application/document-service.js';
 
 const DocumentSchema = Type.Object({ id: Type.String(), title: Type.String() });
 const ParamsSchema = Type.Object({ id: Type.String({ format: 'uuid' }) });
-// No ownerId here: an extra field is dropped before the handler sees it.
+// No ownerId here, and a request with any other field is refused.
 const CreateSchema = Type.Object({ title: Type.String({ minLength: 1, maxLength: 200 }) }, { additionalProperties: false });
 
 type Options = { userId: (request: FastifyRequest) => Promise<string | undefined>; security: { [name: string]: string[] }[] };
@@ -215,15 +215,10 @@ describe('documents belong to their owner', () => {
     expect(stolen.body).not.toContain('Salary plan');
   });
 
-  it('takes the owner from the session, not from the request', async () => {
-    const owner = await signIn('demo@codexveer.dev', 'ChangeMe123!');
+  it('refuses a request that tries to choose the owner', async () => {
     const other = await signIn('other@example.test', password);
     const response = await app!.inject({ method: 'POST', url: '/api/v1/documents', headers: other, payload: { title: 'Mine', ownerId: '01900000-0000-7000-8000-000000000000' } });
-    // Fastify drops the extra field; the sender is still the owner.
-    expect(response.statusCode).toBe(201);
-    const url = `/api/v1/documents/${(response.json() as { id: string }).id}`;
-    expect((await app!.inject({ url, headers: other })).statusCode).toBe(200);
-    expect((await app!.inject({ url, headers: owner })).statusCode).toBe(404);
+    expect(response.statusCode).toBe(400);
   });
 });
 ```
@@ -239,7 +234,7 @@ The contract test also needs the two new operations, then `pnpm exec vitest run 
 | A response schema | `ownerId` and future internal columns are not sent out |
 | Check in the query | No path can load the record and forget to compare |
 
-An extra field such as `ownerId` in the body is not rejected by the starter: Fastify removes it before the handler runs. The request succeeds and the sender remains the owner.
+An extra field such as `ownerId` in the body is refused with `400`: the schema allows no other fields, and the starter tells Fastify to reject them rather than drop them.
 
 ## Apply the same question everywhere
 

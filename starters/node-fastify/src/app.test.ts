@@ -331,6 +331,21 @@ describe('PostgreSQL-backed Fastify application', () => {
     await testPool!.query("UPDATE users SET role = 'admin'");
   });
 
+  it('refuses unknown body fields instead of dropping them', async () => {
+    const app = await makeApp('bearer');
+    const login = await app.inject({ method: 'POST', url: '/api/v1/auth/login', payload: demo });
+    const headers = { authorization: `Bearer ${(login.json() as { accessToken: string }).accessToken}` };
+
+    for (const request of [
+      { url: '/api/v1/auth/login', payload: { ...demo, role: 'admin' } },
+      { url: '/api/v1/tasks', headers, payload: { title: 'Valid title', completed: true } },
+    ]) {
+      const response = await app.inject({ method: 'POST', ...request });
+      expect(response.statusCode, request.url).toBe(400);
+      expect(response.json()).toMatchObject({ code: 'REQUEST_VALIDATION_FAILED' });
+    }
+  });
+
   it('counts requests without a valid session against the rate limit', async () => {
     const app = await makeApp('bearer', 2);
     const statuses: number[] = [];

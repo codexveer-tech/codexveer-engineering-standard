@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0 — 2027-01-01
+
+- Behaviour change: the back end now answers 400 to a body with unknown fields instead of silently dropping them. Clients must send only documented fields. Copied projects can add `ajv: { customOptions: { removeAdditional: false } }` to `Fastify()` in `build-app.ts`.
+
 ## 1.1.1 — 2027-01-01
 
 - Security fix: task routes now count requests without a valid session against the rate limit. Projects copied from the starter should make the same change in `task-routes.ts`.
