@@ -33,6 +33,14 @@ export const sessions = pgTable('sessions', {
   check('sessions_mode_check', sql`${table.mode} IN ('cookie', 'bearer')`),
 ]);
 
+/** Digests of bearer refresh tokens already exchanged. Seeing one again means it was copied (ADR-0012). */
+export const usedRefreshTokens = pgTable('used_refresh_tokens', {
+  tokenHash: varchar('token_hash', { length: 64 }).primaryKey(),
+  sessionId: varchar('session_id', { length: 64 }).notNull().references(() => sessions.id, { onDelete: 'cascade' }),
+}, (table) => [
+  index('used_refresh_tokens_session_idx').on(table.sessionId),
+]);
+
 export const auditLogs = pgTable('audit_logs', {
   id: uuid('id').primaryKey().default(sql.raw('uuidv7()')),
   event: varchar('event', { length: 120 }).notNull(),

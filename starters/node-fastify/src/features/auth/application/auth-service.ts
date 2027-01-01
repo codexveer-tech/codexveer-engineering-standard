@@ -70,18 +70,36 @@ export class AuthService {
     return { credential };
   }
 
-  async refreshBearer(refresh: string | undefined): Promise<{ accessToken: string }> {
+  async refreshBearer(refresh: string | undefined): Promise<{ accessToken: string; refreshToken: string }> {
     if (!refresh) throw new AppError(401, 'REFRESH_TOKEN_REQUIRED', 'A refresh token is required.');
-    const session = await this.sessions.findByRefreshTokenHash(digest(refresh));
+    const invalid = new AppError(401, 'REFRESH_TOKEN_INVALID', 'The refresh token is invalid or expired.');
+    const usedHash = digest(refresh);
+    const session = await this.sessions.findByRefreshTokenHash(usedHash);
     const now = this.now();
-    if (!session || session.mode !== 'bearer' || session.refreshExpiresAt <= now) {
-      throw new AppError(401, 'REFRESH_TOKEN_INVALID', 'The refresh token is invalid or expired.');
+    if (!session) {
+      await this.revokeIfReused(usedHash);
+      throw invalid;
     }
+    if (session.mode !== 'bearer' || session.refreshExpiresAt <= now) throw invalid;
     const accessToken = opaque();
+    const refreshToken = opaque();
     session.credentialHash = digest(accessToken);
+    session.refreshTokenHash = digest(refreshToken);
     session.expiresAt = now + ACCESS_TOKEN_TTL_MS;
-    await this.sessions.save(session, audit('auth.session.refreshed', session.userId, session.id, { mode: 'bearer' }));
-    return { accessToken };
+    // The end of the session stays fixed at sign-in plus 14 days.
+    if (!(await this.sessions.rotateRefresh(session, usedHash, audit('auth.session.refreshed', session.userId, session.id, { mode: 'bearer' })))) {
+      await this.revokeIfReused(usedHash);
+      throw invalid;
+    }
+    return { accessToken, refreshToken };
+  }
+
+  /** A used token coming back means two holders, and we cannot tell which is genuine: end the session (ADR-0012). */
+  private async revokeIfReused(usedHash: string): Promise<void> {
+    const session = await this.sessions.findByUsedRefreshTokenHash(usedHash);
+    if (session) {
+      await this.sessions.deleteById(session.id, audit('auth.session.reuse_detected', session.userId, session.id, { mode: 'bearer' }));
+    }
   }
 
   async logout(credential: string | undefined, mode: AuthMode): Promise<void> {

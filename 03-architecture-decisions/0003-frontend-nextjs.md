@@ -109,7 +109,7 @@ The backend is designed once for the React + Vite and Next.js frontends. The fol
 |---|---|---|
 | `POST /auth/login` | `{ user }` + HttpOnly cookies | `{ user, accessToken, refreshToken }` |
 | `GET /auth/me` | `{ user }` | `{ user }` |
-| `POST /auth/refresh` | `204`, rotated cookies | `{ accessToken }` |
+| `POST /auth/refresh` | `204`, rotated cookies | `{ accessToken, refreshToken }` ([ADR-0012](0012-bearer-refresh-token-rotation.md)) |
 | `POST /auth/logout` | `204`, cookies cleared | `204`, tokens cleared |
 
 The backend must issue a JavaScript-readable, non-HttpOnly `csrf_token` cookie before the first login and refresh, and rotate it on refresh. The frontend reads it through `document.cookie` and sends `X-CSRF-Token` on state-changing requests. Cookie-mode `/auth/refresh` returns 204; its response body must not be parsed as JSON. Bearer-mode refresh returns the access token in its JSON response.

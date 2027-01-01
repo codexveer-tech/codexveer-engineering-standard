@@ -215,7 +215,7 @@ The backend must implement the frontend's frozen contract:
 |---|---|---|
 | `POST /auth/login` | Flat `{ user }`; set HttpOnly session cookies | Flat `{ user, accessToken, refreshToken }` |
 | `GET /auth/me` | Flat `{ user }` | Flat `{ user }` |
-| `POST /auth/refresh` | `204`, rotate cookies | Flat `{ accessToken }` |
+| `POST /auth/refresh` | `204`, rotate cookies | Flat `{ accessToken, refreshToken }`; a used token ends the session |
 | `POST /auth/logout` | `204`, clear cookies and revoke session | `204`, revoke session |
 
 Login request: `{ email, password }`. Bearer refresh request: `{ refreshToken }`. The public user is `{ id, email, name, role }`, where role is one of `admin | user | manager`. Never expose password hashes, session IDs, CSRF material or refresh secrets.

@@ -74,7 +74,7 @@ The backend implements these four endpoints exactly. The response shapes below a
 |---|---|---|
 | `POST /auth/login` | Flat `{ user }` response and HttpOnly session cookies | Flat `{ user, accessToken, refreshToken }` response |
 | `GET /auth/me` | Flat `{ user }` response | Flat `{ user }` response |
-| `POST /auth/refresh` | `204 No Content`, with rotated cookies | Flat `{ accessToken }` response |
+| `POST /auth/refresh` | `204 No Content`, with rotated cookies | Flat `{ accessToken, refreshToken }` response ([ADR-0012](0012-bearer-refresh-token-rotation.md)) |
 | `POST /auth/logout` | `204 No Content`, with cookies cleared | `204 No Content`, with the server-side session/tokens revoked |
 
 The request contract remains:
@@ -99,7 +99,7 @@ Choose **Option A: stateful opaque server-side sessions**.
 - Revocation is immediate: deleting/revoking the session record invalidates that session.
 - Cookie-mode refresh rotates the opaque session cookie and returns `204 No Content`.
 - Logout deletes/revokes the session record and clears the cookie, returning `204 No Content`.
-- Bearer mode is a compatibility fallback. It uses short-lived access tokens, with the server-side session record as the refresh/revocation anchor; refresh returns only `{ accessToken }`.
+- Bearer mode is a compatibility fallback. It uses short-lived access tokens, with the server-side session record as the refresh/revocation anchor; refresh returns `{ accessToken, refreshToken }` and each refresh token works once ([ADR-0012](0012-bearer-refresh-token-rotation.md)).
 - Backend ADR-0005 does not select database technology. The existing starter's PostgreSQL implementation follows Database ADR-0006 and is maintained in the Database Engineering domain. Do not add MongoDB to the starter; MongoDB requires an accepted project election ADR under Database ADR-0007. Do not choose a token-signing algorithm or external identity provider in this ADR.
 
 **Rationale:** cookie-first is the frontend default; opaque sessions support immediate revocation without waiting for a stateless token to expire; each session is represented by an auditable server-side record; and a modular monolith does not currently require the extra machinery of stateless JWT sessions. The same session record can anchor the bearer fallback without changing the frontend wire contract.

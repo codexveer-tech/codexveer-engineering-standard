@@ -760,13 +760,10 @@ export class ApiService {
                 const newCsrf = readCookie("csrf_token");
                 if (newCsrf) request.headers.set("X-CSRF-Token", newCsrf);
               } else {
-                // Bearer mode: refresh returns a new access token in the body.
-                const { accessToken } = await ky
-                  .post(`${env.apiUrl}/auth/refresh`, {
-                    json: { refreshToken: tokens.refresh() },
-                  })
-                  .json<{ accessToken: string }>();
-                tokens.setAccess(accessToken);
+                // Bearer mode: the refresh token works once (ADR-0012), so go through
+                // the single-flight helper (companion §3.2), never a direct call.
+                const sent = request.headers.get("Authorization")?.replace("Bearer ", "") ?? null;
+                const accessToken = await refreshTokenSingleFlight(sent);
                 request.headers.set("Authorization", `Bearer ${accessToken}`);
               }
               request.headers.set("x-retried", "1");
@@ -829,7 +826,7 @@ export const apiService = new ApiService();
 
 > **Cookie vs bearer.** In cookie mode (`env.authMode === "cookie"`, the default) `tokens` and the `Authorization` header are not used at all — the browser sends cookies via `credentials: "include"`, state-changing requests carry the CSRF header, and refresh posts to `/auth/refresh` with cookies; `tokenManager` is not touched. In bearer mode, `tokenManager` supplies the `Authorization` header and refresh sends the refresh token in the body. One `authMode` flag selects the path; the two never run live at the same time.
 
-**Companion cross-references:** in-tab parallel-401 dedupe (`authRefresh.ts`), cross-tab Web Locks (`singleFlight.ts`), and `refreshTokenSingleFlight` are in companion §5.2 and §3.2. This guide handles a single inline retry; the companion handles concurrency. Not mandatory here. The companion's refresh snippets are bearer-mode; cookie mode refreshes via `/auth/refresh` with `credentials: "include"`.
+**Companion cross-references:** in-tab parallel-401 dedupe (`authRefresh.ts`), cross-tab Web Locks (`singleFlight.ts`), and `refreshTokenSingleFlight` are in companion §5.2 and §3.2. This guide handles a single inline retry; the companion handles concurrency, which **bearer mode requires** because a refresh token works only once ([ADR-0012](../../../03-architecture-decisions/0012-bearer-refresh-token-rotation.md)). The companion's refresh snippets are bearer-mode; cookie mode refreshes via `/auth/refresh` with `credentials: "include"`.
 
 ### Endpoint pattern: schema + fetcher + query hook
 
@@ -957,7 +954,7 @@ Document the exact backend contract for the active `env.authMode` before wiring 
 | --- | --- | --- |
 | `POST /auth/login` | `{ user }` + `HttpOnly` session cookies | `{ user, accessToken, refreshToken }` |
 | `GET /auth/me` | `{ user }` | `{ user }` |
-| `POST /auth/refresh` | `204 No Content`, rotated cookies | `{ accessToken }` |
+| `POST /auth/refresh` | `204 No Content`, rotated cookies | `{ accessToken, refreshToken }` |
 | `POST /auth/logout` | `204 No Content`, cookies cleared | `204 No Content`, tokens cleared |
 
 ### Auth types
@@ -1030,7 +1027,9 @@ export const authService = {
   logout: () => apiService.postEmpty("auth/logout"),
   getCurrentUser: () => apiService.get<{ user: User }>("auth/me"),
   refreshToken: () =>
-    apiService.post<{ accessToken: string }>("auth/refresh"),
+    apiService.post<{ accessToken: string; refreshToken: string }>("auth/refresh", {
+      refreshToken: tokens.refresh(),
+    }), // bearer mode only; save both values
 };
 ```
 

@@ -45,7 +45,7 @@ VITE_AUTH_MODE=cookie
 |---|---|---|
 | `POST /auth/login` | `{ user }` plus HttpOnly session cookies | `{ user, accessToken, refreshToken }` |
 | `GET /auth/me` | `{ user }` | `{ user }` |
-| `POST /auth/refresh` | `204 No Content`, rotated cookies | `{ accessToken }` |
+| `POST /auth/refresh` | `204 No Content`, rotated cookies | `{ accessToken, refreshToken }` |
 | `POST /auth/logout` | `204 No Content`, cookies cleared | `204 No Content`, tokens cleared |
 
 In cookie mode the backend must issue a JavaScript-readable, non-HttpOnly `csrf_token` cookie before the first login and refresh, and rotate it on refresh. The frontend reads it from `document.cookie` and sends `X-CSRF-Token` on state-changing requests. Session/refresh cookies remain HttpOnly. Cookie-mode refresh returns 204 and the frontend does not parse a response body. In bearer mode, the refresh token is sent in the request body and access/refresh tokens are stored by `src/lib/tokenManager.ts`.
