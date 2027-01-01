@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 — 2027-01-01
+
+- Security fix: task routes now count requests without a valid session against the rate limit. Projects copied from the starter should make the same change in `task-routes.ts`.
+
 ## 1.1.0 — 2027-01-01
 
 - `node scripts/new-project.mjs` creates a project from the starters: fixed rules, guided choices, a project plan and agent instructions. See `docs/start-a-new-project.md`.

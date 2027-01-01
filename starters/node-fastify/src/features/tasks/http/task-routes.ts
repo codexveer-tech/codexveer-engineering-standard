@@ -27,8 +27,9 @@ export function taskRoutes(service: TaskService, { isSignedIn, security }: TaskR
   return async function registerTaskRoutes(fastify) {
     const app = fastify.withTypeProvider<TypeBoxTypeProvider>();
 
-    // Every route in this plugin needs a session. Checked before the body is read.
-    app.addHook('onRequest', async (request, reply) => {
+    // Every route in this plugin needs a session. Checked before the body is read, and
+    // after the rate limit (an onRequest hook), so rejected requests are counted too.
+    app.addHook('preParsing', async (request, reply) => {
       if (!(await isSignedIn(request))) {
         return reply.code(401).send({ message: 'Authentication is required.', code: 'AUTHENTICATION_REQUIRED' });
       }

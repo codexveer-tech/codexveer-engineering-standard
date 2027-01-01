@@ -68,11 +68,11 @@ What happens to `POST /api/v1/tasks` in the starter, in order. A failure at any 
 flowchart TB
   A["Request"] --> B["CORS check"]
   B -->|"origin denied"| X["ApiError response"]
-  B --> C["Session check<br/>before the body is read"]
-  C -->|401| X
-  C --> L["Rate limit"]
+  B --> L["Rate limit"]
   L -->|429| X
-  L --> D["Parse and validate<br/>against the route schema"]
+  L --> C["Session check<br/>before the body is read"]
+  C -->|401| X
+  C --> D["Parse and validate<br/>against the route schema"]
   D -->|400| X
   D --> E["CSRF check<br/>cookie mode, state changes"]
   E -->|403| X
@@ -82,7 +82,7 @@ flowchart TB
   G --> H["Response, with x-request-id and no-store"]
 ```
 
-Note the order on task routes: the session check runs first, so requests it rejects are not counted by the rate limit. Routes without that hook are counted straight after the CORS check.
+Keep this order: the rate limit comes before the session check, so requests without a valid session are counted too. A feature's session hook uses `preParsing`, which runs after the limit and still before the body is read.
 
 ## 4. Feature-oriented modular monolith
 
