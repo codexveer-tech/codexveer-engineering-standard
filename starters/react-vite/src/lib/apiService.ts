@@ -80,7 +80,11 @@ export class ApiService {
         beforeError: [
           ({ error }) => {
             if (isHTTPError(error)) {
-              error.message = `API request failed (${error.response.status}).`;
+              // The API's ApiError message is written to be shown to people.
+              const { message } = (error.data ?? {}) as { message?: unknown };
+              error.message = typeof message === "string" && message
+                ? message
+                : `API request failed (${error.response.status}).`;
             }
             return error;
           },

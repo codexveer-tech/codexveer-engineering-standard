@@ -3,7 +3,8 @@
 ## 1.4.1 — 2027-01-01
 
 - Two learning examples, linked from the companion guides: two people editing one record, and not losing unsaved input. Neither changes a rule or a starter.
-- README: more screenshots of the starters.
+- README: screenshots of the starters, the learning workbench and the documentation website.
+- Fixed: the React starter now shows the API's message (for example a wrong password) instead of "API request failed (401)". Copied projects can make the same change in `src/lib/apiService.ts`.
 
 ## 1.4.0 — 2027-01-01
 
