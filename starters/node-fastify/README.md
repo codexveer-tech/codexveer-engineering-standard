@@ -93,9 +93,9 @@ Application routes are served under `/api/v1`, so clients use the base URL `http
 | GET | `/openapi.json` | Generated OpenAPI 3.1 specification |
 | GET | `/health/live` | Process liveness |
 | GET | `/health/ready` | Database-backed readiness check |
-| GET | `/api/v1/tasks` | List demo tasks |
-| GET | `/api/v1/tasks/:id` | Find a task |
-| POST | `/api/v1/tasks` | Create a demo task (cookie mode requires CSRF) |
+| GET | `/api/v1/tasks` | List demo tasks (signed in) |
+| GET | `/api/v1/tasks/:id` | Find a task (signed in) |
+| POST | `/api/v1/tasks` | Create a demo task (signed in; cookie mode requires CSRF) |
 
 The four auth endpoint success shapes are frozen and flat. Cookie refresh and logout use empty 204 responses. Errors use direct `ApiError` bodies (`{ message, code, details? }`), not a nested `error` property.
 

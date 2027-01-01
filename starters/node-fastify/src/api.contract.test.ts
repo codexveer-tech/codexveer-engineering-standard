@@ -97,12 +97,15 @@ describe('OpenAPI contract', () => {
     await call('get', '/api/v1/dashboard', 200, { headers });
     await call('post', '/api/v1/dashboard/echo', 200, { headers, payload: { hello: 'world' } });
 
-    const task = (await call('post', '/api/v1/tasks', 201, { payload: { title: 'Contract task' } })).json() as { id: string };
-    await call('get', '/api/v1/tasks', 200);
+    await call('get', '/api/v1/tasks', 401);
+    await call('post', '/api/v1/tasks', 401, { payload: { title: 'Signed out' } });
+    await call('get', '/api/v1/tasks/{id}', 401, { url: '/api/v1/tasks/01900000-0000-7000-8000-000000000000' });
+    const task = (await call('post', '/api/v1/tasks', 201, { headers, payload: { title: 'Contract task' } })).json() as { id: string };
+    await call('get', '/api/v1/tasks', 200, { headers });
     // The spec names the path as a template; the request uses a real id.
-    await call('get', '/api/v1/tasks/{id}', 200, { url: `/api/v1/tasks/${task.id}` });
-    await call('get', '/api/v1/tasks/{id}', 404, { url: '/api/v1/tasks/01900000-0000-7000-8000-000000000000' });
-    await call('get', '/api/v1/tasks/{id}', 400, { url: '/api/v1/tasks/not-a-uuid' });
+    await call('get', '/api/v1/tasks/{id}', 200, { headers, url: `/api/v1/tasks/${task.id}` });
+    await call('get', '/api/v1/tasks/{id}', 404, { headers, url: '/api/v1/tasks/01900000-0000-7000-8000-000000000000' });
+    await call('get', '/api/v1/tasks/{id}', 400, { headers, url: '/api/v1/tasks/not-a-uuid' });
     await call('post', '/api/v1/auth/login', 400, { payload: '{bad' as unknown as object, headers: { 'content-type': 'application/json' } });
     await call('post', '/api/v1/auth/logout', 204, { headers });
 
@@ -112,10 +115,13 @@ describe('OpenAPI contract', () => {
   it('returns documented cookie-mode responses', async () => {
     const app = await makeApp('cookie');
     const call = contract(app, new Set());
-    await call('post', '/api/v1/tasks', 403, { payload: { title: 'No token' } });
+    await call('post', '/api/v1/tasks', 401, { payload: { title: 'Signed out' } });
     const csrf = String((await call('get', '/api/v1/auth/csrf', 204)).headers['set-cookie']).match(/csrf_token=([^;]+)/)?.[1] ?? '';
     const headers = { cookie: `csrf_token=${csrf}`, 'x-csrf-token': decodeURIComponent(csrf) };
-    await call('post', '/api/v1/auth/login', 200, { headers, payload: demo });
+    const login = await call('post', '/api/v1/auth/login', 200, { headers, payload: demo });
+    // Signed in but without the CSRF header: the change is still refused.
+    const cookie = [login.headers['set-cookie']].flat().map((value) => String(value).split(';')[0]).join('; ');
+    await call('post', '/api/v1/tasks', 403, { headers: { cookie }, payload: { title: 'No token' } });
   });
 
   it('answers 429 with Retry-After and an ApiError body when limited', async () => {

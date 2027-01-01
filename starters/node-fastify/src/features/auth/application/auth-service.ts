@@ -2,7 +2,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { AppError } from '../../../shared/errors/app-error.js';
 import type { AuthAuditEvent, AuthMode, AuthSession, PublicUser, SessionRepository, UserRepository } from '../domain/auth-types.js';
 import { ACCESS_TOKEN_TTL_MS, SESSION_TTL_MS } from '../domain/auth-types.js';
-import { verifyPassword } from '../infrastructure/password-hasher.js';
+import { hashPassword, verifyPassword } from '../infrastructure/password-hasher.js';
 
 const digest = (value: string) => createHash('sha256').update(value, 'utf8').digest('hex');
 const opaque = () => randomBytes(32).toString('base64url');
@@ -12,12 +12,17 @@ function audit(event: string, userId: string, sessionIdHash: string, metadata: R
   return { event, actorUserId: userId, sessionIdHash, metadata };
 }
 
+// Checked when no account matches, so that both cases cost one Argon2id verification.
+let decoy: Promise<string> | undefined;
+const decoyHash = () => (decoy ??= hashPassword(opaque()));
+
 export class AuthService {
   constructor(private readonly users: UserRepository, private readonly sessions: SessionRepository, private readonly now: () => number = Date.now) {}
 
   async login(email: string, password: string, mode: AuthMode) {
     const account = await this.users.findByEmail(email.trim().toLowerCase());
-    if (!account || !(await verifyPassword(password, account.passwordHash))) {
+    const matches = await verifyPassword(password, account?.passwordHash ?? await decoyHash());
+    if (!account || !matches) {
       throw new AppError(401, 'INVALID_CREDENTIALS', 'The email address or password is incorrect.');
     }
     const credential = opaque();

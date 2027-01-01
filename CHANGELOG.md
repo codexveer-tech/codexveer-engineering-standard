@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.0 — 2027-01-01
+
+- Task routes now require a session. **A client that called them signed out gets 401.**
+- Login does the same password work for unknown accounts.
+- The runtime database role can no longer change or delete audit rows (migration `0001`).
+- Added a threat model and gap list for the starters.
+
 ## 0.10.1 — 2027-01-01
 
 - The backend sends `Cache-Control: no-store`, so a proxy in front never stores a user's response.

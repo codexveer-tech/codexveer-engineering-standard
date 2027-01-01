@@ -1,4 +1,4 @@
-import type { FastifyPluginAsync } from 'fastify';
+import type { FastifyPluginAsync, FastifyRequest } from 'fastify';
 import { Type, type TypeBoxTypeProvider } from '@fastify/type-provider-typebox';
 import { errorResponses } from '../../../shared/errors/error-schema.js';
 import type { TaskService } from '../application/task-service.js';
@@ -21,13 +21,22 @@ const TaskParamsSchema = Type.Object({
   id: Type.String({ minLength: 1, maxLength: 64 }),
 });
 
-export function taskRoutes(service: TaskService): FastifyPluginAsync {
+type TaskRouteOptions = { isSignedIn: (request: FastifyRequest) => Promise<boolean>; security: { [name: string]: string[] }[] };
+
+export function taskRoutes(service: TaskService, { isSignedIn, security }: TaskRouteOptions): FastifyPluginAsync {
   return async function registerTaskRoutes(fastify) {
     const app = fastify.withTypeProvider<TypeBoxTypeProvider>();
 
+    // Every route in this plugin needs a session. Checked before the body is read.
+    app.addHook('onRequest', async (request, reply) => {
+      if (!(await isSignedIn(request))) {
+        return reply.code(401).send({ message: 'Authentication is required.', code: 'AUTHENTICATION_REQUIRED' });
+      }
+    });
+
     app.get(
       '/tasks',
-      { schema: { response: { 200: Type.Array(TaskResponseSchema), ...errorResponses() } } },
+      { schema: { security, response: { 200: Type.Array(TaskResponseSchema), ...errorResponses(401) } } },
       async () => service.list(),
     );
 
@@ -35,8 +44,9 @@ export function taskRoutes(service: TaskService): FastifyPluginAsync {
       '/tasks/:id',
       {
         schema: {
+          security,
           params: TaskParamsSchema,
-          response: { 200: TaskResponseSchema, ...errorResponses(400, 404) },
+          response: { 200: TaskResponseSchema, ...errorResponses(400, 401, 404) },
         },
       },
       async (request) => service.get(request.params.id),
@@ -46,8 +56,9 @@ export function taskRoutes(service: TaskService): FastifyPluginAsync {
       '/tasks',
       {
         schema: {
+          security,
           body: CreateTaskBodySchema,
-          response: { 201: TaskResponseSchema, ...errorResponses(400, 403) },
+          response: { 201: TaskResponseSchema, ...errorResponses(400, 401, 403) },
         },
       },
       async (request, reply) => {

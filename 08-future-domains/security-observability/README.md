@@ -2,6 +2,10 @@
 
 **Status:** Reserved for future standardisation · **Active technical policy:** Not yet approved
 
+## Work so far
+
+- [Starter threat model and gap list](threat-model.md) (review draft; no policy approved).
+
 ## Purpose
 
 Define threat modelling, secure development lifecycle, vulnerability management, secrets, identity, audit logging, telemetry, alerting and incident response.

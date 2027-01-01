@@ -112,12 +112,14 @@ describe('PostgreSQL-backed Fastify application', () => {
 
   it('persists tasks across Fastify app instances and uses UUIDv7 task keys', async () => {
     const app = await makeApp();
-    const csrf = cookieValue(responseCookies(await app.inject({ method: 'GET', url: '/api/v1/auth/csrf' })), 'csrf_token');
+    const { session, csrf } = await cookieLogin(app);
+    const headers = { cookie: cookieHeader(session, csrf), 'x-csrf-token': csrf };
+    expect((await app.inject({ method: 'GET', url: '/api/v1/tasks' })).statusCode).toBe(401);
     const created = await app.inject({
       method: 'POST',
       url: '/api/v1/tasks',
       payload: { title: '  Persist this task  ' },
-      headers: { cookie: `csrf_token=${csrf}`, 'x-csrf-token': csrf },
+      headers,
     });
     expect(created.statusCode).toBe(201);
     const task = created.json() as { id: string; title: string; completed: boolean };
@@ -126,19 +128,19 @@ describe('PostgreSQL-backed Fastify application', () => {
 
     await closeApp(app);
     const nextApp = await makeApp();
-    const listed = await nextApp.inject({ method: 'GET', url: '/api/v1/tasks' });
+    const listed = await nextApp.inject({ method: 'GET', url: '/api/v1/tasks', headers });
     expect(listed.statusCode).toBe(200);
     expect(listed.json()).toEqual([task]);
   });
 
   it('rejects invalid task bodies and returns direct ApiError responses', async () => {
     const app = await makeApp();
-    const csrf = cookieValue(responseCookies(await app.inject({ method: 'GET', url: '/api/v1/auth/csrf' })), 'csrf_token');
+    const { session, csrf } = await cookieLogin(app);
     const invalid = await app.inject({
       method: 'POST',
       url: '/api/v1/tasks',
       payload: { title: 'x', unexpected: true },
-      headers: { cookie: `csrf_token=${csrf}`, 'x-csrf-token': csrf },
+      headers: { cookie: cookieHeader(session, csrf), 'x-csrf-token': csrf },
     });
     expect(invalid.statusCode).toBe(400);
     expect(invalid.json()).toMatchObject({ code: 'REQUEST_VALIDATION_FAILED' });
