@@ -7,6 +7,7 @@ export default defineConfig({
       title: 'Codexveer Engineering',
       description: 'Explore the engineering approach, learn the craft, implement approved standards, and find professional references.',
       customCss: ['./src/styles/custom.css'],
+      components: { Footer: './src/components/Footer.astro' },
       social: [{
         icon: 'github',
         label: 'GitHub',

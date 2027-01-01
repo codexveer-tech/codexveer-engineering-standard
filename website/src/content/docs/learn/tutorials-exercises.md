@@ -14,8 +14,8 @@ Exercises should have clear starting conditions, tasks, expected outcomes, revie
 
 ## Intermediate
 
-1. Build a nested route structure with React Router.
-2. Move search and filter state into the URL with nuqs.
+1. Build a nested route structure with TanStack Router.
+2. Move search and filter state into typed URL search params.
 3. Load a list through TanStack Query.
 4. Validate API responses at runtime with Zod.
 5. Add component tests with Testing Library and MSW.
