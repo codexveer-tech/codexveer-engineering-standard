@@ -15,6 +15,11 @@ Use official documentation for current behavior and the two approved React + Vit
 - [Backend cookbook](../01-cookbooks/backend/node-fastify/README.md) — normative guide and educational companion.
 - [Database cookbook](../01-cookbooks/database/README.md) — shared rules, PostgreSQL guide and MongoDB election guide.
 
+## API, delivery and security
+
+- [API](learning-paths/api.md), [database](learning-paths/database.md), [DevOps and cloud](learning-paths/devops-cloud.md), [security](learning-paths/security.md).
+- Not a developer? Start with the [plain-language guide](../docs/plain-language-guide.md).
+
 ## Learning pack policy
 
 For each major topic, add official documentation, a version-aware migration source where relevant, a conceptual explanation, a practical exercise, expected outcomes and an assessment. Verify publication dates and links. Learning material must not create frontend implementation rules that contradict ADR-0002 or the Architecture Guide.

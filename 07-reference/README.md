@@ -16,6 +16,10 @@ This section is the quick-access companion to approved standards and architectur
 - [Deployment release checklist](checklists/deployment-release.md) — before, during and after a release.
 - [Deployment troubleshooting](troubleshooting/deployment.md) — likely causes by symptom.
 
+- [Security release checklist](checklists/security-release.md) and [troubleshooting](troubleshooting/security.md).
+- [Database change checklist](checklists/database-change.md) and [troubleshooting](troubleshooting/database.md).
+- [API change checklist](checklists/api-change.md) and [troubleshooting](troubleshooting/api.md).
+
 ## Frontend authority
 
 For React + Vite, follow [ADR-0002](../03-architecture-decisions/0002-frontend-architecture.md) and its normative Architecture Guide. The companion document is educational only. Do not duplicate frontend implementation rules here.

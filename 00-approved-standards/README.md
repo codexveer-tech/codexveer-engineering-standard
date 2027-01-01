@@ -11,5 +11,6 @@
 - [Database technology selection](database-technology-selection.md)
 - [DevOps and cloud standard](devops-standard.md)
 - [DevOps technology selection](devops-technology-selection.md)
+- [Security standard](security-standard.md)
 
 This section defines Codexveer defaults. Cookbooks explain options; a documented default is not a mandate to install every package in every project.

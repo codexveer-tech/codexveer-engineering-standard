@@ -14,6 +14,7 @@ This directory records material, owner-approved engineering decisions. Accepted 
 - [ADR-0010 — Deployment architecture](0010-deployment-architecture.md) — accepted; vendor-neutral requirements for any host.
 - [ADR-0011 — Hosting options, free first](0011-hosting-options.md) — accepted; choices by situation, with terms and limits.
 - [ADR-0012 — Rotate bearer refresh tokens](0012-bearer-refresh-token-rotation.md) — accepted; bearer mode only.
+- [ADR-0013 — Security baseline](0013-security-baseline.md) — accepted; protections every project keeps.
 
 ## Historical decisions
 
@@ -31,7 +32,7 @@ All domains share one global sequence. Backend and database records were renumbe
 | Database ADR-0001 | ADR-0006 |
 | Database ADR-0002 | ADR-0007 |
 
-The next record is ADR-0013.
+The next record is ADR-0014.
 
 ## Decision policy
 

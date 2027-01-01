@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0 — 2027-01-01
+
+- Security is an active domain: ADR-0013, standard, cookbook, checklist, troubleshooting and learning path. The threat model moved to `01-cookbooks/security/`.
+- Sign-in is limited per account (429 `LOGIN_THROTTLED`; migration `0003`). Added `GET /api/v1/admin/security-summary` with a role check.
+- Added a plain-language guide, and database and API checklists, troubleshooting and learning paths.
+
 ## 0.14.0 — 2027-01-01
 
 - **Breaking for bearer clients** (ADR-0012): `/auth/refresh` also returns a new `refreshToken`; the old one stops working, and reusing it ends the session. Release backend and frontend together. Run migration `0002` first.
