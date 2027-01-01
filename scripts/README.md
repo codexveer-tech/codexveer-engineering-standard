@@ -18,3 +18,7 @@ node scripts/sync-website-content.mjs
 ```
 
 Do not edit generated website source mirrors. Update canonical root content and rerun the sync script.
+
+## New project
+
+`node scripts/new-project.mjs` creates a project from the starters by asking questions. See [Start a new project](../docs/start-a-new-project.md).

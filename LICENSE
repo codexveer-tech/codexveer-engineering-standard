@@ -4,4 +4,4 @@ Unless otherwise noted, the documentation and original diagrams in this reposito
 
 You may share and adapt the material for any purpose, including commercially, provided you give appropriate credit, link to the license, indicate changes, and distribute adaptations under the same license. See https://creativecommons.org/licenses/by-sa/4.0/ for the full legal text.
 
-Source-code examples are also covered by this license unless a file states otherwise. Third-party materials and trademarks are not relicensed by this notice.
+Source code is licensed separately, under the MIT License in LICENSE-CODE: everything in `starters/`, `scripts/`, `labs/` and `website/` that is code or configuration, the workflow and deployment files, and the code examples inside documents. Third-party materials and trademarks are not relicensed by this notice.

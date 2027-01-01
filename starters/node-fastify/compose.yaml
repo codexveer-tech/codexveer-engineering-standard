@@ -1,0 +1,20 @@
+# Local PostgreSQL 18 for development: docker compose up -d --wait
+# The password is a local placeholder that matches .env.example. Never use it anywhere else.
+services:
+  db:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_USER: codexveer
+      POSTGRES_PASSWORD: change-me
+      POSTGRES_DB: codexveer
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # PostgreSQL 18 images keep data below this folder.
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U codexveer -d codexveer"]
+      interval: 3s
+      retries: 20
+volumes:
+  db-data:

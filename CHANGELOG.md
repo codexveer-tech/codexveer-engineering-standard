@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 — 2027-01-01
+
+- `node scripts/new-project.mjs` creates a project from the starters: fixed rules, guided choices, a project plan and agent instructions. See `docs/start-a-new-project.md`.
+- One-command local PostgreSQL: `starters/node-fastify/compose.yaml`.
+- Source code is now MIT licensed (`LICENSE-CODE`); documents stay CC BY-SA 4.0.
+
 ## 1.0.2 — 2027-01-01
 
 - The documentation website now draws diagrams instead of showing their source.
