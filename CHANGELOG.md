@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.0 — 2027-01-01
+
+- CI rejects a pull request that adds a high or critical vulnerable dependency.
+- Monthly grouped Dependabot updates, and a list of repository security settings.
+
 ## 0.11.0 — 2027-01-01
 
 - Task routes now require a session. **A client that called them signed out gets 401.**
