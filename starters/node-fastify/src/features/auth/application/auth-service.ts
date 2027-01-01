@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { AppError } from '../../../shared/errors/app-error.js';
 import type { AuthAuditEvent, AuthMode, AuthSession, PublicUser, SessionRepository, UserRepository } from '../domain/auth-types.js';
-import { ACCESS_TOKEN_TTL_MS, SESSION_TTL_MS } from '../domain/auth-types.js';
+import { ACCESS_TOKEN_TTL_MS, SESSION_MAX_AGE_MS, SESSION_TTL_MS } from '../domain/auth-types.js';
 import { hashPassword, verifyPassword } from '../infrastructure/password-hasher.js';
 
 const digest = (value: string) => createHash('sha256').update(value, 'utf8').digest('hex');
@@ -23,6 +23,8 @@ export class AuthService {
     const account = await this.users.findByEmail(email.trim().toLowerCase());
     const matches = await verifyPassword(password, account?.passwordHash ?? await decoyHash());
     if (!account || !matches) {
+      // No email or password is stored; the user is named only when the account exists.
+      await this.sessions.record({ event: 'auth.login.failed', actorUserId: account?.id ?? null, sessionIdHash: null, metadata: { mode } });
       throw new AppError(401, 'INVALID_CREDENTIALS', 'The email address or password is incorrect.');
     }
     const credential = opaque();
@@ -38,6 +40,7 @@ export class AuthService {
       refreshTokenHash: refreshToken ? digest(refreshToken) : null,
       expiresAt: now + (mode === 'cookie' ? SESSION_TTL_MS : ACCESS_TOKEN_TTL_MS),
       refreshExpiresAt: now + SESSION_TTL_MS,
+      createdAt: now,
     };
     await this.sessions.save(session, audit('auth.session.created', account.id, session.id, { mode }));
     return { user: toPublicUser(account), credential, refreshToken };
@@ -55,13 +58,14 @@ export class AuthService {
     if (!current) throw new AppError(401, 'SESSION_REQUIRED', 'A valid session is required.');
     const session = await this.sessions.findByCredentialHash(digest(current));
     const now = this.now();
-    if (!session || session.mode !== 'cookie' || session.refreshExpiresAt <= now) {
+    const end = session ? session.createdAt + SESSION_MAX_AGE_MS : 0;
+    if (!session || session.mode !== 'cookie' || session.refreshExpiresAt <= now || end <= now) {
       throw new AppError(401, 'SESSION_EXPIRED', 'The session has expired. Sign in again.');
     }
     const credential = opaque();
     session.credentialHash = digest(credential);
-    session.expiresAt = now + SESSION_TTL_MS;
-    session.refreshExpiresAt = now + SESSION_TTL_MS;
+    session.expiresAt = Math.min(now + SESSION_TTL_MS, end);
+    session.refreshExpiresAt = session.expiresAt;
     await this.sessions.save(session, audit('auth.session.refreshed', session.userId, session.id, { mode: 'cookie' }));
     return { credential };
   }

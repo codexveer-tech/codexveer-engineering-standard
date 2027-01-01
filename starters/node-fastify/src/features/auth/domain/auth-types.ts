@@ -12,11 +12,12 @@ export type AuthSession = {
   refreshTokenHash: string | null;
   expiresAt: number;
   refreshExpiresAt: number;
+  createdAt: number;
 };
 export type AuthAuditEvent = {
   event: string;
   actorUserId: string | null;
-  sessionIdHash: string;
+  sessionIdHash: string | null;
   metadata?: Record<string, unknown>;
 };
 export interface UserRepository {
@@ -26,6 +27,8 @@ export interface UserRepository {
 }
 export interface SessionRepository {
   save(session: AuthSession, auditEvent: AuthAuditEvent): Promise<void>;
+  /** For events with no session change, such as a failed sign-in. */
+  record(auditEvent: AuthAuditEvent): Promise<void>;
   findByCredentialHash(hash: string): Promise<AuthSession | undefined>;
   findByRefreshTokenHash(hash: string): Promise<AuthSession | undefined>;
   deleteById(id: string, auditEvent: AuthAuditEvent): Promise<void>;
@@ -34,3 +37,5 @@ export const SESSION_COOKIE_NAME = 'cv_session';
 export const CSRF_COOKIE_NAME = 'csrf_token';
 export const ACCESS_TOKEN_TTL_MS = 15 * 60 * 1000;
 export const SESSION_TTL_MS = 14 * 24 * 60 * 60 * 1000;
+/** No session outlives this, however often it is refreshed. */
+export const SESSION_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
