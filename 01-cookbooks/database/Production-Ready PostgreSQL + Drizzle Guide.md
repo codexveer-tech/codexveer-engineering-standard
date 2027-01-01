@@ -22,6 +22,7 @@ node-fastify/
   src/
     db/
       client.ts
+      migrate.ts
       schema/
         index.ts
         auth.schema.ts
@@ -78,8 +79,10 @@ Use Drizzle's PostgreSQL schema primitives and strongly typed columns. Name data
 - roles are a constrained enum or check constraint; never trust a role supplied by the client.
 - sessions.id is a SHA-256 digest of a cryptographically random opaque session identifier, stored as 64-character text; it is not a UUID.
 - sessions.credential_hash and refresh_token_hash contain only SHA-256 hashes of opaque credentials. Hash columns are unique where non-null.
-- Store session expiry, refresh expiry, creation time and any revocation metadata required by the implementation.
-- audit_logs retain security and administrative events independently from a user's hard-deleted row. A nullable actor FK with ON DELETE SET NULL is one suitable pattern.
+- Store session expiry, refresh expiry, creation time, the transport mode (cookie or bearer) and any revocation metadata required by the implementation.
+- used_refresh_tokens holds digests of bearer refresh tokens already exchanged, so a copied token is recognised ([ADR-0012](../../03-architecture-decisions/0012-bearer-refresh-token-rotation.md)).
+- login_attempts counts sign-ins per account, keyed by a digest of the address, so that all instances share one limit.
+- audit_logs retain security and administrative events independently from a user's hard-deleted row. A nullable actor FK with ON DELETE SET NULL is one suitable pattern. The running application may add and read audit rows but not change or delete them (migration `0001_audit_append_only.sql`).
 
 ### Tasks
 
@@ -113,7 +116,7 @@ export const sessions = pgTable('sessions', {
 });
 ~~~
 
-This is a focused illustration, not the full starter schema; the actual schema must include the audit and task tables and their constraints.
+This is a focused illustration, not the full starter schema. The real one, with the mode column, constraints, indexes and the audit, used-token, sign-in-attempt and task tables, is in [`src/db/schema/`](../../starters/node-fastify/src/db/schema/auth.schema.ts).
 
 ## 5. Migrations with Drizzle Kit
 
@@ -126,7 +129,7 @@ pnpm db:migrate
 
 - Generate migrations from the schema registry and review every SQL statement before commit.
 - Commit both the generated SQL and Drizzle metadata/journal.
-- Apply migrations with a deployment/release step using a migration-capable role.
+- Apply migrations with a deployment/release step using a migration-capable role. `pnpm db:migrate` is for development; a built image runs `pnpm release:migrate`, which uses `MIGRATION_DATABASE_URL`. [`db/roles.sql`](../../starters/node-fastify/db/roles.sql) creates the separate migration and runtime roles.
 - Never edit a migration already applied to a shared environment. Add a corrective forward migration.
 - Test the complete migration sequence against an empty PostgreSQL 18 container and the immediately prior schema version.
 - Do not use db:push in staging or production. No db:push script is provided by the starter.

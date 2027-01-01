@@ -91,7 +91,7 @@ Use Vitest for unit and integration tests. Use Testcontainers to create an isola
 
 ### 5. Authentication contract preservation
 
-Database selection does not alter the frozen backend/frontend auth wire contract: POST /auth/login, GET /auth/me, POST /auth/refresh and POST /auth/logout retain their agreed methods, flat successful response shapes and status semantics. Cookie mode remains the default and bearer mode the fallback. Cookie-mode CSRF and session revocation remain server-side. A database election must preserve the contract or propose a separate API ADR; do not make the change implicitly.
+Database selection does not alter the frozen backend/frontend auth wire contract: GET /auth/csrf, POST /auth/login, GET /auth/me, POST /auth/refresh and POST /auth/logout retain their agreed methods, flat successful response shapes and status semantics. Cookie mode remains the default and bearer mode the fallback. Cookie-mode CSRF and session revocation remain server-side. A database election must preserve the contract or propose a separate API ADR; do not make the change implicitly.
 
 ## Implementation precedence
 

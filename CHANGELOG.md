@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1 — 2027-01-01
+
+- Fixed: without a `.env` file the React starter called `/api/` instead of `/api/v1/`, so it could not reach the backend.
+- Guides and READMEs brought back in line with the code: sign-in cookie request, refresh addresses, database tables, and what the starter does not show yet.
+
 ## 1.0.0 — 2027-01-01
 
 - Security is an active domain: ADR-0013, standard, cookbook, checklist, troubleshooting and learning path. The threat model moved to `01-cookbooks/security/`.

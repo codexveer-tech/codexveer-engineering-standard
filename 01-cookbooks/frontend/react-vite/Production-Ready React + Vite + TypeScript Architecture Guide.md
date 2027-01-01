@@ -707,6 +707,7 @@ import ky, { isHTTPError, type KyInstance, type Options } from "ky";
 import i18n from "@/modules/i18n";
 import { env } from "@/config/env";
 import { tokens } from "@/lib/tokenManager";
+import { refreshTokenSingleFlight } from "@/lib/singleFlight"; // companion §3.2
 
 const IS_COOKIE = env.authMode === "cookie";
 
@@ -750,7 +751,7 @@ export class ApiService {
                 // typically returns 204 No Content (empty body). Do NOT call
                 // .json() — it throws SyntaxError on an empty body.
                 const csrf = readCookie("csrf_token");
-                await ky.post(`${env.apiUrl}/auth/refresh`, {
+                await ky.post(`${env.apiUrl}auth/refresh`, {
                   credentials: "include",
                   headers: csrf ? { "X-CSRF-Token": csrf } : undefined,
                 });
@@ -806,6 +807,9 @@ export class ApiService {
   }
   delete<T>(url: string, o?: Options) {
     return this.client.delete(url, o).json<T>();
+  }
+  async getEmpty(url: string) {
+    await this.client.get(url);
   }
   async postEmpty(url: string) {
     await this.client.post(url);
@@ -952,6 +956,7 @@ Document the exact backend contract for the active `env.authMode` before wiring 
 
 | Endpoint | Cookie mode (default) | Bearer mode (fallback) |
 | --- | --- | --- |
+| `GET /auth/csrf` (before login) | `204 No Content`, sets the readable `csrf_token` cookie | Not needed |
 | `POST /auth/login` | `{ user }` + `HttpOnly` session cookies | `{ user, accessToken, refreshToken }` |
 | `GET /auth/me` | `{ user }` | `{ user }` |
 | `POST /auth/refresh` | `204 No Content`, rotated cookies | `{ accessToken, refreshToken }` |
@@ -1018,18 +1023,20 @@ export const tokens = {
 
 ```ts
 // features/auth/api/authService.ts
+import { env } from "@/config/env";
 import { apiService } from "@/lib/apiService";
 import type { LoginRequest, LoginResponse, User } from "../types";
 
 export const authService = {
-  login: (body: LoginRequest) =>
-    apiService.post<LoginResponse>("auth/login", body),
+  login: async (body: LoginRequest) => {
+    // Cookie mode needs the CSRF cookie first: on a first visit and again after sign-out.
+    if (env.authMode === "cookie") await apiService.getEmpty("auth/csrf");
+    return apiService.post<LoginResponse>("auth/login", body);
+  },
   logout: () => apiService.postEmpty("auth/logout"),
   getCurrentUser: () => apiService.get<{ user: User }>("auth/me"),
-  refreshToken: () =>
-    apiService.post<{ accessToken: string; refreshToken: string }>("auth/refresh", {
-      refreshToken: tokens.refresh(),
-    }), // bearer mode only; save both values
+  // No refresh method here: ApiService refreshes through the single-flight helper
+  // in lib/, because a bearer refresh token works only once (ADR-0012).
 };
 ```
 
@@ -1680,7 +1687,7 @@ echo "pnpm test" > .husky/pre-push
 ```ts
 // src/config/env.ts
 export const env = {
-  apiUrl: import.meta.env.VITE_API_URL || "http://localhost:3000/api",
+  apiUrl: import.meta.env.VITE_API_URL || "http://localhost:4000/api/v1/", // keep the trailing slash
   environment: import.meta.env.VITE_ENVIRONMENT || "development",
   enableAnalytics: import.meta.env.VITE_ENABLE_ANALYTICS === "true",
   maxFileSize: Number(import.meta.env.VITE_MAX_FILE_SIZE || 5242880),

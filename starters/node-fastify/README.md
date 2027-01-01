@@ -79,7 +79,7 @@ Set `AUTH_MODE=cookie` (default) or `AUTH_MODE=bearer`. Do not run the two flows
 3. `POST /auth/refresh` accepts `{ refreshToken }` and returns flat `{ accessToken, refreshToken }`. Each refresh token works once; sending a used one ends the session ([ADR-0012](../../03-architecture-decisions/0012-bearer-refresh-token-rotation.md)).
 4. `POST /auth/logout` revokes the server-side session and returns 204 with no body.
 
-Both modes use opaque server-side credentials, not JWT. Access tokens expire after 15 minutes; refresh/session credentials expire after 14 days. The repository stores credential digests. Passwords use Node.js 26's asynchronous Argon2id crypto API.
+Both modes use opaque server-side credentials, not JWT. Access tokens expire after 15 minutes; a cookie session ends 14 days after its last refresh and never lasts beyond 30 days from sign-in; a bearer refresh token chain ends 14 days after sign-in. The repository stores credential digests. Passwords use Node.js 26's asynchronous Argon2id crypto API.
 
 ## Routes
 
@@ -90,7 +90,7 @@ Application routes are served under `/api/v1`, so clients use the base URL `http
 | GET | `/api/v1/auth/csrf` | Issue the cookie-mode CSRF cookie |
 | POST | `/api/v1/auth/login` | Create a session |
 | GET | `/api/v1/auth/me` | Return the authenticated user |
-| POST | `/api/v1/auth/refresh` | Rotate cookie session or bearer access token |
+| POST | `/api/v1/auth/refresh` | Rotate the cookie session, or both bearer tokens |
 | POST | `/api/v1/auth/logout` | Revoke the active session |
 | GET | `/api/v1/dashboard` | Protected dashboard demo |
 | POST | `/api/v1/dashboard/echo` | Protected JSON POST for refresh/replay integration tests |
@@ -128,10 +128,14 @@ Credentialed CORS reflects only exact allowlisted browser origins. Server-to-ser
 
 ```text
 src/
+  api/              # the committed OpenAPI specification
   app/
     build-app.ts
+    openapi.ts
+  cli/              # release commands: migrate, create the first user
   config/
     config.ts
+  db/               # client, schema and migrations
   features/
     auth/
       domain/
@@ -148,16 +152,17 @@ src/
     http-security.ts
   shared/
     errors/
+  types/
   server.ts
 ```
 
-The auth feature uses repository ports with Drizzle/PostgreSQL user and session repositories; the tasks feature uses a Drizzle/PostgreSQL repository. Audit events for session creation, refresh and revocation are written in the same transaction as the corresponding session operation. Sessions that can no longer be used or refreshed are deleted at start-up and hourly.
+The auth feature uses repository ports with Drizzle/PostgreSQL user and session repositories; the tasks feature uses a Drizzle/PostgreSQL repository. Audit events for session creation, refresh and revocation are written in the same transaction as the corresponding session operation; failed and limited sign-ins are recorded too, as is the reuse of an old refresh token. Sessions that can no longer be used or refreshed are deleted at start-up and hourly.
 
 ## Persistence and production limitations
 
 PostgreSQL 18.x is the only database engine shipped by this starter, under Database ADR-0006. Drizzle Kit configuration lives at the starter root; schemas are in `src/db/schema/`, migrations in `src/db/migrations/`, and the shared client in `src/db/client.ts`. Do not use MongoDB in this starter; projects must first elect it through a reviewed ADR under Database ADR-0007. `db/roles.sql` separates the runtime and migration roles. Production still requires TLS, secret delivery, backup/restore drills, retention and RPO/RTO ownership.
 
-The demo uses a minimal cookie parser/serializer and CORS hook to keep the starter's dependency graph small. Production services should prefer the official Fastify cookie/CORS plugins where their full capabilities are needed, and the Swagger plugin for the complete API spec. The starter's native Argon2id password hashing requires Node 26; do not downgrade the runtime.
+The demo uses a minimal cookie parser/serializer and CORS hook to keep the starter's dependency graph small. Production services should prefer the official Fastify cookie/CORS plugins where their full capabilities are needed. The API specification comes from `@fastify/swagger`. The starter's native Argon2id password hashing requires Node 26; do not downgrade the runtime.
 
 Before real deployment, replace the local demo bootstrap account with the project's approved identity/provisioning flow; provide stable secrets; verify HTTPS, cookie domain and SameSite settings for actual frontend origins; apply the separate database roles; verify backup/restore and retention; decide multi-instance rate-limit storage; finish resource-level authorization and tenant isolation; configure monitoring, privacy/retention, deployment, rollback and operations. This starter selects no external identity provider, cloud host or observability vendor.
 

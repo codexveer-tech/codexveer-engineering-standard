@@ -8,17 +8,17 @@ const user = {
 };
 
 export const handlers = [
-  http.get("http://localhost:4000/api/auth/csrf", () => new HttpResponse(null, { status: 204 })),
-  http.post("http://localhost:4000/api/auth/login", () =>
+  http.get("http://localhost:4000/api/v1/auth/csrf", () => new HttpResponse(null, { status: 204 })),
+  http.post("http://localhost:4000/api/v1/auth/login", () =>
     HttpResponse.json({ user }),
   ),
-  http.get("http://localhost:4000/api/auth/me", () =>
+  http.get("http://localhost:4000/api/v1/auth/me", () =>
     HttpResponse.json({ user }),
   ),
-  http.post("http://localhost:4000/api/auth/refresh", () =>
+  http.post("http://localhost:4000/api/v1/auth/refresh", () =>
     new HttpResponse(null, { status: 204 }),
   ),
-  http.post("http://localhost:4000/api/auth/logout", () =>
+  http.post("http://localhost:4000/api/v1/auth/logout", () =>
     new HttpResponse(null, { status: 204 }),
   ),
 ];

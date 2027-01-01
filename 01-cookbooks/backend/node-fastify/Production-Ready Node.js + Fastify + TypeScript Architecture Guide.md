@@ -220,7 +220,7 @@ The backend must implement the frontend's frozen contract:
 
 Login request: `{ email, password }`. Bearer refresh request: `{ refreshToken }`. The public user is `{ id, email, name, role }`, where role is one of `admin | user | manager`. Never expose password hashes, session IDs, CSRF material or refresh secrets.
 
-Cookie mode is the default. Bearer mode is a fallback selected as a deployment/client mode; do not run both flows simultaneously for one client configuration. The cookie mode uses opaque, stateful sessions stored behind a repository port. Revocation is server-side and immediate. The starter uses in-memory repositories only; durable storage is a separate Database Engineering decision.
+Cookie mode is the default. Bearer mode is a fallback selected as a deployment/client mode; do not run both flows simultaneously for one client configuration. The cookie mode uses opaque, stateful sessions stored behind a repository port. Revocation is server-side and immediate. The starter stores users, sessions, audit events and tasks in PostgreSQL through Drizzle repositories; see [Database ADR-0006](../../../03-architecture-decisions/0006-database-default-postgresql.md).
 
 ### Cookie and CSRF rules
 
