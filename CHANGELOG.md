@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.2 — 2027-01-02
 
 - Both starters now check formatting in CI and local verification. Run `pnpm format` in the affected starter to fix formatting locally. New projects run the same check in their own CI.
 - Front-end source maps are deleted before the Render Blueprint publishes the site, and the release checklist asks for this on every host. Copied projects should add `&& find dist -name '*.map' -delete` to their site build command.
