@@ -1,18 +1,18 @@
-/// <reference types="vitest/config" />
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
-import { visualizer } from "rollup-plugin-visualizer";
-import { defineConfig, type PluginOption } from "vite";
+import type { PluginOption } from "vite";
+import { defineConfig, type ViteUserConfig } from "vitest/config";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(async ({ mode }): Promise<ViteUserConfig> => {
   const plugins: PluginOption[] = [tanstackRouter(), react(), tailwindcss()];
 
   if (process.env.ANALYZE === "true") {
+    const { visualizer } = await import("rollup-plugin-visualizer");
     plugins.push(
       visualizer({
         filename: "dist/stats.html",

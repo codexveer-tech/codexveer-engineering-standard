@@ -21,6 +21,7 @@ This domain decides how backends and clients talk. It has no starter of its own:
 |---|---|
 | [REST + OpenAPI guide](Production-Ready%20REST%20%2B%20OpenAPI%20%2B%20TypeScript%20API%20Guide.md) | Normative |
 | [Worked example: notes](examples/notes.md) | Illustration of the normative guide |
+| [Worked example: two people edit one record](examples/two-people-edit-one-record.md) | Educational only |
 | [Principles](principles.md) | Summary of ADR-0008 |
 | [Protocol alternatives](API%20Protocol%20Alternatives%20Guide.md) | Only after an election ADR |
 | [Contract and distributed practices](API%20Contract%20%26%20Distributed%20Practices.md) | Educational only |

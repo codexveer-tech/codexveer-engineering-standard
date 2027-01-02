@@ -28,7 +28,8 @@ services:
     name: codexveer-std-web
     runtime: static
     rootDir: starters/react-vite
-    buildCommand: npx --yes pnpm@10.34.9 install --frozen-lockfile && npx --yes pnpm@10.34.9 build
+    # Source maps are deleted after the build, so they are never published. Upload them to an error tracker before that, if you use one.
+    buildCommand: npx --yes pnpm@10.34.9 install --frozen-lockfile && npx --yes pnpm@10.34.9 build && find dist -name '*.map' -delete
     staticPublishPath: dist
     autoDeployTrigger: "off"
     envVars:

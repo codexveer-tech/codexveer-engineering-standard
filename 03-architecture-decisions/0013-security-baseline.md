@@ -1,6 +1,6 @@
 # Security ADR-0013: Security baseline
 
-- **Status:** Accepted when the pull request that adds it is merged
+- **Status:** Accepted (owner merged pull request 28, 1 January 2027)
 - **Date:** 1 January 2027
 - **Owner:** Codexveer engineering leadership
 - **Builds on:** [ADR-0002](0002-frontend-architecture.md), [ADR-0005](0005-backend-architecture.md), [ADR-0006](0006-database-default-postgresql.md), [ADR-0008](0008-api-contract-openapi.md), [ADR-0010](0010-deployment-architecture.md), [ADR-0012](0012-bearer-refresh-token-rotation.md)

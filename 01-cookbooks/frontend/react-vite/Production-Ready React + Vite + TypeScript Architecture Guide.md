@@ -260,12 +260,12 @@ import path from "path";
 // loadEnv comes from "vite"; defineConfig comes from "vitest/config" so the
 // `test` block below typechecks under `tsc -b`.
 import { loadEnv } from "vite";
-import { defineConfig } from "vitest/config";
+import { defineConfig, type ViteUserConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import svgr from "vite-plugin-svgr";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 
-export default defineConfig(async ({ mode }) => {
+export default defineConfig(async ({ mode }): Promise<ViteUserConfig> => {
   // Env files live at the repo root (Vite default — no envDir).
   const env = loadEnv(mode, process.cwd());
   const plugins = [tanstackRouter(), react(), svgr()];
@@ -342,7 +342,7 @@ export default defineConfig(async ({ mode }) => {
 **Notes:**
 
 * **Optional plugins** — `vite-plugin-checker`, `vite-plugin-inspect`, and `rollup-plugin-visualizer` are dynamically imported. The config builds even if they are not installed. `rollup-plugin-visualizer` is a starter devDependency (see Decisions log); the other two are added only when you enable their flag.
-* **`async` callback** — required because the optional plugins use `await import(...)`. If you remove the dynamic imports and use static ones, the callback can be sync.
+* **`async` callback** — required because the optional plugins use `await import(...)`. If you remove the dynamic imports and use static ones, the callback can be sync. State the return type, `Promise<ViteUserConfig>`; without it `tsc -b` rejects the config.
 * **Terser is optional** — `pnpm add -D terser`. The default esbuild minifier is fine for most apps; add Terser only if you need `drop_console`. The snippet above runs with esbuild by default.
 * `sourcemap: "hidden"` generates `.map` files for upload to Sentry **without** exposing them in the bundle. Do not serve `.map` files publicly.
 * **Env files live at the repo root** (`.env`, `.env.local`, `.env.<mode>`, `.env.example`) — Vite's default. No `envDir` is needed.

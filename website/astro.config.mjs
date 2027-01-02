@@ -39,7 +39,7 @@ export default defineConfig({
           { label: 'API Architecture', link: '/engineering/api/' },
           { label: 'DevOps and Cloud', link: '/engineering/devops/' },
           { label: 'Security', link: '/source/01-cookbooks/security/' },
-          { label: 'React + Vite Masterbook', link: '/engineering/react-vite/' },
+          { label: 'React + Vite guides', link: '/engineering/react-vite/' },
           { label: 'Canonical React + Vite starter', link: '/engineering/react-vite-starter/' },
         ]},
         { label: 'Reference', items: [
