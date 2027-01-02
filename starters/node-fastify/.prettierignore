@@ -1,0 +1,4 @@
+# Generated files
+pnpm-lock.yaml
+src/api/openapi.json
+src/db/migrations/meta/

@@ -33,6 +33,7 @@ Change both before any shared environment. The PostgreSQL-backed users, sessions
 
 ```bash
 pnpm typecheck
+pnpm format:check
 pnpm lint
 pnpm test
 pnpm build
@@ -48,12 +49,12 @@ The same steps work on any host that runs containers ([deployment guide](../../0
 docker build -t backend:$(git rev-parse HEAD) .
 ```
 
-| Step | Command | Role |
-|---|---|---|
-| Once per database | Run [`db/roles.sql`](db/roles.sql) and set both passwords | Database owner |
-| Each release | `node dist/cli/migrate.js` with `MIGRATION_DATABASE_URL` | `app_migrator` |
-| Each release | `node dist/server.js` (the image default) with `DATABASE_URL` | `app_runtime` |
-| First release | `node dist/cli/create-user.js` with `DATABASE_URL`, `FIRST_USER_EMAIL`, `FIRST_USER_PASSWORD` | `app_runtime` |
+| Step              | Command                                                                                       | Role           |
+| ----------------- | --------------------------------------------------------------------------------------------- | -------------- |
+| Once per database | Run [`db/roles.sql`](db/roles.sql) and set both passwords                                     | Database owner |
+| Each release      | `node dist/cli/migrate.js` with `MIGRATION_DATABASE_URL`                                      | `app_migrator` |
+| Each release      | `node dist/server.js` (the image default) with `DATABASE_URL`                                 | `app_runtime`  |
+| First release     | `node dist/cli/create-user.js` with `DATABASE_URL`, `FIRST_USER_EMAIL`, `FIRST_USER_PASSWORD` | `app_runtime`  |
 
 Outside a container, after `pnpm build`, the same two tools are `pnpm release:migrate` and `pnpm user:create`. Remove `FIRST_USER_PASSWORD` from the environment once the user exists.
 
@@ -85,22 +86,22 @@ Both modes use opaque server-side credentials, not JWT. Access tokens expire aft
 
 Application routes are served under `/api/v1`, so clients use the base URL `http://localhost:4000/api/v1/`. Health and `/openapi.json` are unversioned. Auth paths described above are relative to that base.
 
-| Method | Path | Purpose |
-|---|---|---|
-| GET | `/api/v1/auth/csrf` | Issue the cookie-mode CSRF cookie |
-| POST | `/api/v1/auth/login` | Create a session |
-| GET | `/api/v1/auth/me` | Return the authenticated user |
-| POST | `/api/v1/auth/refresh` | Rotate the cookie session, or both bearer tokens |
-| POST | `/api/v1/auth/logout` | Revoke the active session |
-| GET | `/api/v1/dashboard` | Protected dashboard demo |
-| POST | `/api/v1/dashboard/echo` | Protected JSON POST for refresh/replay integration tests |
-| GET | `/openapi.json` | Generated OpenAPI 3.1 specification |
-| GET | `/health/live` | Process liveness |
-| GET | `/health/ready` | Database-backed readiness check |
-| GET | `/api/v1/admin/security-summary` | Failed sign-in counts (administrators only) |
-| GET | `/api/v1/tasks` | List demo tasks (signed in) |
-| GET | `/api/v1/tasks/:id` | Find a task (signed in) |
-| POST | `/api/v1/tasks` | Create a demo task (signed in; cookie mode requires CSRF) |
+| Method | Path                             | Purpose                                                   |
+| ------ | -------------------------------- | --------------------------------------------------------- |
+| GET    | `/api/v1/auth/csrf`              | Issue the cookie-mode CSRF cookie                         |
+| POST   | `/api/v1/auth/login`             | Create a session                                          |
+| GET    | `/api/v1/auth/me`                | Return the authenticated user                             |
+| POST   | `/api/v1/auth/refresh`           | Rotate the cookie session, or both bearer tokens          |
+| POST   | `/api/v1/auth/logout`            | Revoke the active session                                 |
+| GET    | `/api/v1/dashboard`              | Protected dashboard demo                                  |
+| POST   | `/api/v1/dashboard/echo`         | Protected JSON POST for refresh/replay integration tests  |
+| GET    | `/openapi.json`                  | Generated OpenAPI 3.1 specification                       |
+| GET    | `/health/live`                   | Process liveness                                          |
+| GET    | `/health/ready`                  | Database-backed readiness check                           |
+| GET    | `/api/v1/admin/security-summary` | Failed sign-in counts (administrators only)               |
+| GET    | `/api/v1/tasks`                  | List demo tasks (signed in)                               |
+| GET    | `/api/v1/tasks/:id`              | Find a task (signed in)                                   |
+| POST   | `/api/v1/tasks`                  | Create a demo task (signed in; cookie mode requires CSRF) |
 
 The four auth endpoint success shapes are frozen and flat. Cookie refresh and logout use empty 204 responses. Errors use direct `ApiError` bodies (`{ message, code, details? }`), not a nested `error` property.
 

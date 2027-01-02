@@ -40,14 +40,22 @@ export default defineConfig(async ({ mode }): Promise<ViteUserConfig> => {
             groups: [
               { name: "vendor-react", test: /node_modules[\\/](react|react-dom)[\\/]/ },
               { name: "vendor-tanstack", test: /node_modules[\\/]@tanstack[\\/]/ },
-              { name: "vendor-ui", test: /node_modules[\\/](@radix-ui|lucide-react)[\\/]/ },
+              {
+                name: "vendor-ui",
+                test: /node_modules[\\/](@radix-ui|lucide-react)[\\/]/,
+              },
             ],
           },
         },
       },
     },
     test: {
-      include: ["src/**/*.test.ts", "src/**/*.test.tsx", "src/**/*.spec.ts", "src/**/*.spec.tsx"],
+      include: [
+        "src/**/*.test.ts",
+        "src/**/*.test.tsx",
+        "src/**/*.spec.ts",
+        "src/**/*.spec.tsx",
+      ],
       exclude: ["e2e/**", "**/node_modules/**", "**/dist/**"],
       environment: "jsdom",
       setupFiles: ["./src/testing/setup.ts"],

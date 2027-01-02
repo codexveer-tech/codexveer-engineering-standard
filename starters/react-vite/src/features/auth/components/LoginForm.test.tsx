@@ -52,7 +52,9 @@ describe("LoginForm", () => {
   it("shows pending and error states", () => {
     loginState.isPending = true;
     const { rerender } = render(<LoginForm />);
-    expect((screen.getByRole("button", { name: "Signing in…" }) as HTMLButtonElement).disabled).toBe(true);
+    expect(
+      (screen.getByRole("button", { name: "Signing in…" }) as HTMLButtonElement).disabled,
+    ).toBe(true);
 
     loginState.isPending = false;
     loginState.isError = true;

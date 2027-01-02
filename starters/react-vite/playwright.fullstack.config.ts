@@ -1,7 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
 // Runs both starters with nothing mocked. Needs PostgreSQL 18 at DATABASE_URL.
-const databaseUrl = process.env.DATABASE_URL ?? "postgresql://codexveer:change-me@127.0.0.1:5432/codexveer";
+const databaseUrl =
+  process.env.DATABASE_URL ?? "postgresql://codexveer:change-me@127.0.0.1:5432/codexveer";
 
 export default defineConfig({
   testDir: "./e2e-fullstack",

@@ -8,9 +8,10 @@ const isCookieMode = env.authMode === "cookie";
 function readCookie(name: string): string | undefined {
   if (typeof document === "undefined") return undefined;
   const prefix = `${name}=`;
-  const item = document.cookie.split(";").map((value) => value.trim()).find((value) =>
-    value.startsWith(prefix),
-  );
+  const item = document.cookie
+    .split(";")
+    .map((value) => value.trim())
+    .find((value) => value.startsWith(prefix));
   return item ? decodeURIComponent(item.slice(prefix.length)) : undefined;
 }
 
@@ -37,7 +38,8 @@ export class ApiService {
               }
             } else {
               const accessToken = tokens.access();
-              if (accessToken) request.headers.set("Authorization", `Bearer ${accessToken}`);
+              if (accessToken)
+                request.headers.set("Authorization", `Bearer ${accessToken}`);
             }
           },
         ],
@@ -60,7 +62,8 @@ export class ApiService {
                   request.headers.set("X-CSRF-Token", rotatedCsrfToken);
                 }
               } else {
-                const sent = request.headers.get("Authorization")?.replace(/^Bearer /, "") ?? null;
+                const sent =
+                  request.headers.get("Authorization")?.replace(/^Bearer /, "") ?? null;
                 const accessToken = await refreshBearer(sent);
                 request.headers.set("Authorization", `Bearer ${accessToken}`);
               }
@@ -70,7 +73,10 @@ export class ApiService {
               return ky(request, options);
             } catch {
               if (!isCookieMode) tokens.clear();
-              if (typeof window !== "undefined" && window.location.pathname !== "/auth/login") {
+              if (
+                typeof window !== "undefined" &&
+                window.location.pathname !== "/auth/login"
+              ) {
                 window.location.assign("/auth/login");
               }
               return response;
@@ -82,9 +88,10 @@ export class ApiService {
             if (isHTTPError(error)) {
               // The API's ApiError message is written to be shown to people.
               const { message } = (error.data ?? {}) as { message?: unknown };
-              error.message = typeof message === "string" && message
-                ? message
-                : `API request failed (${error.response.status}).`;
+              error.message =
+                typeof message === "string" && message
+                  ? message
+                  : `API request failed (${error.response.status}).`;
             }
             return error;
           },

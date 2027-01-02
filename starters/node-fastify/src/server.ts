@@ -1,4 +1,3 @@
-
 import { buildApp } from './app/build-app.js';
 import { readConfig } from './config/config.js';
 
@@ -9,13 +8,20 @@ async function start() {
     logger: {
       level: config.logLevel,
       redact: [
-        'req.headers.authorization', 'req.headers.cookie', 'req.headers.set-cookie',
-        'req.headers.x-csrf-token', 'req.body.password', 'req.body.refreshToken',
+        'req.headers.authorization',
+        'req.headers.cookie',
+        'req.headers.set-cookie',
+        'req.headers.x-csrf-token',
+        'req.body.password',
+        'req.body.refreshToken',
       ],
     },
   });
   await app.listen({ host: config.host, port: config.port });
-  app.log.info({ host: config.host, port: config.port, authMode: config.authMode }, 'Backend service is listening');
+  app.log.info(
+    { host: config.host, port: config.port, authMode: config.authMode },
+    'Backend service is listening',
+  );
 
   const shutdown = async (signal: string) => {
     app.log.info({ signal }, 'Shutdown requested');

@@ -79,6 +79,7 @@ jobs:
       - uses: ./.github/actions/setup-project
         with:
           directory: starters/react-vite
+      - run: pnpm format:check
       - run: pnpm tsc -b
       - run: pnpm lint
       - run: pnpm test
@@ -103,6 +104,7 @@ jobs:
       - uses: ./.github/actions/setup-project
         with:
           directory: starters/node-fastify
+      - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm lint
       - name: Every schema change has its migration
