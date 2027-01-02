@@ -135,6 +135,7 @@ const ciJob = {
       - uses: actions/setup-node@v7
         with: { node-version: "26", cache: pnpm, cache-dependency-path: backend/pnpm-lock.yaml }
       - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm test
@@ -154,6 +155,7 @@ const ciJob = {
       - uses: actions/setup-node@v7
         with: { node-version: "26", cache: pnpm, cache-dependency-path: frontend/pnpm-lock.yaml }
       - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
       - run: pnpm tsc -b
       - run: pnpm lint
       - run: pnpm test
@@ -330,7 +332,7 @@ ${react ? '- `frontend/`: React and Vite. Features under `src/features/<name>/`;
 
 ## Before saying work is done
 
-Run in each changed folder: ${react ? '`pnpm lint`, `pnpm test`, `pnpm build`, and the type check (`pnpm tsc -b` in frontend, `pnpm typecheck` in backend)' : '`pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`'}. Report failures honestly.
+Run in each changed folder: ${react ? '`pnpm format:check`, `pnpm lint`, `pnpm test`, `pnpm build`, and the type check (`pnpm tsc -b` in frontend, `pnpm typecheck` in backend)' : '`pnpm format:check`, `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`'}. Report failures honestly.
 `);
 
   write(dir, 'README.md', `

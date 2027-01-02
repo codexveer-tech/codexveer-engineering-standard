@@ -146,7 +146,7 @@ The Node 26 + Fastify 5.12.x baseline applies to the backend domain, not every c
 - [x] Write the Render Blueprint and runbook for the reference demo.
 - [ ] Deploy the reference demo and prove sign-in through the `/api` rewrite. Deferred by the owner on 1 January 2027; the [runbook](01-cookbooks/devops/Render%20and%20Neon%20Runbook.md#what-is-expected-to-work) records what is expected.
 - [x] Add dependency and code scanning to CI.
-- [ ] Decide whether CI also checks formatting ([quality gates](00-approved-standards/production-quality-gates.md)).
+- [x] Check formatting of both starters in CI ([quality gates](00-approved-standards/production-quality-gates.md)).
 
 ## P13 — Security
 

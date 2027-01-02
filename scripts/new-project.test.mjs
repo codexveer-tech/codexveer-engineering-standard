@@ -34,6 +34,7 @@ test('creates the default project without private or built files', (t) => {
   for (const file of ['backend/.env', 'backend/node_modules', 'frontend/dist']) assert.ok(!fs.existsSync(path.join(dir, file)), file);
   assert.match(read(dir, 'frontend/playwright.fullstack.config.ts'), /cwd: "\.\.\/backend"/);
   assert.match(read(dir, 'render.yaml'), /shop-portal-api/);
+  assert.equal(read(dir, '.github/workflows/ci.yml').match(/pnpm format:check/g).length, 2);
   assert.doesNotMatch(read(dir, 'render.yaml'), /starters\/|codexveer-std/);
   assert.doesNotMatch(read(dir, 'frontend/README.md'), /\]\(\.\.\/\.\.\//);
 });
