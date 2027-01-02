@@ -19,6 +19,7 @@
 ## Before production
 
 - [ ] Frozen package install and production build pass.
+- [ ] The published files contain no `.map` source maps; any needed for error tracking were uploaded privately first.
 - [ ] Environment variables and API endpoints are verified.
 - [ ] Auth/session and permissions are tested against server behaviour.
 - [ ] Redirects, SPA fallback or server rendering rules are verified for the selected hosting model.

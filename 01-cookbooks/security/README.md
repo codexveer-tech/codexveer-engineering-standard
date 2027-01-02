@@ -26,5 +26,10 @@ This domain covers how accounts, data, code and releases are protected.
 | [Principles](principles.md) | Summary |
 | [Threat model and gap list](threat-model.md) | Record of the review |
 | [Repository settings](repository-settings.md) | How-to for administrators |
+| [Worked example: reading someone else's record](examples/someone-elses-record.md) | Illustration only |
+
+## Precedence
+
+ADR-0013 and ADR-0012 > [security standard](../../00-approved-standards/security-standard.md) > security guide. The other documents explain or record; they do not override these.
 
 Observability (metrics, tracing, alerting) is still [reserved](../../08-future-domains/security-observability/README.md).

@@ -48,10 +48,8 @@ Severity assumes a project built from the starters and put online. **Tested** me
 | G12 | Low | Failed sign-ins are not recorded | Read | **Fixed:** recorded as `auth.login.failed`, without email or password | No |
 | G13 | Medium | `main` has no protection or required checks | Read: none returned by GitHub | **Fixed:** ruleset requires a pull request and passing checks | Repository setting |
 | G14 | Medium | CI scans no dependencies, secrets or code | Read | **Fixed:** dependency review in CI, Dependabot and CodeQL | No |
-| G15 | Low | Actions and container images are pinned by tag, not digest | Read | Pin and update automatically | No |
+| G15 | Low | Actions and container images are pinned by tag, not digest | Read | **Partly fixed:** actions are pinned to exact commits; container images still use tags | No |
 | G16 | Low | No private way to report a vulnerability in this repository | Read `SECURITY.md` | **Fixed:** private reporting enabled and described in `SECURITY.md` | Repository setting |
-
-Also low: `/openapi.json` is public in production, and source map files are published with the static build.
 
 ## Still open
 
@@ -60,9 +58,9 @@ Also low: `/openapi.json` is public in production, and source map files are publ
 | G7 | CSRF token not tied to a session | `SameSite=Lax` and an origin allowlist already apply |
 | G8 | Bearer tokens in `localStorage` | Accepted in ADR-0002; cookie mode is the default |
 | G10 | Task list has no pagination | Demo data; ADR-0008 describes the pattern |
-| G15 | Actions and images pinned by tag | Dependabot proposes updates |
+| G15 | Container images pinned by tag | Dependabot proposes updates |
 
-Also low: `/openapi.json` is public in production, and source map files are published with the static build.
+Also low: the back end serves `/openapi.json` without sign-in, so a deployed API would publish it. The front-end build creates source maps; `render.yaml` deletes them before publishing, and other hosts must do the same. Neither has been checked on a live site, because nothing is deployed.
 
 ## Dependencies
 

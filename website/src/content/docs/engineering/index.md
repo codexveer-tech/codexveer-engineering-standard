@@ -15,5 +15,6 @@ Engineering is the authoritative practitioner area.
 - [API Architecture — REST and OpenAPI](/engineering/api/)
 - [Database Engineering — PostgreSQL default](/engineering/database/)
 - [DevOps and Cloud — vendor-neutral, free first](/engineering/devops/)
+- [Security — baseline and guides](/source/01-cookbooks/security/)
 
 Policy lives in approved standards and ADRs. For React + Vite, ADR-0002 controls the architecture; the Architecture Guide is normative and the companion is educational only.
