@@ -67,7 +67,7 @@ The backend must issue a JavaScript-readable, non-HttpOnly `csrf_token` cookie b
   ```
   Do not rewrite the exception to `./src/features/${f}`.
 - Keep environment files at the repository root, with no `envDir`. Document `VITE_AUTH_MODE` in `.env.example` and the starter README; cookie is the default and only one auth mode is live at a time.
-- Use the guide's Vite/Vitest configuration: `loadEnv` from `vite`, `defineConfig` from `vitest/config`, an async config callback for optional dynamic plugin imports, hidden production source maps, and explicitly enabled V8 coverage.
+- Use the guide's Vite/Vitest configuration: `loadEnv` from `vite` when the config itself reads `.env` values, `defineConfig` from `vitest/config`, an async config callback for optional dynamic plugin imports, hidden production source maps, and explicitly enabled V8 coverage.
 - Install `@vitest/coverage-v8`; enforce the 70% statement threshold in `pnpm test`. Use Vitest, Testing Library, MSW and Playwright.
 - Keep Sentry, i18next, Storybook and Terser optional and uninstalled by default. Do not implement companion-only capabilities such as BroadcastChannel, Web Locks, Service Worker, IndexedDB/Dexie, LoAF, virtualization or CRDT unless approved through a new ADR row.
 
@@ -93,7 +93,7 @@ The starter must test cookie-mode 204 refresh handling without calling `.json()`
 4. **Step 4 — repository-wide alignment:** install the two guides as the sole React + Vite guides; update or remove conflicting standards, cookbooks, blueprints, learning/reference material, starter documentation and AI instructions; synchronize the website using the repository script; and make CI installs frozen. Record every removed or superseded path below.
 5. **Step 5 — engineering report:** report commits, changed and removed files, actual verification output, failures/deviations and any proposed new ADR rows.
 
-The two supplied guide files are not to be edited, except that when copying the Architecture Guide into the repository the pre-publish checklist marker pattern `* \[ \]` may be corrected to `- [ ]` so the checklist renders properly. This is a formatting-only correction and must not change the checklist's meaning.
+The two supplied guide files are not to be edited, except that when copying the Architecture Guide into the repository the pre-publish checklist marker pattern `* \[ \]` may be corrected to `- [ ]` so the checklist renders properly. This is a formatting-only correction and must not change the checklist's meaning. After adoption, a pull request may also correct a guide so that it matches an accepted ADR or its code works. Each such correction is recorded in the Changelog below and must not change a decision.
 
 ## Review trigger
 
@@ -135,6 +135,8 @@ Precedence: this table is the mandatory record. If the Architecture Guide, a PR,
 
 - 2027-01-01: Added the shared backend API contract used by ADR-0003.
 - 2027-01-01: Recorded the permitted copy-time formatting-only correction on the Architecture Guide's pre-publish checklist: replace the literal pattern `* \[ \]` with `- [ ]`; checklist meaning is unchanged.
+- 2027-01-01: Architecture Guide aligned with [ADR-0012](0012-bearer-refresh-token-rotation.md) (bearer refresh returns both tokens, through the single-flight helper) and with the starter (`GET /auth/csrf` before login, API base URL). No decision changed here.
+- 2027-01-02: Architecture Guide's Vite config example states its return type, `Promise<ViteUserConfig>`, because it failed `tsc -b` without it. Clarified that `loadEnv` is needed only when the config reads `.env` values, and how guide corrections are recorded. No decision changed.
 
 ## Superseded / removed documents
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- ADR-0002: `loadEnv` is needed only when the Vite config reads `.env` values, and corrections to the guides are now recorded there. No decision changed.
+- The React starter's `src/routeTree.gen.ts` is now the router's own output, so a build no longer changes it.
+
 ## 1.4.2 — 2027-01-02
 
 - Both starters now check formatting in CI and local verification. Run `pnpm format` in the affected starter to fix formatting locally. New projects run the same check in their own CI.
