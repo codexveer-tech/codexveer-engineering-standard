@@ -64,20 +64,36 @@ describe('readConfig', () => {
 
   it('rejects wildcard, malformed CORS origins and non-PostgreSQL URLs', () => {
     expect(() => readConfig({ CORS_ORIGINS: '*' })).toThrow(/explicit origin allowlist/);
-    expect(() => readConfig({ CORS_ORIGINS: 'https://example.test/path' })).toThrow(/must not contain a path/);
-    expect(() => readConfig({ DATABASE_URL: 'mongodb://localhost:27017/app' })).toThrow(/must use postgres/);
-    expect(() => readConfig({ DATABASE_URL: 'not-a-url' })).toThrow(/valid PostgreSQL connection URL/);
+    expect(() => readConfig({ CORS_ORIGINS: 'https://example.test/path' })).toThrow(
+      /must not contain a path/,
+    );
+    expect(() => readConfig({ DATABASE_URL: 'mongodb://localhost:27017/app' })).toThrow(
+      /must use postgres/,
+    );
+    expect(() => readConfig({ DATABASE_URL: 'not-a-url' })).toThrow(
+      /valid PostgreSQL connection URL/,
+    );
   });
 
   it('requires explicit production secrets, a database URL and no demo-user seed', () => {
     expect(() => readConfig({ NODE_ENV: 'production' })).toThrow(/Set AUTH_DEMO_PASSWORD/);
-    expect(() => readConfig({ NODE_ENV: 'production', AUTH_DEMO_PASSWORD: 'production-demo-password' })).toThrow(/Set CSRF_SECRET/);
-    expect(() => readConfig({ NODE_ENV: 'production', AUTH_DEMO_PASSWORD: 'production-demo-password', CSRF_SECRET: 'short' })).toThrow(/at least 32 characters/);
-    expect(() => readConfig({
-      NODE_ENV: 'production',
-      AUTH_DEMO_PASSWORD: 'production-demo-password',
-      CSRF_SECRET: 'a-stable-random-production-secret-with-32-characters',
-    })).toThrow(/DATABASE_URL/);
+    expect(() =>
+      readConfig({ NODE_ENV: 'production', AUTH_DEMO_PASSWORD: 'production-demo-password' }),
+    ).toThrow(/Set CSRF_SECRET/);
+    expect(() =>
+      readConfig({
+        NODE_ENV: 'production',
+        AUTH_DEMO_PASSWORD: 'production-demo-password',
+        CSRF_SECRET: 'short',
+      }),
+    ).toThrow(/at least 32 characters/);
+    expect(() =>
+      readConfig({
+        NODE_ENV: 'production',
+        AUTH_DEMO_PASSWORD: 'production-demo-password',
+        CSRF_SECRET: 'a-stable-random-production-secret-with-32-characters',
+      }),
+    ).toThrow(/DATABASE_URL/);
     const prod = readConfig({
       NODE_ENV: 'production',
       AUTH_DEMO_PASSWORD: 'production-demo-password',
@@ -85,12 +101,14 @@ describe('readConfig', () => {
       DATABASE_URL: 'postgresql://app:secret@db.internal:5432/app',
     });
     expect(prod.seedDemoUser).toBe(false);
-    expect(() => readConfig({
-      NODE_ENV: 'production',
-      AUTH_DEMO_PASSWORD: 'production-demo-password',
-      CSRF_SECRET: 'a-stable-random-production-secret-with-32-characters',
-      DATABASE_URL: 'postgresql://app:secret@db.internal:5432/app',
-      SEED_DEMO_USER: 'true',
-    })).toThrow(/must be false in production/);
+    expect(() =>
+      readConfig({
+        NODE_ENV: 'production',
+        AUTH_DEMO_PASSWORD: 'production-demo-password',
+        CSRF_SECRET: 'a-stable-random-production-secret-with-32-characters',
+        DATABASE_URL: 'postgresql://app:secret@db.internal:5432/app',
+        SEED_DEMO_USER: 'true',
+      }),
+    ).toThrow(/must be false in production/);
   });
 });

@@ -19,7 +19,11 @@ export class TaskService {
   async create(title: string): Promise<Task> {
     const normalisedTitle = title.trim();
     if (normalisedTitle.length < 2) {
-      throw new AppError(400, 'TASK_TITLE_INVALID', 'Task title must contain at least two characters.');
+      throw new AppError(
+        400,
+        'TASK_TITLE_INVALID',
+        'Task title must contain at least two characters.',
+      );
     }
 
     const task: Task = {

@@ -47,14 +47,20 @@ describe('deployment support', () => {
 
   it('lets the runtime role use rows but not change the schema', async () => {
     await expect(runtime.query('SELECT count(*) FROM users')).resolves.toBeDefined();
-    await expect(runtime.query('CREATE TABLE intruder (id int)')).rejects.toMatchObject({ code: '42501' });
+    await expect(runtime.query('CREATE TABLE intruder (id int)')).rejects.toMatchObject({
+      code: '42501',
+    });
     await expect(runtime.query('DROP TABLE users')).rejects.toMatchObject({ code: '42501' });
   });
 
   it('lets the runtime role add and read audit rows but never change or remove them', async () => {
-    await expect(runtime.query("INSERT INTO audit_logs (event) VALUES ('probe')")).resolves.toBeDefined();
+    await expect(
+      runtime.query("INSERT INTO audit_logs (event) VALUES ('probe')"),
+    ).resolves.toBeDefined();
     await expect(runtime.query('SELECT count(*) FROM audit_logs')).resolves.toBeDefined();
-    await expect(runtime.query("UPDATE audit_logs SET event = 'changed'")).rejects.toMatchObject({ code: '42501' });
+    await expect(runtime.query("UPDATE audit_logs SET event = 'changed'")).rejects.toMatchObject({
+      code: '42501',
+    });
     await expect(runtime.query('DELETE FROM audit_logs')).rejects.toMatchObject({ code: '42501' });
   });
 
@@ -63,26 +69,38 @@ describe('deployment support', () => {
     const input = { email: 'First@Example.test', password: 'a-long-first-password', name: '' };
     await expect(createFirstUser(users, input)).resolves.toBe('created');
     await expect(createFirstUser(users, input)).resolves.toBe('exists');
-    await expect(users.findByEmail('first@example.test')).resolves.toMatchObject({ role: 'admin', name: 'Administrator' });
-    await expect(createFirstUser(users, { ...input, password: 'short' })).rejects.toThrow(/at least 12/);
-    await expect(createFirstUser(users, { ...input, password: 'ChangeMe123!' })).rejects.toThrow(/demo password/);
-    await expect(createFirstUser(users, { ...input, email: 'nobody' })).rejects.toThrow(/valid email/);
+    await expect(users.findByEmail('first@example.test')).resolves.toMatchObject({
+      role: 'admin',
+      name: 'Administrator',
+    });
+    await expect(createFirstUser(users, { ...input, password: 'short' })).rejects.toThrow(
+      /at least 12/,
+    );
+    await expect(createFirstUser(users, { ...input, password: 'ChangeMe123!' })).rejects.toThrow(
+      /demo password/,
+    );
+    await expect(createFirstUser(users, { ...input, email: 'nobody' })).rejects.toThrow(
+      /valid email/,
+    );
   });
 
   it('deletes only sessions that can no longer be used or refreshed', async () => {
     const { rows } = await owner.query<{ id: string }>(
       "INSERT INTO users (email, name, password_hash) VALUES ('s@example.test', 'S', 'x') RETURNING id",
     );
-    const add = (id: string, expires: string, refresh: string) => owner.query(
-      `INSERT INTO sessions (id, user_id, mode, credential_hash, expires_at, refresh_expires_at)
+    const add = (id: string, expires: string, refresh: string) =>
+      owner.query(
+        `INSERT INTO sessions (id, user_id, mode, credential_hash, expires_at, refresh_expires_at)
        VALUES ($1, $2, 'bearer', $1, now() + $3::interval, now() + $4::interval)`,
-      [id, rows[0]?.id, expires, refresh],
-    );
+        [id, rows[0]?.id, expires, refresh],
+      );
     await add('dead', '-2 days', '-1 day');
     await add('refreshable', '-1 day', '1 day');
     await add('live', '1 day', '1 day');
 
-    await expect(new DrizzleSessionRepository(createDatabase(runtime)).deleteExpired(new Date())).resolves.toBe(1);
+    await expect(
+      new DrizzleSessionRepository(createDatabase(runtime)).deleteExpired(new Date()),
+    ).resolves.toBe(1);
     const left = await owner.query<{ id: string }>('SELECT id FROM sessions ORDER BY id');
     expect(left.rows.map((row) => row.id)).toEqual(['live', 'refreshable']);
   });
@@ -90,7 +108,9 @@ describe('deployment support', () => {
   async function limitRemaining(trustProxy: string, addresses: string[]) {
     const app = await buildApp({
       config: readConfig({
-        DATABASE_URL: runtimeUrl, TRUST_PROXY: trustProxy, SEED_DEMO_USER: 'false',
+        DATABASE_URL: runtimeUrl,
+        TRUST_PROXY: trustProxy,
+        SEED_DEMO_USER: 'false',
         CSRF_SECRET: 'test-csrf-secret-that-is-more-than-32-characters',
       }),
       rateLimitMax: 10,
@@ -98,7 +118,11 @@ describe('deployment support', () => {
     try {
       const remaining: unknown[] = [];
       for (const address of addresses) {
-        const response = await app.inject({ method: 'GET', url: '/health/live', headers: { 'x-forwarded-for': address } });
+        const response = await app.inject({
+          method: 'GET',
+          url: '/health/live',
+          headers: { 'x-forwarded-for': address },
+        });
         remaining.push(response.headers['x-ratelimit-remaining']);
       }
       return remaining.map(Number);
@@ -118,7 +142,8 @@ describe('deployment support', () => {
   it('tells proxies and browsers not to store API responses', async () => {
     const app = await buildApp({
       config: readConfig({
-        DATABASE_URL: runtimeUrl, SEED_DEMO_USER: 'false',
+        DATABASE_URL: runtimeUrl,
+        SEED_DEMO_USER: 'false',
         CSRF_SECRET: 'test-csrf-secret-that-is-more-than-32-characters',
       }),
     });
@@ -136,6 +161,9 @@ describe('deployment support', () => {
     for (const value of ['true', '1', 'proxy.example.test', '10.0.0.0/0', '10.0.0.0/40']) {
       expect(() => readConfig({ TRUST_PROXY: value })).toThrow(/TRUST_PROXY/);
     }
-    expect(readConfig({ TRUST_PROXY: '10.0.0.0/8, ::1' }).trustProxy).toEqual(['10.0.0.0/8', '::1']);
+    expect(readConfig({ TRUST_PROXY: '10.0.0.0/8, ::1' }).trustProxy).toEqual([
+      '10.0.0.0/8',
+      '::1',
+    ]);
   });
 });

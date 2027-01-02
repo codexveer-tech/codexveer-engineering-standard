@@ -8,12 +8,12 @@ services:
       POSTGRES_PASSWORD: change-me
       POSTGRES_DB: codexveer
     ports:
-      - "127.0.0.1:5432:5432"
+      - '127.0.0.1:5432:5432'
     volumes:
       # PostgreSQL 18 images keep data below this folder.
       - db-data:/var/lib/postgresql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U codexveer -d codexveer"]
+      test: ['CMD-SHELL', 'pg_isready -U codexveer -d codexveer']
       interval: 3s
       retries: 20
 volumes:

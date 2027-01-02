@@ -27,14 +27,17 @@ export class DrizzleTaskRepository implements TaskRepository {
   }
 
   async save(task: Task): Promise<void> {
-    await this.db.insert(tasks).values({
-      id: task.id,
-      title: task.title,
-      completed: task.completed,
-      createdAt: new Date(task.createdAt),
-    }).onConflictDoUpdate({
-      target: tasks.id,
-      set: { title: task.title, completed: task.completed },
-    });
+    await this.db
+      .insert(tasks)
+      .values({
+        id: task.id,
+        title: task.title,
+        completed: task.completed,
+        createdAt: new Date(task.createdAt),
+      })
+      .onConflictDoUpdate({
+        target: tasks.id,
+        set: { title: task.title, completed: task.completed },
+      });
   }
 }

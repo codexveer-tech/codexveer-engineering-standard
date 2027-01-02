@@ -17,7 +17,9 @@ let testDatabaseUrl = '';
 function responseCookies(response: { headers: Record<string, unknown> }): string[] {
   const value = response.headers['set-cookie'];
   if (typeof value === 'string') return [value];
-  return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
+  return Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === 'string')
+    : [];
 }
 
 function cookieValue(cookies: string[], name: string): string {
@@ -36,7 +38,10 @@ async function cookieLogin(app: TestApp) {
     method: 'POST',
     url: '/api/v1/auth/login',
     payload: demo,
-    headers: { cookie: `csrf_token=${encodeURIComponent(initialCsrf)}`, 'x-csrf-token': initialCsrf },
+    headers: {
+      cookie: `csrf_token=${encodeURIComponent(initialCsrf)}`,
+      'x-csrf-token': initialCsrf,
+    },
   });
   return {
     login,
@@ -61,7 +66,9 @@ describe('PostgreSQL-backed Fastify application', () => {
 
   beforeEach(async () => {
     if (!testPool) throw new Error('PostgreSQL Testcontainer did not start.');
-    await testPool.query('TRUNCATE TABLE audit_logs, login_attempts, sessions, tasks, users CASCADE');
+    await testPool.query(
+      'TRUNCATE TABLE audit_logs, login_attempts, sessions, tasks, users CASCADE',
+    );
   });
 
   afterEach(async () => {
@@ -124,7 +131,9 @@ describe('PostgreSQL-backed Fastify application', () => {
     expect(created.statusCode).toBe(201);
     const task = created.json() as { id: string; title: string; completed: boolean };
     expect(task).toMatchObject({ title: 'Persist this task', completed: false });
-    expect(task.id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
+    expect(task.id).toMatch(
+      /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
+    );
 
     await closeApp(app);
     const nextApp = await makeApp();
@@ -161,10 +170,18 @@ describe('PostgreSQL-backed Fastify application', () => {
       name: 'Codexveer Demo Admin',
       role: 'admin',
     });
-    expect(result.login.json().user.id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
-    expect(responseCookies(result.login).find((value) => value.startsWith('cv_session='))).toContain('HttpOnly');
+    expect(result.login.json().user.id).toMatch(
+      /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
+    );
+    expect(
+      responseCookies(result.login).find((value) => value.startsWith('cv_session=')),
+    ).toContain('HttpOnly');
 
-    const me = await app.inject({ method: 'GET', url: '/api/v1/auth/me', headers: { cookie: cookieHeader(result.session, result.csrf) } });
+    const me = await app.inject({
+      method: 'GET',
+      url: '/api/v1/auth/me',
+      headers: { cookie: cookieHeader(result.session, result.csrf) },
+    });
     expect(me.statusCode).toBe(200);
     expect(me.json().user.email).toBe(demo.email);
 
@@ -198,7 +215,11 @@ describe('PostgreSQL-backed Fastify application', () => {
     expect(nextSession).not.toBe(result.session);
     expect(nextCsrf).not.toBe(result.csrf);
 
-    const oldSession = await app.inject({ method: 'GET', url: '/api/v1/auth/me', headers: { cookie: cookieHeader(result.session, result.csrf) } });
+    const oldSession = await app.inject({
+      method: 'GET',
+      url: '/api/v1/auth/me',
+      headers: { cookie: cookieHeader(result.session, result.csrf) },
+    });
     expect(oldSession.statusCode).toBe(401);
 
     const logout = await app.inject({
@@ -208,7 +229,11 @@ describe('PostgreSQL-backed Fastify application', () => {
     });
     expect(logout.statusCode).toBe(204);
     expect(logout.body).toBe('');
-    const after = await app.inject({ method: 'GET', url: '/api/v1/auth/me', headers: { cookie: cookieHeader(nextSession, nextCsrf) } });
+    const after = await app.inject({
+      method: 'GET',
+      url: '/api/v1/auth/me',
+      headers: { cookie: cookieHeader(nextSession, nextCsrf) },
+    });
     expect(after.statusCode).toBe(401);
 
     const audit = await testPool?.query<{ event: string; session_id_hash: string }>(
@@ -224,7 +249,10 @@ describe('PostgreSQL-backed Fastify application', () => {
 
   it('rejects invalid login credentials without revealing account existence', async () => {
     const app = await makeApp();
-    const csrf = cookieValue(responseCookies(await app.inject({ method: 'GET', url: '/api/v1/auth/csrf' })), 'csrf_token');
+    const csrf = cookieValue(
+      responseCookies(await app.inject({ method: 'GET', url: '/api/v1/auth/csrf' })),
+      'csrf_token',
+    );
     const response = await app.inject({
       method: 'POST',
       url: '/api/v1/auth/login',
@@ -239,7 +267,11 @@ describe('PostgreSQL-backed Fastify application', () => {
     const app = await makeApp('bearer');
     const login = await app.inject({ method: 'POST', url: '/api/v1/auth/login', payload: demo });
     expect(login.statusCode).toBe(200);
-    const credentials = login.json() as { accessToken: string; refreshToken: string; user: { email: string } };
+    const credentials = login.json() as {
+      accessToken: string;
+      refreshToken: string;
+      user: { email: string };
+    };
     expect(credentials.user.email).toBe(demo.email);
     expect(credentials.accessToken).toBeTypeOf('string');
     expect(credentials.refreshToken).toBeTypeOf('string');
@@ -253,7 +285,11 @@ describe('PostgreSQL-backed Fastify application', () => {
     });
     expect(unauthenticated.statusCode).toBe(401);
 
-    const refresh = await app.inject({ method: 'POST', url: '/api/v1/auth/refresh', payload: { refreshToken: credentials.refreshToken } });
+    const refresh = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/refresh',
+      payload: { refreshToken: credentials.refreshToken },
+    });
     expect(refresh.statusCode).toBe(200);
     expect(Object.keys(refresh.json()).sort()).toEqual(['accessToken', 'refreshToken']);
     const nextToken = refresh.json().accessToken as string;
@@ -266,63 +302,111 @@ describe('PostgreSQL-backed Fastify application', () => {
     expect(replay.statusCode).toBe(200);
     expect(replay.json().body).toEqual(body);
 
-    const me = await app.inject({ method: 'GET', url: '/api/v1/auth/me', headers: { authorization: `Bearer ${nextToken}` } });
+    const me = await app.inject({
+      method: 'GET',
+      url: '/api/v1/auth/me',
+      headers: { authorization: `Bearer ${nextToken}` },
+    });
     expect(me.statusCode).toBe(200);
-    const logout = await app.inject({ method: 'POST', url: '/api/v1/auth/logout', headers: { authorization: `Bearer ${nextToken}` } });
+    const logout = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/logout',
+      headers: { authorization: `Bearer ${nextToken}` },
+    });
     expect(logout.statusCode).toBe(204);
     expect(logout.body).toBe('');
   });
 
   it('ends the session when a used refresh token comes back', async () => {
     const app = await makeApp('bearer');
-    const first = (await app.inject({ method: 'POST', url: '/api/v1/auth/login', payload: demo })).json() as { refreshToken: string };
-    const refresh = (refreshToken: string) => app.inject({ method: 'POST', url: '/api/v1/auth/refresh', payload: { refreshToken } });
-    const rotated = (await refresh(first.refreshToken)).json() as { accessToken: string; refreshToken: string };
+    const first = (
+      await app.inject({ method: 'POST', url: '/api/v1/auth/login', payload: demo })
+    ).json() as { refreshToken: string };
+    const refresh = (refreshToken: string) =>
+      app.inject({ method: 'POST', url: '/api/v1/auth/refresh', payload: { refreshToken } });
+    const rotated = (await refresh(first.refreshToken)).json() as {
+      accessToken: string;
+      refreshToken: string;
+    };
     expect(rotated.refreshToken).not.toBe(first.refreshToken);
 
     expect((await refresh(first.refreshToken)).statusCode).toBe(401);
     expect((await refresh(rotated.refreshToken)).statusCode).toBe(401);
-    const me = await app.inject({ method: 'GET', url: '/api/v1/auth/me', headers: { authorization: `Bearer ${rotated.accessToken}` } });
+    const me = await app.inject({
+      method: 'GET',
+      url: '/api/v1/auth/me',
+      headers: { authorization: `Bearer ${rotated.accessToken}` },
+    });
     expect(me.statusCode).toBe(401);
-    const audit = await testPool!.query("SELECT count(*)::int AS n FROM audit_logs WHERE event = 'auth.session.reuse_detected'");
+    const audit = await testPool!.query(
+      "SELECT count(*)::int AS n FROM audit_logs WHERE event = 'auth.session.reuse_detected'",
+    );
     expect(audit.rows[0].n).toBe(1);
   });
 
   it('lets only one of two simultaneous refreshes with the same token through, then ends the session', async () => {
     const app = await makeApp('bearer');
-    const { refreshToken } = (await app.inject({ method: 'POST', url: '/api/v1/auth/login', payload: demo })).json() as { refreshToken: string };
-    const send = () => app.inject({ method: 'POST', url: '/api/v1/auth/refresh', payload: { refreshToken } });
+    const { refreshToken } = (
+      await app.inject({ method: 'POST', url: '/api/v1/auth/login', payload: demo })
+    ).json() as { refreshToken: string };
+    const send = () =>
+      app.inject({ method: 'POST', url: '/api/v1/auth/refresh', payload: { refreshToken } });
     const results = await Promise.all([send(), send()]);
     expect(results.map((result) => result.statusCode).sort()).toEqual([200, 401]);
-    const winner = results.find((result) => result.statusCode === 200)?.json() as { refreshToken: string };
-    const after = await app.inject({ method: 'POST', url: '/api/v1/auth/refresh', payload: { refreshToken: winner.refreshToken } });
+    const winner = results.find((result) => result.statusCode === 200)?.json() as {
+      refreshToken: string;
+    };
+    const after = await app.inject({
+      method: 'POST',
+      url: '/api/v1/auth/refresh',
+      payload: { refreshToken: winner.refreshToken },
+    });
     expect(after.statusCode).toBe(401);
   });
 
   it('limits sign-in attempts per account, even from different addresses', async () => {
     const app = await makeApp('cookie');
-    const csrf = cookieValue(responseCookies(await app.inject({ method: 'GET', url: '/api/v1/auth/csrf' })), 'csrf_token');
+    const csrf = cookieValue(
+      responseCookies(await app.inject({ method: 'GET', url: '/api/v1/auth/csrf' })),
+      'csrf_token',
+    );
     let address = 0;
-    const attempt = (email: string, password: string) => app.inject({
-      method: 'POST', url: '/api/v1/auth/login', payload: { email, password },
-      headers: { cookie: `csrf_token=${csrf}`, 'x-csrf-token': csrf }, remoteAddress: `10.0.0.${(address += 1)}`,
-    });
+    const attempt = (email: string, password: string) =>
+      app.inject({
+        method: 'POST',
+        url: '/api/v1/auth/login',
+        payload: { email, password },
+        headers: { cookie: `csrf_token=${csrf}`, 'x-csrf-token': csrf },
+        remoteAddress: `10.0.0.${(address += 1)}`,
+      });
     for (const email of [demo.email, 'nobody@example.test']) {
-      for (let i = 0; i < 10; i += 1) expect((await attempt(email, 'wrong-password')).statusCode).toBe(401);
+      for (let i = 0; i < 10; i += 1)
+        expect((await attempt(email, 'wrong-password')).statusCode).toBe(401);
       const blocked = await attempt(email, demo.password);
       expect(blocked.statusCode).toBe(429);
       expect(blocked.json()).toMatchObject({ code: 'LOGIN_THROTTLED' });
       expect(Number(blocked.headers['retry-after'])).toBeGreaterThan(0);
     }
-    await testPool!.query("UPDATE login_attempts SET window_started_at = now() - interval '16 minutes'");
+    await testPool!.query(
+      "UPDATE login_attempts SET window_started_at = now() - interval '16 minutes'",
+    );
     expect((await attempt(demo.email, demo.password)).statusCode).toBe(200);
   });
 
   it('lets only an administrator read the security summary', async () => {
     const app = await makeApp('bearer');
-    const token = (await app.inject({ method: 'POST', url: '/api/v1/auth/login', payload: demo })).json() as { accessToken: string };
-    const read = () => app.inject({ method: 'GET', url: '/api/v1/admin/security-summary', headers: { authorization: `Bearer ${token.accessToken}` } });
-    expect((await app.inject({ method: 'GET', url: '/api/v1/admin/security-summary' })).statusCode).toBe(401);
+    const token = (
+      await app.inject({ method: 'POST', url: '/api/v1/auth/login', payload: demo })
+    ).json() as { accessToken: string };
+    const read = () =>
+      app.inject({
+        method: 'GET',
+        url: '/api/v1/admin/security-summary',
+        headers: { authorization: `Bearer ${token.accessToken}` },
+      });
+    expect(
+      (await app.inject({ method: 'GET', url: '/api/v1/admin/security-summary' })).statusCode,
+    ).toBe(401);
     expect((await read()).json()).toEqual({ failedSignIns: 0, throttledAccounts: 0 });
     await testPool!.query("UPDATE users SET role = 'user'");
     const refused = await read();
@@ -334,7 +418,9 @@ describe('PostgreSQL-backed Fastify application', () => {
   it('refuses unknown body fields instead of dropping them', async () => {
     const app = await makeApp('bearer');
     const login = await app.inject({ method: 'POST', url: '/api/v1/auth/login', payload: demo });
-    const headers = { authorization: `Bearer ${(login.json() as { accessToken: string }).accessToken}` };
+    const headers = {
+      authorization: `Bearer ${(login.json() as { accessToken: string }).accessToken}`,
+    };
 
     for (const request of [
       { url: '/api/v1/auth/login', payload: { ...demo, role: 'admin' } },
@@ -350,7 +436,10 @@ describe('PostgreSQL-backed Fastify application', () => {
     const app = await makeApp('bearer', 2);
     const statuses: number[] = [];
     for (let attempt = 0; attempt < 3; attempt += 1) {
-      statuses.push((await app.inject({ url: '/api/v1/tasks', headers: { authorization: 'Bearer nonsense' } })).statusCode);
+      statuses.push(
+        (await app.inject({ url: '/api/v1/tasks', headers: { authorization: 'Bearer nonsense' } }))
+          .statusCode,
+      );
     }
     expect(statuses).toEqual([401, 401, 429]);
   });

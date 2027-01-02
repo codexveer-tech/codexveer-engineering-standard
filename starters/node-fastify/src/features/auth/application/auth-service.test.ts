@@ -17,24 +17,47 @@ const noUsers: UserRepository = {
 describe('AuthService.login', () => {
   it('does the same password work for an unknown email, so timing does not reveal accounts', async () => {
     const record = vi.fn(async () => {});
-    const service = new AuthService(noUsers, { record, countLoginAttempt: async () => ({ attempts: 1, windowStartedAt: 0 }) } as unknown as SessionRepository);
-    await expect(service.login('nobody@example.test', 'some-password', 'cookie'))
-      .rejects.toMatchObject({ code: 'INVALID_CREDENTIALS' });
-    expect(hasher.verifyPassword).toHaveBeenCalledWith('some-password', expect.stringMatching(/^argon2id\$/));
-    expect(record).toHaveBeenCalledWith({ event: 'auth.login.failed', actorUserId: null, sessionIdHash: null, metadata: { mode: 'cookie' } });
+    const service = new AuthService(noUsers, {
+      record,
+      countLoginAttempt: async () => ({ attempts: 1, windowStartedAt: 0 }),
+    } as unknown as SessionRepository);
+    await expect(
+      service.login('nobody@example.test', 'some-password', 'cookie'),
+    ).rejects.toMatchObject({ code: 'INVALID_CREDENTIALS' });
+    expect(hasher.verifyPassword).toHaveBeenCalledWith(
+      'some-password',
+      expect.stringMatching(/^argon2id\$/),
+    );
+    expect(record).toHaveBeenCalledWith({
+      event: 'auth.login.failed',
+      actorUserId: null,
+      sessionIdHash: null,
+      metadata: { mode: 'cookie' },
+    });
   });
 });
 
 describe('AuthService.refreshCookie', () => {
   const day = 24 * 60 * 60 * 1000;
   const session = (): AuthSession => ({
-    id: 's', userId: 'u', mode: 'cookie', credentialHash: 'c', refreshTokenHash: null,
-    createdAt: 0, expiresAt: 34 * day, refreshExpiresAt: 34 * day,
+    id: 's',
+    userId: 'u',
+    mode: 'cookie',
+    credentialHash: 'c',
+    refreshTokenHash: null,
+    createdAt: 0,
+    expiresAt: 34 * day,
+    refreshExpiresAt: 34 * day,
   });
-  const serviceAt = (current: AuthSession, now: number) => new AuthService(noUsers, {
-    findByCredentialHash: async () => current,
-    save: async () => {},
-  } as unknown as SessionRepository, () => now);
+  const serviceAt = (current: AuthSession, now: number) =>
+    new AuthService(
+      noUsers,
+      {
+        findByCredentialHash: async () => current,
+        save: async () => {},
+      } as unknown as SessionRepository,
+      () => now,
+    );
 
   it('never extends a session past 30 days from sign-in', async () => {
     const current = session();
@@ -44,6 +67,8 @@ describe('AuthService.refreshCookie', () => {
   });
 
   it('refuses to refresh a session that has reached that age', async () => {
-    await expect(serviceAt(session(), 30 * day).refreshCookie('token')).rejects.toMatchObject({ code: 'SESSION_EXPIRED' });
+    await expect(serviceAt(session(), 30 * day).refreshCookie('token')).rejects.toMatchObject({
+      code: 'SESSION_EXPIRED',
+    });
   });
 });

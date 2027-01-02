@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Both starters now check formatting in CI and local verification. Run `pnpm format` in the affected starter to fix formatting locally.
+
 - Front-end source maps are deleted before the Render Blueprint publishes the site, and the release checklist asks for this on every host. Copied projects should add `&& find dist -name '*.map' -delete` to their site build command.
 - The React starter's `vite.config.ts` now follows ADR-0002 exactly. Nothing changes for users. The guide's example config also passes the type check now.
 - Documentation: the website lists Security and every approved standard, the worked examples are indexed, and two outdated security statements are corrected.

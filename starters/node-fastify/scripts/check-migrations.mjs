@@ -9,7 +9,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const folder = path.join(root, 'src/db/migrations');
 
 const files = () =>
-  fs.readdirSync(folder, { recursive: true, withFileTypes: true })
+  fs
+    .readdirSync(folder, { recursive: true, withFileTypes: true })
     .filter((entry) => entry.isFile())
     .map((entry) => path.join(entry.parentPath, entry.name));
 
@@ -29,7 +30,9 @@ try {
 }
 
 if (changed.length) {
-  console.error('The database schema changed but has no migration. Run "pnpm db:generate" and commit the result.');
+  console.error(
+    'The database schema changed but has no migration. Run "pnpm db:generate" and commit the result.',
+  );
   process.exit(1);
 }
 console.log('Migrations match the schema.');

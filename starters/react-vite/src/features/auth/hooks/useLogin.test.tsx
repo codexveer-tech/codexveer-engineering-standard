@@ -15,7 +15,11 @@ vi.mock("@tanstack/react-router", () => ({
   useNavigate: () => mocks.navigate,
 }));
 vi.mock("@/config/env", () => ({
-  env: { authMode: "bearer", apiUrl: "http://localhost:4000/api/v1/", isDevelopment: true },
+  env: {
+    authMode: "bearer",
+    apiUrl: "http://localhost:4000/api/v1/",
+    isDevelopment: true,
+  },
 }));
 vi.mock("@/features/auth/api/authService", () => ({
   authService: { login: mocks.login, logout: mocks.logout, me: vi.fn() },

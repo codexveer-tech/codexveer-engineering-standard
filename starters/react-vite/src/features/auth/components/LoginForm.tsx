@@ -17,7 +17,9 @@ export function LoginForm() {
   return (
     <form className="space-y-5" onSubmit={submit}>
       <div>
-        <label className="mb-1 block text-sm font-medium" htmlFor="email">Email</label>
+        <label className="mb-1 block text-sm font-medium" htmlFor="email">
+          Email
+        </label>
         <input
           id="email"
           type="email"
@@ -25,10 +27,14 @@ export function LoginForm() {
           className="w-full rounded-md border border-slate-300 px-3 py-2"
           {...register("email")}
         />
-        {errors.email && <p className="mt-1 text-sm text-red-700">{errors.email.message}</p>}
+        {errors.email && (
+          <p className="mt-1 text-sm text-red-700">{errors.email.message}</p>
+        )}
       </div>
       <div>
-        <label className="mb-1 block text-sm font-medium" htmlFor="password">Password</label>
+        <label className="mb-1 block text-sm font-medium" htmlFor="password">
+          Password
+        </label>
         <input
           id="password"
           type="password"
@@ -36,7 +42,9 @@ export function LoginForm() {
           className="w-full rounded-md border border-slate-300 px-3 py-2"
           {...register("password")}
         />
-        {errors.password && <p className="mt-1 text-sm text-red-700">{errors.password.message}</p>}
+        {errors.password && (
+          <p className="mt-1 text-sm text-red-700">{errors.password.message}</p>
+        )}
       </div>
       {login.isError && (
         <p className="text-sm text-red-700" role="alert">

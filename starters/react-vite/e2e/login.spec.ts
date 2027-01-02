@@ -6,11 +6,19 @@ test("user can sign in and reach the protected dashboard", async ({ page }) => {
   });
 
   await page.route("**/api/v1/auth/me", (route) =>
-    route.fulfill({ status: 401, contentType: "application/json", body: '{"message":"Unauthenticated"}' }),
+    route.fulfill({
+      status: 401,
+      contentType: "application/json",
+      body: '{"message":"Unauthenticated"}',
+    }),
   );
   await page.route("**/api/v1/auth/csrf", (route) => route.fulfill({ status: 204 }));
   await page.route("**/api/v1/auth/refresh", (route) =>
-    route.fulfill({ status: 401, contentType: "application/json", body: '{"message":"Refresh unavailable"}' }),
+    route.fulfill({
+      status: 401,
+      contentType: "application/json",
+      body: '{"message":"Refresh unavailable"}',
+    }),
   );
   await page.route("**/api/v1/auth/login", async (route) => {
     if (route.request().method() !== "POST") return route.fallback();
@@ -35,5 +43,7 @@ test("user can sign in and reach the protected dashboard", async ({ page }) => {
   await page.getByLabel("Password").fill("test-password");
   await page.getByRole("button", { name: "Sign in" }).click();
   await expect(page).toHaveURL(/\/app\/dashboard$/);
-  await expect(page.getByRole("heading", { name: "Welcome, Ada Lovelace" })).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Welcome, Ada Lovelace" }),
+  ).toBeVisible();
 });

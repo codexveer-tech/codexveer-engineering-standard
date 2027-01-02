@@ -18,8 +18,9 @@ describe("ApiService cookie refresh", () => {
         replayedBody = body;
         return HttpResponse.json({ accepted: true, body });
       }),
-      http.post("http://localhost:4000/api/v1/auth/refresh", () =>
-        new HttpResponse(null, { status: 204 }),
+      http.post(
+        "http://localhost:4000/api/v1/auth/refresh",
+        () => new HttpResponse(null, { status: 204 }),
       ),
     );
 
@@ -48,8 +49,9 @@ describe("ApiService cookie refresh", () => {
       http.delete("http://localhost:4000/api/v1/records/1", () =>
         HttpResponse.json({ method: "DELETE" }),
       ),
-      http.post("http://localhost:4000/api/v1/empty", () =>
-        new HttpResponse(null, { status: 204 }),
+      http.post(
+        "http://localhost:4000/api/v1/empty",
+        () => new HttpResponse(null, { status: 204 }),
       ),
     );
 
@@ -68,11 +70,13 @@ describe("ApiService cookie refresh", () => {
 
   it("normalizes API errors and does not refresh a request already retried", async () => {
     server.use(
-      http.get("http://localhost:4000/api/v1/failure", () =>
-        new HttpResponse(null, { status: 418 }),
+      http.get(
+        "http://localhost:4000/api/v1/failure",
+        () => new HttpResponse(null, { status: 418 }),
       ),
-      http.get("http://localhost:4000/api/v1/unauthorized", () =>
-        new HttpResponse(null, { status: 401 }),
+      http.get(
+        "http://localhost:4000/api/v1/unauthorized",
+        () => new HttpResponse(null, { status: 401 }),
       ),
     );
 
@@ -87,14 +91,22 @@ describe("ApiService error messages", () => {
   it("shows the API's message, and a fallback when there is none", async () => {
     server.use(
       http.post("http://localhost:4000/api/v1/explained", () =>
-        HttpResponse.json({ message: "Email or password is incorrect.", code: "X" }, { status: 400 }),
+        HttpResponse.json(
+          { message: "Email or password is incorrect.", code: "X" },
+          { status: 400 },
+        ),
       ),
-      http.post("http://localhost:4000/api/v1/unexplained", () =>
-        new HttpResponse("<html>", { status: 502 }),
+      http.post(
+        "http://localhost:4000/api/v1/unexplained",
+        () => new HttpResponse("<html>", { status: 502 }),
       ),
     );
 
-    await expect(apiService.post("explained")).rejects.toThrow("Email or password is incorrect.");
-    await expect(apiService.post("unexplained")).rejects.toThrow("API request failed (502).");
+    await expect(apiService.post("explained")).rejects.toThrow(
+      "Email or password is incorrect.",
+    );
+    await expect(apiService.post("unexplained")).rejects.toThrow(
+      "API request failed (502).",
+    );
   });
 });

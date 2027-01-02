@@ -21,9 +21,15 @@ const TaskParamsSchema = Type.Object({
   id: Type.String({ minLength: 1, maxLength: 64 }),
 });
 
-type TaskRouteOptions = { isSignedIn: (request: FastifyRequest) => Promise<boolean>; security: { [name: string]: string[] }[] };
+type TaskRouteOptions = {
+  isSignedIn: (request: FastifyRequest) => Promise<boolean>;
+  security: { [name: string]: string[] }[];
+};
 
-export function taskRoutes(service: TaskService, { isSignedIn, security }: TaskRouteOptions): FastifyPluginAsync {
+export function taskRoutes(
+  service: TaskService,
+  { isSignedIn, security }: TaskRouteOptions,
+): FastifyPluginAsync {
   return async function registerTaskRoutes(fastify) {
     const app = fastify.withTypeProvider<TypeBoxTypeProvider>();
 
@@ -31,13 +37,20 @@ export function taskRoutes(service: TaskService, { isSignedIn, security }: TaskR
     // after the rate limit (an onRequest hook), so rejected requests are counted too.
     app.addHook('preParsing', async (request, reply) => {
       if (!(await isSignedIn(request))) {
-        return reply.code(401).send({ message: 'Authentication is required.', code: 'AUTHENTICATION_REQUIRED' });
+        return reply
+          .code(401)
+          .send({ message: 'Authentication is required.', code: 'AUTHENTICATION_REQUIRED' });
       }
     });
 
     app.get(
       '/tasks',
-      { schema: { security, response: { 200: Type.Array(TaskResponseSchema), ...errorResponses(401) } } },
+      {
+        schema: {
+          security,
+          response: { 200: Type.Array(TaskResponseSchema), ...errorResponses(401) },
+        },
+      },
       async () => service.list(),
     );
 

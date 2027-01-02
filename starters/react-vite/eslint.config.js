@@ -9,7 +9,15 @@ const features = ["auth", "dashboard"];
 const shared = ["components", "hooks", "lib", "types", "utils"].map((d) => `./src/${d}`);
 
 export default tseslint.config(
-  { ignores: ["dist", "coverage", "playwright-report", "test-results", "src/routeTree.gen.ts"] },
+  {
+    ignores: [
+      "dist",
+      "coverage",
+      "playwright-report",
+      "test-results",
+      "src/routeTree.gen.ts",
+    ],
+  },
   {
     files: ["src/**/*.{ts,tsx}"],
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
